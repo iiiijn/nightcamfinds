@@ -469,6 +469,7 @@ const server=http.createServer(async(req,res)=>{
   if (pathname === "/sitemap.xml") {
     const feed = await rooms(req);
     const eligibleCountrySlugs = getEligibleCountrySitemapSlugs({ marketMeta: MARKET_META, countryContent: COUNTRY_PAGE_CONTENT, rooms: feed.rooms });
+    console.info("[country-sitemap]", JSON.stringify({ status: 200, feedRoomCount: feed.rooms.length, eligibleCountryCount: eligibleCountrySlugs.length, eligibleCountrySlugs }));
     return send(res, 200, sitemap(pageOrigin(req), eligibleCountrySlugs), "application/xml");
   }
   if (pathname === "/sitemap/" || pathname === "/sitemap") {
@@ -675,11 +676,14 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     const iso = countryRoute[1].toUpperCase();
     const countryRooms = rankRoomsByPreferredPlatform(feed.rooms.filter((room) => room.country === iso), null, "recommended");
     const routeHealth = summarizeCountryRouteHealth({ providerHealth: feed.providerHealth, rooms: countryRooms });
-    console.info("[country-route]", JSON.stringify({ country: iso, status: 200, feedHealth: routeHealth.feedHealth, roomCount: routeHealth.roomCount, qualifyingRoomCount: routeHealth.qualifyingRoomCount, indexable: routeHealth.indexable }));
     const roomMarkup = renderRoomCards(countryRooms.slice(0, 60), { category: "all", pagePath: pathname });
     const eligibleCountrySlugs = getEligibleCountrySitemapSlugs({ marketMeta: MARKET_META, countryContent: COUNTRY_PAGE_CONTENT, rooms: feed.rooms });
     const countryHtml = getCountryPage(countryRoute[1], pageOrigin(req), roomMarkup, routeHealth.indexable, eligibleCountrySlugs);
-    if (!countryHtml) return send(res, 404, "Country page not found", "text/plain; charset=utf-8");
+    if (!countryHtml) {
+      console.info("[country-route]", JSON.stringify({ country: iso, status: 404, contentAvailable: false, feedHealth: routeHealth.feedHealth, roomCount: routeHealth.roomCount, qualifyingRoomCount: routeHealth.qualifyingRoomCount, indexable: routeHealth.indexable }));
+      return send(res, 404, "Country page not found", "text/plain; charset=utf-8");
+    }
+    console.info("[country-route]", JSON.stringify({ country: iso, status: 200, contentAvailable: true, feedHealth: routeHealth.feedHealth, roomCount: routeHealth.roomCount, qualifyingRoomCount: routeHealth.qualifyingRoomCount, indexable: routeHealth.indexable }));
     return send(res, 200, countryHtml, "text/html; charset=utf-8", visitCookieHeaders(req, pathname));
   }
   const file=pathname==="/"||pathname.endsWith("/")?"/index.html":pathname;const safe=path.normalize(file).replace(/^(\.\.[/\\])+/,"");const full=path.join(PUBLIC,safe);const market=pathname.match(/^\/country\/([a-z]{2})\/$/);const forced=market?MARKETS.find(([slug])=>slug===market[1]):null;if(pathname.endsWith("/")||forced){

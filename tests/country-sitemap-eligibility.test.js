@@ -135,3 +135,37 @@ test("production sitemap route uses the shared eligibility helper and live feed"
   assert.ok(server.includes('if (pathname === "/sitemap.xml") {'));
   assert.ok(server.includes('sitemap(pageOrigin(req), eligibleCountrySlugs)'));
 });
+
+
+test("country route diagnostics log the actual response status after content resolution", () => {
+  const server = fs.readFileSync(path.join(__dirname, "..", "server.js"), "utf8");
+  const routeStart = server.indexOf('const countryRoute = pathname.match');
+  const routeEnd = server.indexOf('const file=pathname===', routeStart);
+  const route = server.slice(routeStart, routeEnd);
+  const contentResolution = route.indexOf("const countryHtml = getCountryPage(");
+  const missingContentBranch = route.indexOf('status: 404, contentAvailable: false');
+  const successLog = route.indexOf('status: 200, contentAvailable: true');
+  assert.ok(contentResolution >= 0);
+  assert.ok(missingContentBranch > contentResolution);
+  assert.ok(successLog > missingContentBranch);
+  assert.ok(route.indexOf("return send(res, 404", missingContentBranch) > missingContentBranch);
+  assert.ok(route.indexOf("return send(res, 200", successLog) > successLog);
+});
+
+test("production XML sitemap emits an eligibility diagnostic for its generated country set", () => {
+  const server = fs.readFileSync(path.join(__dirname, "..", "server.js"), "utf8");
+  const sitemapStart = server.indexOf('if (pathname === "/sitemap.xml") {');
+  const sitemapEnd = server.indexOf('if (pathname === "/sitemap/"', sitemapStart);
+  const route = server.slice(sitemapStart, sitemapEnd);
+  assert.ok(route.includes('console.info("[country-sitemap]"'));
+  assert.ok(route.includes("eligibleCountryCount: eligibleCountrySlugs.length"));
+  assert.ok(route.includes("eligibleCountrySlugs"));
+});
+
+test("Search Console discovered country slugs resolve to country content", () => {
+  const { COUNTRIES } = require("../country-pages.js");
+  const discoveredSlugs = ["ar", "bg", "br", "cn", "ee", "fi", "in", "lv", "mx", "pl", "ro", "rs", "ru", "ua", "za"];
+  for (const slug of discoveredSlugs) {
+    assert.ok(COUNTRIES[slug], "expected country content for " + slug);
+  }
+});
