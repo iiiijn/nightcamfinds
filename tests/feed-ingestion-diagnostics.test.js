@@ -612,8 +612,8 @@ test("Bonga feed diagnostics use the production normalizer for hometown aliases 
   });
 
   assert.deepEqual(result.countryCounts, [{ country: "UA", roomCount: 2 }]);
-  assert.equal(result.missingCountryCount, 1);
-  assert.equal(result.unrecognizedCountryCount, 0);
+  assert.equal(result.missingCountryCount, 0);
+  assert.equal(result.unrecognizedCountryCount, 1);
   assert.equal(result.acceptedCountryRecovery.acceptedExplicitCount, 0);
   assert.equal(result.acceptedCountryRecovery.acceptedLocationOnlyCount, 2);
   assert.equal(result.acceptedCountryRecovery.acceptedUnclassifiedCount, 1);
