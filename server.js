@@ -32,9 +32,9 @@ const { buildFeedHealthSnapshot } = require("./src/services/feed-health.cjs");
 const { summarizeFeedIngestion } = require("./src/services/feed-ingestion-diagnostics.cjs");
 const { summarizeBongaRawFields, summarizeBongaFieldValues, summarizeBongaCountryCoverage, summarizeBongaCountryValueMapping } = require("./src/services/bonga-feed-diagnostics.cjs");
 const { normalizeBongaCountry } = require("./src/services/bonga-country-normalizer.cjs");
+const { createProviderDiagnosticsSnapshot } = require("./src/services/provider-diagnostics-snapshot.cjs");
 const { hasAuthenticatedOrigin, resolveTrustedClientIpv4, buildModelsOnlineUrl, parseModelsOnlineResponse, normalizeTags, resolveBongaRoomImage, isBongaHd } = require("./src/services/bongacash-api-v2.cjs");
-let latestBongaRawDiagnostics = null;
-let latestProviderFeedDiagnostics = { chaturbateRegions: [], bongacams: null };
+let latestProviderDiagnosticsSnapshot = null;
 let latestFeedRefreshState = { lastAttemptAt: null, lastCompletedAt: null, lastSuccessfulAt: null, providerHealth: { chaturbate: "unknown", bongacams: "unknown" }, bonga: { configuredVersion: "1", activeVersion: null, fallbackUsed: false } };
 
 let pgPool = null;
@@ -247,8 +247,7 @@ async function countClick({ src, country, category="unknown", source="unknown", 
               [legacy.rows[0]?.id||null,clickId,country,category,source,campaign,src,medium,content,device]
             );
           }
-          await fallbackClient.query("COMMIT");
-          console.warn(JSON.stringify({
+          await fallbackClient.query("COMMIT");          console.warn(JSON.stringify({
       event: "affiliate_click_saved_without_visit_linkage",
       clickId: clickId || null,
       platform,
@@ -282,7 +281,7 @@ function normalizeChaturbateRoom(room,apiRegion="") {
 }
 function bongaGender(value) { return normalizeRoomGender(value); }
 function normalizeBongaRoom(room) { const username=clean(room.username||room.user_name||room.nickname||room.model||room.id); if(!username)return null; const rawImages=room.profile_images||room.images||{}; const images=typeof rawImages==="string"?{}:rawImages; const age=Number(room.display_age||room.age||0); const tags=normalizeTags(room.tags); if(Number.isFinite(age)&&age>0&&age<18)return null; const country=normalizeBongaCountry(room); const viewers=firstValidViewerCount(room.members_count,room.num_users,room.viewers,room.viewer_count); const image=(typeof rawImages==="string"?rawImages:"")||resolveBongaRoomImage(room); return {id:"bongacams:"+username,platform:"bongacams",platformName:"BongaCams",username,displayName:clean(room.display_name||room.name||username)||username,gender:bongaGender(room.gender||room.sex),country:country.match(/^[A-Z]{2}$/)?.[0]||"",countryName:NAMES[country]||clean(country),location:clean(room.hometown||room.location||country),viewerCount:viewers,isLive:true,freshness:"FRESH",isHd:isBongaHd(room)||/\bhd\b/i.test(tags.join(" ")),isNew:!!room.is_new||!!room.new,image,roomSubject:clean(room.chat_topic||room.room_subject||room.topic||tags.join(" ")),tags:tags.map(tag=>tag.slice(0,40)),languages:clean([room.primary_language,room.secondary_language,room.language].map(plainText).filter(Boolean).join(", ")),href:room.chat_url||room.direct_chat_url||room.room_url||room.url||""}; }
-async function fetchChaturbateRegion(req,apiRegion) {
+async function fetchChaturbateRegion(req,apiRegion,diagnosticsCollector) {
  const ip=encodeURIComponent(clientIp(req));
  const maxPages=resolveChaturbateRegionMaxPages(apiRegion,{globalMaxPages:CHATURBATE_MAX_PAGES,regionalMaxPages:CHATURBATE_REGION_MAX_PAGES,southAmericaMaxPages:CHATURBATE_SOUTHAMERICA_MAX_PAGES});
  const pages=await fetchPagedResults(async ({offset,limit})=>{
@@ -293,13 +292,12 @@ async function fetchChaturbateRegion(req,apiRegion) {
  console.info("Chaturbate "+apiRegion+" feed pagination.",JSON.stringify({pagesFetched:pages.pagesFetched,receivedCount:pages.receivedCount,uniqueCount:pages.uniqueCount,duplicateCount:pages.duplicateCount,truncated:pages.truncated,pageSize:CHATURBATE_PAGE_SIZE,maxPages,stopReason:pages.stopReason,pageMetrics:pages.pageMetrics}));
  const entries=pages.items.map(room=>({normalized:normalizeChaturbateRoom(room,apiRegion),rawText:[room.username,room.display_name,room.room_subject,...normalizeTags(room.tags)].filter(Boolean).join(" ")}));
  const diagnostics=summarizeFeedIngestion({provider:"chaturbate",rawRows:pages.items,entries,pagination:{...pages,pageSize:CHATURBATE_PAGE_SIZE,maxPages}});
- latestProviderFeedDiagnostics.chaturbateRegions.push({...diagnostics,apiRegion});
+ diagnosticsCollector.chaturbateRegions.push({...diagnostics,apiRegion});
  console.info("[provider-feed-diagnostics]",JSON.stringify({...diagnostics,apiRegion}));
  return filterDisplayableRooms(entries);
 }
-async function fetchChaturbateRooms(req) {
- latestProviderFeedDiagnostics.chaturbateRegions=[];
- const results=await Promise.allSettled(CHATURBATE_API_REGIONS.map(apiRegion=>fetchChaturbateRegion(req,apiRegion)));
+async function fetchChaturbateRooms(req,diagnosticsCollector) {
+ const results=await Promise.allSettled(CHATURBATE_API_REGIONS.map(apiRegion=>fetchChaturbateRegion(req,apiRegion,diagnosticsCollector)));
  const successful=results.filter(result=>result.status==="fulfilled");
  const failed=results.map((result,index)=>result.status==="rejected"?CHATURBATE_API_REGIONS[index]:null).filter(Boolean);
  if(!successful.length)throw new Error("All Chaturbate regional feeds failed.");
@@ -307,22 +305,22 @@ async function fetchChaturbateRooms(req) {
  for(const result of successful)for(const room of result.value)if(room&&room.id&&!unique.has(room.id))unique.set(room.id,room);
  return {rooms:[...unique.values()],notice:failed.length?"Some Chaturbate regional feeds are temporarily unavailable: "+failed.join(", "):""};
 }
-async function fetchBongaV1Rooms() {
+async function fetchBongaV1Rooms(diagnosticsCollector) {
  const params=new URLSearchParams({c:BONGA_CAMPAIGN,type:"api",api_v:"1",limit:String(BONGA_LIMIT),api_type:"json"});
  const data=await fetchJson(`${BONGA_API_BASE}?${params.toString()}`);
  const candidateRows=Array.isArray(data)?data:(data.results||data.rooms||data.data||data.models||[]);
  const rawRows=Array.isArray(candidateRows)?candidateRows:[];
- latestBongaRawDiagnostics={...summarizeBongaRawFields(rawRows),valueSummary:summarizeBongaFieldValues(rawRows),countryCoverage:summarizeBongaCountryCoverage(rawRows,normalizeBongaCountry),countryValueMapping:summarizeBongaCountryValueMapping(rawRows,normalizeBongaCountry)};
+ diagnosticsCollector.bongaRawFieldSchema={...summarizeBongaRawFields(rawRows),valueSummary:summarizeBongaFieldValues(rawRows),countryCoverage:summarizeBongaCountryCoverage(rawRows,normalizeBongaCountry),countryValueMapping:summarizeBongaCountryValueMapping(rawRows,normalizeBongaCountry)};
  const entries=rawRows.map(room => {
   const tagsText=typeof room.tags==="string"?room.tags:Array.isArray(room.tags)?room.tags.join(" "):"";
   return {normalized:normalizeBongaRoom(room),rawText:[room.username,room.user_name,room.nickname,room.display_name,room.name,room.chat_topic,room.room_subject,room.topic,tagsText].filter(Boolean).map(value=>plainText(value)).join(" ")};
  });
  const diagnostics=summarizeFeedIngestion({provider:"bongacams",rawRows,entries,pagination:{pagesFetched:1,receivedCount:rawRows.length,uniqueCount:null,duplicateCount:null,truncated:false,stopReason:"unknown"}});
- latestProviderFeedDiagnostics.bongacams=diagnostics;
+ diagnosticsCollector.bongacams=diagnostics;
  console.info("[provider-feed-diagnostics]",JSON.stringify(diagnostics));
  return filterDisplayableRooms(entries);
 }
-async function fetchBongaV2Rooms(req) {
+async function fetchBongaV2Rooms(req,diagnosticsCollector) {
  if(!hasAuthenticatedOrigin(req,BONGA_ORIGIN_AUTH_SECRET))throw new Error("Cloudflare origin authentication failed; BongaCash V2 request was not sent.");
  const clientIp=resolveTrustedClientIpv4(req,BONGA_TRUSTED_CLIENT_IP_HEADER);
  if(!clientIp)throw new Error("No valid visitor IPv4 found in the configured trusted proxy header; BongaCash V2 request was not sent.");
@@ -337,24 +335,24 @@ async function fetchBongaV2Rooms(req) {
   return response.models;
  },{pageSize,maxPages,getKey:room=>room&&room.username});
  const rawRows=pages.items;
- latestBongaRawDiagnostics={...summarizeBongaRawFields(rawRows),valueSummary:summarizeBongaFieldValues(rawRows),countryCoverage:summarizeBongaCountryCoverage(rawRows,normalizeBongaCountry),countryValueMapping:summarizeBongaCountryValueMapping(rawRows,normalizeBongaCountry),providerOnlineModels:providerMetadata&&providerMetadata.onlineModels,hasRandomChatUrl:Boolean(providerMetadata&&providerMetadata.randomChatUrl),hasPopularChatUrl:Boolean(providerMetadata&&providerMetadata.popularChatUrl)};
+ diagnosticsCollector.bongaRawFieldSchema={...summarizeBongaRawFields(rawRows),valueSummary:summarizeBongaFieldValues(rawRows),countryCoverage:summarizeBongaCountryCoverage(rawRows,normalizeBongaCountry),countryValueMapping:summarizeBongaCountryValueMapping(rawRows,normalizeBongaCountry),providerOnlineModels:providerMetadata&&providerMetadata.onlineModels,hasRandomChatUrl:Boolean(providerMetadata&&providerMetadata.randomChatUrl),hasPopularChatUrl:Boolean(providerMetadata&&providerMetadata.popularChatUrl)};
  console.info("BongaCash V2 feed pagination.",JSON.stringify({providerOnlineModels:providerMetadata&&providerMetadata.onlineModels,pagesFetched:pages.pagesFetched,receivedCount:pages.receivedCount,uniqueCount:pages.uniqueCount,duplicateCount:pages.duplicateCount,truncated:pages.truncated,stopReason:pages.stopReason}));
  const entries=rawRows.map(room=>{
   const tagsText=typeof room.tags==="string"?room.tags:Array.isArray(room.tags)?room.tags.join(" "):"";
   return {normalized:normalizeBongaRoom(room),rawText:[room.username,room.display_name,room.chat_topic,room.room_subject,tagsText].filter(Boolean).map(value=>plainText(value)).join(" ")};
  });
  const diagnostics=summarizeFeedIngestion({provider:"bongacams",rawRows,entries,pagination:pages});
- latestProviderFeedDiagnostics.bongacams=diagnostics;
+ diagnosticsCollector.bongacams=diagnostics;
  console.info("[provider-feed-diagnostics]",JSON.stringify(diagnostics));
  return filterDisplayableRooms(entries);
 }
-async function fetchBongaRooms(req) {
+async function fetchBongaRooms(req,diagnosticsCollector) {
  latestFeedRefreshState.bonga = { configuredVersion: BONGA_API_VERSION, activeVersion: null, fallbackUsed: false };
  console.info("BongaCams feed configuration.",JSON.stringify({enabled:BONGA_ENABLED,configuredApiVersion:BONGA_API_VERSION,limit:BONGA_LIMIT,trustedClientIpHeaderConfigured:Boolean(BONGA_TRUSTED_CLIENT_IP_HEADER),originAuthConfigured:Boolean(BONGA_ORIGIN_AUTH_SECRET)}));
  if(!BONGA_ENABLED)return[];
  if(BONGA_API_VERSION==="2") {
   try {
-   const rooms = await fetchBongaV2Rooms(req);
+   const rooms = await fetchBongaV2Rooms(req,diagnosticsCollector);
    latestFeedRefreshState.bonga = { configuredVersion: "2", activeVersion: "2", fallbackUsed: false };
    return rooms;
   } catch(error) {
@@ -362,7 +360,7 @@ async function fetchBongaRooms(req) {
    console.warn("BongaCash V2 feed failed; falling back to V1:",error.message);
   }
  }
- const rooms = await fetchBongaV1Rooms();
+ const rooms = await fetchBongaV1Rooms(diagnosticsCollector);
  latestFeedRefreshState.bonga.activeVersion = "1";
  return rooms;
 }
@@ -373,7 +371,9 @@ async function rooms(req) {
  return roomCache.get(cacheKey,async()=>{
   const startedAt=Date.now();
   latestFeedRefreshState.lastAttemptAt = new Date(startedAt).toISOString();
-  const results=await Promise.allSettled([fetchChaturbateRooms(req),fetchBongaRooms(req)]);
+  const diagnosticsCollector={chaturbateRegions:[],bongacams:null,bongaRawFieldSchema:null};
+  const results=await Promise.allSettled([fetchChaturbateRooms(req,diagnosticsCollector),fetchBongaRooms(req,diagnosticsCollector)]);
+  latestProviderDiagnosticsSnapshot=createProviderDiagnosticsSnapshot({refreshId:require("crypto").randomUUID(),refreshedAt:new Date().toISOString(),bongaRawFieldSchema:results[1].status==="fulfilled"?diagnosticsCollector.bongaRawFieldSchema:null,providerIngestion:{chaturbateRegions:results[0].status==="fulfilled"?diagnosticsCollector.chaturbateRegions:[],bongacams:results[1].status==="fulfilled"?diagnosticsCollector.bongacams:null}});
   const ch=results[0].status==="fulfilled"?results[0].value.rooms:[];
   const bc=results[1].status==="fulfilled"?results[1].value:[];
   const notices=[];
@@ -384,7 +384,7 @@ async function rooms(req) {
   const completedAt = Date.now();
   const providerHealth = { chaturbate: results[0].status === "fulfilled" ? "available" : "unavailable", bongacams: !BONGA_ENABLED ? "disabled" : results[1].status === "fulfilled" ? "available" : "unavailable" };
   const cacheable = results[0].status !== "rejected" && (!BONGA_ENABLED || results[1].status !== "rejected") && !notices.length;
-  latestFeedRefreshState = { ...latestFeedRefreshState, lastCompletedAt: new Date(completedAt).toISOString(), lastSuccessfulAt: cacheable ? new Date(completedAt).toISOString() : latestFeedRefreshState.lastSuccessfulAt, providerHealth, regions: latestProviderFeedDiagnostics.chaturbateRegions.map(({ apiRegion, pagination }) => ({ apiRegion, truncated: Boolean(pagination && pagination.truncated), stopReason: pagination && pagination.stopReason || "unknown", pagesFetched: pagination && pagination.pagesFetched || 0, receivedCount: pagination && pagination.receivedCount || 0 })) };
+  latestFeedRefreshState = { ...latestFeedRefreshState, lastCompletedAt: new Date(completedAt).toISOString(), lastSuccessfulAt: cacheable ? new Date(completedAt).toISOString() : latestFeedRefreshState.lastSuccessfulAt, providerHealth, regions: diagnosticsCollector.chaturbateRegions.map(({ apiRegion, pagination }) => ({ apiRegion, truncated: Boolean(pagination && pagination.truncated), stopReason: pagination && pagination.stopReason || "unknown", pagesFetched: pagination && pagination.pagesFetched || 0, receivedCount: pagination && pagination.receivedCount || 0 })) };
   const entry={at:completedAt,rooms:combined,notice:notices.length?notices.join(" · "):(combined.length?"":"Live rooms are temporarily unavailable."),providerHealth,cacheable:results[0].status!=="rejected"&&(!BONGA_ENABLED||results[1].status!=="rejected")&&!notices.length};
   console.info("[room-feed-refresh]",JSON.stringify({elapsedMs:Date.now()-startedAt,cacheScope:"visitor-ip",chaturbateStatus:results[0].status,bongacamsStatus:BONGA_ENABLED?results[1].status:"disabled",chaturbateRooms:ch.length,bongacamsRooms:bc.length,totalRooms:combined.length}));
   return entry;
@@ -497,8 +497,7 @@ const server=http.createServer(async(req,res)=>{
   const limit=Math.max(1,Math.min(60,Number.parseInt(url.searchParams.get("limit")||"60",10)||60));
   const offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get("offset")||"0",10)||0));
   const preferredPlatform=sort==="recommended"?await approvedCountryPlatformPreference(visitorCountry(req)):null;
-  const regionFor=room=>getDiscoveryRegion({country:room.country,partnerRegion:room.partnerRegion,apiRegion:room.apiRegion});
-  const languagesFor=room=>String(room.languages||"").split(/[,;|]/).map(value=>value.trim()).filter(Boolean);
+  const regionFor=room=>getDiscoveryRegion({country:room.country,partnerRegion:room.partnerRegion,apiRegion:room.apiRegion});  const languagesFor=room=>String(room.languages||"").split(/[,;|]/).map(value=>value.trim()).filter(Boolean);
   let list=feed.rooms.slice();
   if(["female","male","trans","couples"].includes(category))list=list.filter(r=>r.gender===category);
   if(category==="hd")list=list.filter(r=>r.isHd);
@@ -520,7 +519,7 @@ const server=http.createServer(async(req,res)=>{
   const tagCounts=new Map();
   for(const room of feed.rooms)for(const value of Array.isArray(room.tags)?room.tags:[]){const cleanTag=String(value).normalize("NFKC").trim().replace(/^#/, "");if(cleanTag.length<2||cleanTag.length>30||/[<>\u0000-\u001f]/.test(cleanTag)||/\b(teen|underage|child|kid|preteen|lolita)\b/i.test(cleanTag))continue;const key=cleanTag.toLowerCase();tagCounts.set(key,(tagCounts.get(key)||0)+1);}
   const popularTags=[...tagCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,18).map(([tag,count])=>({tag,count}));
-  if (url.searchParams.get("summary") === "1") { const diagnostics = url.searchParams.get("diagnostics") === "1" ? { basis: "normalized_partner_feed_snapshot", rawProviderPayloadsAvailable: false, bongaRawFieldSchemaAvailable: Boolean(latestBongaRawDiagnostics), providers: summarizeProviderFeedQuality(feed.rooms), ...(latestBongaRawDiagnostics ? { bongaRawFieldSchema: latestBongaRawDiagnostics } : {}), providerIngestion: latestProviderFeedDiagnostics } : null; return send(res,200,JSON.stringify({liveCount:list.length,platforms,regions,languages,notice:feed.notice,...(coverage?{coverage}:{}),...(diagnostics?{diagnostics}:{})}),"application/json"); }
+  if (url.searchParams.get("summary") === "1") { const diagnostics = url.searchParams.get("diagnostics") === "1" ? { basis: "normalized_partner_feed_snapshot", rawProviderPayloadsAvailable: false, refreshId: latestProviderDiagnosticsSnapshot?.refreshId || null, refreshedAt: latestProviderDiagnosticsSnapshot?.refreshedAt || null, bongaRawFieldSchemaAvailable: Boolean(latestProviderDiagnosticsSnapshot?.bongaRawFieldSchema), providers: summarizeProviderFeedQuality(feed.rooms), ...(latestProviderDiagnosticsSnapshot?.bongaRawFieldSchema ? { bongaRawFieldSchema: latestProviderDiagnosticsSnapshot.bongaRawFieldSchema } : {}), providerIngestion: latestProviderDiagnosticsSnapshot?.providerIngestion || { chaturbateRegions: [], bongacams: null } } : null; return send(res,200,JSON.stringify({liveCount:list.length,platforms,regions,languages,notice:feed.notice,...(coverage?{coverage}:{}),...(diagnostics?{diagnostics}:{})}),"application/json"); }
   const page=list.slice(offset,offset+limit);
   const regionalRooms=buildRegionalRoomGroups(list,sort,8);
   const homepageTopRooms = buildTopRoomsByProviderCategory(feed.rooms);
@@ -747,8 +746,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
       title: "Couples Live Cams Online | NightCamFinds",
       description: "Browse couples live cam rooms from Chaturbate and BongaCams. Compare viewer activity, country details and current listings.",
       paragraphs: [
-        "Browse couples cams from public Chaturbate and BongaCams room listings. Compare viewer activity, room descriptions and available country information to find a live room that matches your interests. Listings can change as broadcasters go online and offline.",
-        "Room availability can change at any time. NightCamFinds does not host video or operate partner accounts; the linked platform provides the stream, moderation and any paid features."
+        "Browse couples cams from public Chaturbate and BongaCams room listings. Compare viewer activity, room descriptions and available country information to find a live room that matches your interests. Listings can change as broadcasters go online and offline.",        "Room availability can change at any time. NightCamFinds does not host video or operate partner accounts; the linked platform provides the stream, moderation and any paid features."
       ]
     }
   };
