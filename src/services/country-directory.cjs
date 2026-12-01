@@ -99,7 +99,7 @@ const LANGUAGE_ALIASES = new Map([
  ["sk","Slovak"],["slk","Slovak"],["slovak","Slovak"],["sl","Slovenian"],["slv","Slovenian"],["slovenian","Slovenian"]
 ]);
 function normalizeLanguageToken(value) {
- const key=String(value||"").normalize("NFKC").trim().toLocaleLowerCase("und").replace(/\\s+/g," ");
+ const key=String(value||"").normalize("NFKC").trim().toLocaleLowerCase("und").replace(/\s+/g," ");
  return LANGUAGE_ALIASES.get(key)||"";
 }
 function normalizeLanguages(value){
