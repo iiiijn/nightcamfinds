@@ -94,4 +94,61 @@ function summarizeBongaCountryCoverage(rows, normalizeCountry, minCount = 2) {
   };
 }
 
+
+function summarizeBongaCountryValueMapping(rows, normalizeCountry, minCount = 2) {
+  const source = Array.isArray(rows) ? rows : [];
+  const fields = ["homecountry", "country", "country_code"];
+  const summaries = fields.map((field) => {
+    const recognized = new Map();
+    const unrecognized = new Map();
+    let presentCount = 0;
+    let emptyOrNonScalarCount = 0;
+    for (const row of source) {
+      if (!row || typeof row !== "object" || Array.isArray(row) || !Object.prototype.hasOwnProperty.call(row, field)) continue;
+      const value = safeAggregateValue(row[field]);
+      if (!value) { emptyOrNonScalarCount += 1; continue; }
+      presentCount += 1;
+      const code = typeof normalizeCountry === "function" ? normalizeCountry({ [field]: row[field] }) : "";
+      const target = code ? recognized : unrecognized;
+      const key = code || value;
+      target.set(key, (target.get(key) || 0) + 1);
+    }
+    const common = (map) => [...map.entries()].filter(([, count]) => count >= minCount)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 20).map(([value, count]) => ({ value, count }));
+    const suppressed = (map) => [...map.values()].filter((count) => count < minCount).reduce((sum, count) => sum + count, 0);
+    return {
+      field, presentCount, emptyOrNonScalarCount,
+      recognizedCount: [...recognized.values()].reduce((sum, count) => sum + count, 0),
+      unrecognizedCount: [...unrecognized.values()].reduce((sum, count) => sum + count, 0),
+      recognizedCountryCodeCounts: common(recognized),
+      commonUnrecognizedValues: common(unrecognized),
+      suppressedRareRecognizedCount: suppressed(recognized),
+      suppressedRareUnrecognizedCount: suppressed(unrecognized)
+    };
+  });
+  const conflictPairs = new Map();
+  let rowsWithMultipleRecognizedExplicitCountries = 0;
+  for (const row of source) {
+    if (!row || typeof row !== "object" || Array.isArray(row)) continue;
+    const codes = [...new Set(fields.map((field) => typeof normalizeCountry === "function" ? normalizeCountry({ [field]: row[field] }) : "").filter(Boolean))].sort();
+    if (codes.length < 2) continue;
+    rowsWithMultipleRecognizedExplicitCountries += 1;
+    for (let i = 0; i < codes.length; i += 1) for (let j = i + 1; j < codes.length; j += 1) {
+      const key = codes[i] + ":" + codes[j];
+      conflictPairs.set(key, (conflictPairs.get(key) || 0) + 1);
+    }
+  }
+  return {
+    basis: "full_raw_bongacams_feed_snapshot",
+    inspectedRoomCount: source.length,
+    minimumCountForValue: minCount,
+    fields: summaries,
+    rowsWithMultipleRecognizedExplicitCountries,
+    explicitCountryConflictPairs: [...conflictPairs.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([pair, count]) => ({ pair, count }))
+  };
+}
+
 module.exports = { summarizeBongaRawFields, summarizeBongaFieldValues, summarizeBongaCountryCoverage, summarizeBongaCountryValueMapping };
