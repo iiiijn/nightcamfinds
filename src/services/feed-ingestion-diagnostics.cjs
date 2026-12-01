@@ -164,7 +164,9 @@ function summarizeSafeFieldValueShapes(rows, fields) {
 function resolveExplicitCountries(row, provider) {
   if (!row || typeof row !== "object" || Array.isArray(row)) return [];
   const fields = provider === "chaturbate" ? ["country"] : ["homecountry", "country", "country_code"];
-  return [...new Set(fields.map((field) => normalizeCountryCode(row[field])).filter(Boolean))];
+  return [...new Set(fields.map((field) => provider === "bongacams"
+    ? normalizeBongaCountry({ [field]: row[field] })
+    : normalizeCountryCode(row[field])).filter(Boolean))];
 }
 
 function resolveExplicitCountry(row, provider) {
@@ -174,12 +176,7 @@ function resolveExplicitCountry(row, provider) {
 function resolveLocationCountry(row, provider) {
   if (!row || typeof row !== "object" || Array.isArray(row)) return "";
   if (provider === "chaturbate") return resolveChaturbateCountry("", row.location);
-  const hometown = typeof row.hometown === "string" ? row.hometown.trim() : "";
-  if (!hometown) return "";
-  const exact = normalizeCountryCode(hometown);
-  if (exact) return exact;
-  const parts = hometown.split(",").map((part) => part.trim());
-  return parts.length === 2 && parts.every(Boolean) ? normalizeCountryCode(parts[1]) : "";
+  return normalizeBongaCountry({ hometown: row.hometown });
 }
 
 function summarizeFeedIngestion({ provider, rawRows = [], entries = [], pagination = null } = {}) {
