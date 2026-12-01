@@ -192,6 +192,21 @@ test("Chaturbate diagnostics count metadata presence without exposing values or 
       neitherRecognizedCount: 2,
       multipleExplicitFieldConflictCount: 0,
       conflictCountryPairCounts: []
+    },
+    countryRecovery: {
+      inspectedRoomCount: 3,
+      explicitRecognizedCount: 1,
+      locationOnlyPotentialCount: 0,
+      explicitLocationConflictCount: 0,
+      rowsWithNonFinalCandidateCount: 0,
+      rowsWithMultipleCandidateCountriesCount: 0,
+      locationShapeCounts: [
+        { shape: "undelimited_text", count: 2 },
+        { shape: "missing", count: 1 }
+      ],
+      candidatePositionCounts: [],
+      candidateCountryCounts: [],
+      explicitLocationConflictPairs: []
     }
   });
   assert.equal(JSON.stringify(result).includes("private-one"), false);
