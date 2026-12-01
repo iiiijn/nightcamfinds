@@ -558,3 +558,65 @@ test("regional feed labels are not treated as country provenance", () => {
   assert.equal(result.acceptedCountryRecovery.acceptedWithRecognizedCountryCount, 0);
   assert.deepEqual(result.acceptedCountryRecovery.countries, []);
 });
+
+
+test("Bonga feed diagnostics use the production normalizer for verified Cyrillic Ukraine aliases", () => {
+  const result = summarizeFeedIngestion({
+    provider: "bongacams",
+    rawRows: [
+      { username: "private-one", homecountry: "україна" },
+      { username: "private-two", homecountry: "украина" },
+      { username: "private-three", homecountry: " Atlantis " }
+    ],
+    entries: [
+      room("private-one", { country: "UA" }),
+      room("private-two", { country: "UA" }),
+      room("private-three", { country: "" })
+    ]
+  });
+
+  assert.deepEqual(result.countryCounts, [{ country: "UA", roomCount: 2 }]);
+  assert.equal(result.missingCountryCount, 0);
+  assert.equal(result.unrecognizedCountryCount, 1);
+  assert.equal(result.acceptedCountryRecovery.acceptedUniqueRoomCount, 3);
+  assert.equal(result.acceptedCountryRecovery.acceptedExplicitCount, 2);
+  assert.equal(result.acceptedCountryRecovery.acceptedUnclassifiedCount, 1);
+  assert.deepEqual(result.acceptedCountryRecovery.countries, [{
+    country: "UA",
+    acceptedUniqueRoomCount: 2,
+    explicitCountryCount: 2,
+    locationOnlyRecoveryCount: 0,
+    conflictingCountryCount: 0,
+    unrecognizedCountryCount: 0
+  }]);
+
+  const serialized = JSON.stringify(result);
+  for (const privateValue of ["private-one", "private-two", "private-three", "Atlantis"]) {
+    assert.equal(serialized.includes(privateValue), false);
+  }
+});
+
+test("Bonga feed diagnostics use the production normalizer for hometown aliases without city inference", () => {
+  const result = summarizeFeedIngestion({
+    provider: "bongacams",
+    rawRows: [
+      { username: "private-one", hometown: "Київ, Україна" },
+      { username: "private-two", hometown: "Украина" },
+      { username: "private-three", hometown: "Киев" }
+    ],
+    entries: [
+      room("private-one", { country: "UA" }),
+      room("private-two", { country: "UA" }),
+      room("private-three", { country: "" })
+    ]
+  });
+
+  assert.deepEqual(result.countryCounts, [{ country: "UA", roomCount: 2 }]);
+  assert.equal(result.missingCountryCount, 1);
+  assert.equal(result.unrecognizedCountryCount, 0);
+  assert.equal(result.acceptedCountryRecovery.acceptedExplicitCount, 0);
+  assert.equal(result.acceptedCountryRecovery.acceptedLocationOnlyCount, 2);
+  assert.equal(result.acceptedCountryRecovery.acceptedUnclassifiedCount, 1);
+  assert.equal(JSON.stringify(result).includes("Київ"), false);
+  assert.equal(JSON.stringify(result).includes("Киев"), false);
+});
