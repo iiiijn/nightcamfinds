@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { summarizeBongaRawFields, summarizeBongaFieldValues, summarizeBongaCountryCoverage } = require("../src/services/bonga-feed-diagnostics.cjs");
+const { summarizeBongaRawFields, summarizeBongaFieldValues, summarizeBongaCountryCoverage, summarizeBongaCountryValueMapping } = require("../src/services/bonga-feed-diagnostics.cjs");
 const { normalizeBongaCountry } = require("../src/services/bonga-country-normalizer.cjs");
 
 test("Bonga diagnostics expose field names and value types without raw values", () => {
@@ -70,4 +70,30 @@ test("Bonga country coverage counts the full feed and suppresses rare raw values
   assert.ok(!serialized.includes("private-a"));
   assert.ok(!serialized.includes("rareland"));
   assert.ok(!serialized.includes("nairobi"));
+});
+
+test("Bonga country value mapping reports recurring unsupported values and explicit field conflicts safely", () => {
+  const rows = [
+    { homecountry: "Deutschland", country: "Germany", country_code: "DE", username: "private-a" },
+    { homecountry: "Deutschland", country: "Germany", country_code: "DE", username: "private-b" },
+    { homecountry: "Россия", country: "RU", username: "private-c" },
+    { homecountry: "Россия", country: "RU", username: "private-d" },
+    { homecountry: "Rareland", username: "private-e" },
+    { homecountry: "Germany", country: "France", username: "private-f" },
+    { homecountry: "Germany", country: "France", username: "private-g" }
+  ];
+  const result = summarizeBongaCountryValueMapping(rows, normalizeBongaCountry);
+  assert.equal(result.inspectedRoomCount, 7);
+  assert.equal(result.minimumCountForValue, 2);
+  const fields = Object.fromEntries(result.fields.map(field => [field.field, field]));
+  assert.equal(fields.homecountry.recognizedCount, 4);
+  assert.equal(fields.homecountry.unrecognizedCount, 3);
+  assert.deepEqual(fields.homecountry.commonUnrecognizedValues, [{ value: "deutschland", count: 2 }]);
+  assert.deepEqual(fields.country.commonUnrecognizedValues, []);
+  assert.equal(result.rowsWithMultipleRecognizedExplicitCountries, 2);
+  assert.deepEqual(result.explicitCountryConflictPairs, [{ pair: "DE:FR", count: 2 }]);
+  const serialized = JSON.stringify(result);
+  for (const privateValue of ["private-a", "private-b", "private-c", "private-d", "private-e", "private-f", "private-g", "Rareland"]) {
+    assert.equal(serialized.includes(privateValue), false);
+  }
 });
