@@ -19,6 +19,13 @@ test("Bonga country normalization recognizes the two verified Cyrillic Ukraine h
   assert.equal(normalizeBongaCountry({ homecountry: "unknown", hometown: "украина" }), "UA");
 });
 
+test("Bonga country normalization recognizes the verified Cyrillic Kazakhstan alias", () => {
+  assert.equal(normalizeBongaCountry({ homecountry: "казахстан" }), "KZ");
+  assert.equal(normalizeBongaCountry({ homecountry: "КАЗАХСТАН" }), "KZ");
+  assert.equal(normalizeBongaCountry({ homecountry: "  КазахСТАН  " }), "KZ");
+  assert.equal(normalizeBongaCountry({ country: "unknown", hometown: "казахстан" }), "KZ");
+});
+
 test("Bonga country normalization accepts only explicit country values in hometown", () => {
   assert.equal(normalizeBongaCountry({ hometown: "Nairobi, Kenya" }), "KE");
   assert.equal(normalizeBongaCountry({ hometown: "Moscow, Russia" }), "RU");
@@ -34,6 +41,8 @@ test("Bonga country normalization does not guess from cities, languages, or arbi
   assert.equal(normalizeBongaCountry({ hometown: "Paris, France / Berlin, Germany" }), "");
   assert.equal(normalizeBongaCountry({ homecountry: "Українаx" }), "");
   assert.equal(normalizeBongaCountry({ homecountry: "украинa" }), "");
+  assert.equal(normalizeBongaCountry({ homecountry: "казахстанx" }), "");
+  assert.equal(normalizeBongaCountry({ homecountry: "bongacams" }), "");
   assert.equal(normalizeBongaCountry(null), "");
   assert.equal(normalizeBongaCountry([]), "");
 });
