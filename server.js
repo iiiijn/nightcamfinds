@@ -97,8 +97,7 @@ const MARKETS = MARKET_PRIORITY_CODES.map((code) => [code.toLowerCase(), code, M
 const GENDER = { f: "female", m: "male", t: "trans", c: "couples", s: "trans" };
 const BLOCKED = /\b(teen|teens|teenage|underage|preteen|lolita|child|children|kid|kids|young|barely\s*legal|18\s*yo|19\s*yo|#18\b|#19\b)\b/gi;
 const NAMES = {
-  US:"United States", CA:"Canada", GB:"United Kingdom", IE:"Ireland", AU:"Australia", NZ:"New Zealand",
-  DE:"Germany", AT:"Austria", CH:"Switzerland", FR:"France", BE:"Belgium", NL:"Netherlands", LU:"Luxembourg",
+  US:"United States", CA:"Canada", GB:"United Kingdom", IE:"Ireland", AU:"Australia", NZ:"New Zealand",  DE:"Germany", AT:"Austria", CH:"Switzerland", FR:"France", BE:"Belgium", NL:"Netherlands", LU:"Luxembourg",
   SE:"Sweden", NO:"Norway", DK:"Denmark", FI:"Finland", IS:"Iceland", JP:"Japan", SG:"Singapore",
   BR:"Brazil", CO:"Colombia", MX:"Mexico", AR:"Argentina", CL:"Chile", PE:"Peru", VE:"Venezuela",
   PH:"Philippines", TH:"Thailand", CN:"China", RO:"Romania", UA:"Ukraine", IT:"Italy", ES:"Spain",
@@ -197,8 +196,7 @@ async function countClick({ src, country, category="unknown", source="unknown", 
       client = await pgPool.connect();
       await client.query("BEGIN");
       const inserted = await client.query(
-        "INSERT INTO affiliate_clicks (country,category,source,campaign,placement,platform,medium,content,device,source_evidence,click_id,visit_id,landing_path,is_bot,bot_reason,page_type,is_owner_traffic) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) RETURNING id",
-        [country,category,source,campaign,src,platform,medium,content,device,sourceEvidence,clickId||null,visitId,landingPath,trafficClass === "known_bot", trafficClass === "known_bot" ? "known_bot_user_agent" : trafficClass === "suspected_bot" ? "suspected_automation_user_agent" : null, pageType,isOwnerTraffic]
+        "INSERT INTO affiliate_clicks (country,category,source,campaign,placement,platform,medium,content,device,source_evidence,click_id,visit_id,landing_path,is_bot,bot_reason,page_type,is_owner_traffic) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) RETURNING id",        [country,category,source,campaign,src,platform,medium,content,device,sourceEvidence,clickId||null,visitId,landingPath,trafficClass === "known_bot", trafficClass === "known_bot" ? "known_bot_user_agent" : trafficClass === "suspected_bot" ? "suspected_automation_user_agent" : null, pageType,isOwnerTraffic]
       );
       if (visitId) {
         await client.query(
@@ -247,7 +245,8 @@ async function countClick({ src, country, category="unknown", source="unknown", 
               [legacy.rows[0]?.id||null,clickId,country,category,source,campaign,src,medium,content,device]
             );
           }
-          await fallbackClient.query("COMMIT");          console.warn(JSON.stringify({
+          await fallbackClient.query("COMMIT");
+          console.warn(JSON.stringify({
       event: "affiliate_click_saved_without_visit_linkage",
       clickId: clickId || null,
       platform,
@@ -297,8 +296,7 @@ async function fetchChaturbateRegion(req,apiRegion,diagnosticsCollector) {
  return filterDisplayableRooms(entries);
 }
 async function fetchChaturbateRooms(req,diagnosticsCollector) {
- const results=await Promise.allSettled(CHATURBATE_API_REGIONS.map(apiRegion=>fetchChaturbateRegion(req,apiRegion,diagnosticsCollector)));
- const successful=results.filter(result=>result.status==="fulfilled");
+ const results=await Promise.allSettled(CHATURBATE_API_REGIONS.map(apiRegion=>fetchChaturbateRegion(req,apiRegion,diagnosticsCollector))); const successful=results.filter(result=>result.status==="fulfilled");
  const failed=results.map((result,index)=>result.status==="rejected"?CHATURBATE_API_REGIONS[index]:null).filter(Boolean);
  if(!successful.length)throw new Error("All Chaturbate regional feeds failed.");
  const unique=new Map();
@@ -397,8 +395,7 @@ async function approvedCountryPlatformPreference(countryCode) {
     const result = await pgPool.query(
       "SELECT preferred_platform FROM country_platform_settings WHERE country_code = $1 AND status = 'approved' AND approved_at IS NOT NULL LIMIT 1",
       [country]
-    );
-    const platform = String(result.rows[0]?.preferred_platform || "").toLowerCase();
+    );    const platform = String(result.rows[0]?.preferred_platform || "").toLowerCase();
     return ["chaturbate", "bongacams"].includes(platform) ? platform : null;
   } catch (err) {
     // Migration 004 is separate from production startup. Missing settings schema
@@ -497,8 +494,8 @@ const server=http.createServer(async(req,res)=>{
   const limit=Math.max(1,Math.min(60,Number.parseInt(url.searchParams.get("limit")||"60",10)||60));
   const offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get("offset")||"0",10)||0));
   const preferredPlatform=sort==="recommended"?await approvedCountryPlatformPreference(visitorCountry(req)):null;
-  const regionFor=room=>getDiscoveryRegion({country:room.country,partnerRegion:room.partnerRegion,apiRegion:room.apiRegion});  const languagesFor=room=>String(room.languages||"").split(/[,;|]/).map(value=>value.trim()).filter(Boolean);
-  let list=feed.rooms.slice();
+  const regionFor=room=>getDiscoveryRegion({country:room.country,partnerRegion:room.partnerRegion,apiRegion:room.apiRegion});
+  const languagesFor=room=>String(room.languages||"").split(/[,;|]/).map(value=>value.trim()).filter(Boolean);  let list=feed.rooms.slice();
   if(["female","male","trans","couples"].includes(category))list=list.filter(r=>r.gender===category);
   if(category==="hd")list=list.filter(r=>r.isHd);
   if(category==="new")list=list.filter(r=>r.isNew);
@@ -597,8 +594,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     const queryLandingPath = url.searchParams.get("lp") || "";
     const cookieLandingPath = cookieValue(req, "ncf_landing_path");
     const landingPath = isSafeLandingPath(queryLandingPath) ? queryLandingPath : isSafeLandingPath(cookieLandingPath) ? cookieLandingPath : pathname;
-    const room = isBonga ? (await rooms(req)).rooms.find(r => r.platform === platform && r.username === username) : null;
-    if (isBonga && !room) return send(res, 404, "Live room not found", "text/plain; charset=utf-8");
+    const room = isBonga ? (await rooms(req)).rooms.find(r => r.platform === platform && r.username === username) : null;    if (isBonga && !room) return send(res, 404, "Live room not found", "text/plain; charset=utf-8");
     await countClick({ src, country, category, source, sourceEvidence, campaign, medium, content, device, clickId, platform, visitId, landingPath, pageType: resolvePageType(landingPath), trafficClass: classifyUserAgent(agent), isOwnerTraffic });
     // This diagnostic records provenance without treating a fallback ID as a
     // previously established browsing session or storing raw visitor data.
@@ -697,8 +693,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     all:["Independent discovery","Who's live in your country, tonight.","Explore live rooms, compare viewer counts, and open a room on Chaturbate or BongaCams. NightCamFinds does not stream video itself.","NightCamFinds — Live cam directory"],
     live:["Live now","Rooms that are live now","Currently online rooms from partner platforms. Counts and subjects come from the feed and can change every minute.","Live cams now — NightCamFinds"],
     female:["Female live rooms","Browse female live cam rooms online","Explore female live cam rooms currently listed on Chaturbate and BongaCams. Filter by country, compare viewer activity and room details, then follow a tracked link to the partner platform.","Female Live Cam Rooms Online | NightCamFinds"],
-    male:["Male live rooms","Find male live webcam rooms online","Browse male live webcam rooms currently listed by Chaturbate and BongaCams. Compare live viewer activity, country information and room details before opening a room on its partner platform.","Male Live Webcam Rooms | NightCamFinds"],
-    trans:["Trans live rooms","Discover trans live webcam rooms","Explore public trans live cam rooms on NightCamFinds. Compare room activity and available details, then continue to the partner platform hosting the stream.","Trans Live Webcam Rooms | NightCamFinds"],
+    male:["Male live rooms","Find male live webcam rooms online","Browse male live webcam rooms currently listed by Chaturbate and BongaCams. Compare live viewer activity, country information and room details before opening a room on its partner platform.","Male Live Webcam Rooms | NightCamFinds"],    trans:["Trans live rooms","Discover trans live webcam rooms","Explore public trans live cam rooms on NightCamFinds. Compare room activity and available details, then continue to the partner platform hosting the stream.","Trans Live Webcam Rooms | NightCamFinds"],
     couples:["Couples live rooms","Find couples live cam rooms online","Discover couples cams currently listed on Chaturbate and BongaCams. Compare viewer activity, room details and available country information, then continue to the partner platform to watch and chat.","Couples Live Webcam Rooms | NightCamFinds"],
     hd:["HD","Find HD live cams","Browse rooms the feed marks as HD. Quality can change with the broadcaster's connection.","HD live cams — NightCamFinds"],
     new:["New","Find new live broadcasters","Browse rooms marked new in the live feed. Availability changes as broadcasters come online and offline.","New live cams — NightCamFinds"],
@@ -746,7 +741,8 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
       title: "Couples Live Cams Online | NightCamFinds",
       description: "Browse couples live cam rooms from Chaturbate and BongaCams. Compare viewer activity, country details and current listings.",
       paragraphs: [
-        "Browse couples cams from public Chaturbate and BongaCams room listings. Compare viewer activity, room descriptions and available country information to find a live room that matches your interests. Listings can change as broadcasters go online and offline.",        "Room availability can change at any time. NightCamFinds does not host video or operate partner accounts; the linked platform provides the stream, moderation and any paid features."
+        "Browse couples cams from public Chaturbate and BongaCams room listings. Compare viewer activity, room descriptions and available country information to find a live room that matches your interests. Listings can change as broadcasters go online and offline.",
+        "Room availability can change at any time. NightCamFinds does not host video or operate partner accounts; the linked platform provides the stream, moderation and any paid features."
       ]
     }
   };
