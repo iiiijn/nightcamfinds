@@ -71,7 +71,7 @@ test("Bonga country coverage counts the full feed and suppresses rare raw values
   assert.ok(!serialized.includes("rareland"));
   assert.ok(!serialized.includes("nairobi"));
 });
-\n
+
 test("Bonga country value mapping reports recurring unsupported values and explicit field conflicts safely", () => {
   const rows = [
     { homecountry: "Deutschland", country: "Germany", country_code: "DE", username: "private-a" },
