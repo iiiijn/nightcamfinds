@@ -94,4 +94,4 @@ function summarizeBongaCountryCoverage(rows, normalizeCountry, minCount = 2) {
   };
 }
 
-module.exports = { summarizeBongaRawFields, summarizeBongaFieldValues, summarizeBongaCountryCoverage };
+module.exports = { summarizeBongaRawFields, summarizeBongaFieldValues, summarizeBongaCountryCoverage, summarizeBongaCountryValueMapping };
