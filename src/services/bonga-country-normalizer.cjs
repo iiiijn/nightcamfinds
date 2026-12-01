@@ -3,10 +3,11 @@
 const { normalizeCountryCode } = require("./country-directory.cjs");
 
 // These exact recurring Cyrillic values were observed in the production
-// BongaCams homecountry field and independently identify Ukraine.
+// BongaCams homecountry field and independently identify Ukraine/Kazakhstan.
 const BONGA_HOMECountry_ALIASES = new Map([
   ["україна", "UA"],
-  ["украина", "UA"]
+  ["украина", "UA"],
+  ["казахстан", "KZ"]
 ]);
 
 function normalizeBongaExplicitCountry(value) {
