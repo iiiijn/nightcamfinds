@@ -5,6 +5,7 @@ const { getRoomRejectionReason } = require("./room-quality.cjs");
 const { normalizeBongaCountry } = require("./bonga-country-normalizer.cjs");
 const { summarizeCountryCandidates } = require("./country-candidate-diagnostics.cjs");
 const { summarizeCountryConflicts } = require("./country-conflict-diagnostics.cjs");
+const { summarizeChaturbateCountryRecovery } = require("./chaturbate-country-recovery-diagnostics.cjs");
 
 function rawCountryValue(row, provider) {
   if (!row || typeof row !== "object" || Array.isArray(row)) return { present: false, value: "" };
@@ -302,7 +303,7 @@ function summarizeFeedIngestion({ provider, rawRows = [], entries = [], paginati
     acceptedCountryRecovery,
     countryCounts: [...countryCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([country, roomCount]) => ({ country, roomCount })),
     rejectionReasons,
-    ...(name === "chaturbate" ? { metadata: { ...summarizeMetadataFieldPresence(raw), locationShapes: summarizeChaturbateLocationShapes(raw), safeValueShapes: summarizeSafeFieldValueShapes(raw, ["country", "location"]), countryCandidates, countryConflicts } } : { metadata: { safeValueShapes: summarizeSafeFieldValueShapes(raw, ["homecountry", "country", "country_code", "hometown"]), countryCandidates, countryConflicts } }),
+    ...(name === "chaturbate" ? { metadata: { ...summarizeMetadataFieldPresence(raw), locationShapes: summarizeChaturbateLocationShapes(raw), countryRecovery: summarizeChaturbateCountryRecovery(raw), safeValueShapes: summarizeSafeFieldValueShapes(raw, ["country", "location"]), countryCandidates, countryConflicts } } : { metadata: { safeValueShapes: summarizeSafeFieldValueShapes(raw, ["homecountry", "country", "country_code", "hometown"]), countryCandidates, countryConflicts } }),
     pagination: safePagination(pagination)
   };
 }
