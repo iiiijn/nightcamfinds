@@ -66,11 +66,11 @@ test("country feed health handles unavailable and unknown provider states safely
 
 test("server exposes provider ingestion diagnostics only through the requested summary", () => {
   const server = fs.readFileSync(path.join(__dirname, "..", "server.js"), "utf8");
-  assert.match(server, /providerIngestion: latestProviderFeedDiagnostics/);
+  assert.match(server, /providerIngestion: latestProviderDiagnosticsSnapshot\?\.providerIngestion/);
   assert.match(server, /url\.searchParams\.get\("summary"\) === "1"/);
   assert.match(server, /url\.searchParams\.get\("diagnostics"\) === "1"/);
-  assert.match(server, /latestProviderFeedDiagnostics\.chaturbateRegions\.push/);
-  assert.match(server, /latestProviderFeedDiagnostics\.bongacams=diagnostics/);
+  assert.match(server, /diagnosticsCollector\.chaturbateRegions\.push/);
+  assert.match(server, /diagnosticsCollector\.bongacams=diagnostics/);
 });
 
 

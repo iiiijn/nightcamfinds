@@ -96,11 +96,12 @@ test("server records each Chaturbate region and exposes provider diagnostics onl
   const fs = require("node:fs");
   const path = require("node:path");
   const server = fs.readFileSync(path.join(__dirname, "../server.js"), "utf8");
-  assert.ok(server.includes("latestProviderFeedDiagnostics.chaturbateRegions.push"));
+  assert.ok(server.includes("diagnosticsCollector.chaturbateRegions.push"));
   assert.ok(server.includes('summarizeFeedIngestion({provider:"chaturbate",rawRows:pages.items,entries,pagination:{...pages,pageSize:CHATURBATE_PAGE_SIZE,maxPages}})'));
   assert.ok(server.includes("pageSize:CHATURBATE_PAGE_SIZE,maxPages"));
-  assert.ok(server.includes("latestProviderFeedDiagnostics.bongacams=diagnostics"));
-  assert.ok(server.includes("providerIngestion: latestProviderFeedDiagnostics"));
+  assert.ok(server.includes("diagnosticsCollector.bongacams=diagnostics"));
+  assert.ok(server.includes("createProviderDiagnosticsSnapshot"));
+  assert.ok(server.includes("latestProviderDiagnosticsSnapshot?.providerIngestion"));
   assert.ok(server.includes('console.info("[provider-feed-diagnostics]"'));
 });
 test("feed diagnostics reject unsupported providers and sanitize pagination fields", () => {
