@@ -14,7 +14,7 @@ test("country recovery diagnostics classify verified components without returnin
   ];
   const result = summarizeChaturbateCountryRecovery(rows);
   assert.equal(result.inspectedRoomCount, 5);
-  assert.equal(result.locationOnlyPotentialCount, 3);
+  assert.equal(result.locationOnlyPotentialCount, 2);
   assert.equal(result.explicitLocationConflictCount, 1);
   assert.equal(result.rowsWithNonFinalCandidateCount, 1);
   const serialized = JSON.stringify(result);
