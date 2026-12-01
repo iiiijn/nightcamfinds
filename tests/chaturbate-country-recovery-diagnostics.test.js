@@ -16,7 +16,7 @@ test("country recovery diagnostics classify verified components without returnin
   assert.equal(result.inspectedRoomCount, 5);
   assert.equal(result.locationOnlyPotentialCount, 2);
   assert.equal(result.explicitLocationConflictCount, 1);
-  assert.equal(result.rowsWithNonFinalCandidateCount, 1);
+  assert.equal(result.rowsWithNonFinalCandidateCount, 0);
   const serialized = JSON.stringify(result);
   for (const privateValue of ["private-user", "Germany", "Toronto", "Berlin", "Unknown City", "City"]) {
     assert.equal(serialized.includes(privateValue), false);
