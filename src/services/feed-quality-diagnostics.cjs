@@ -1,5 +1,8 @@
 "use strict";
 
+const { getDiscoveryRegion } = require("./regional-discovery.cjs");
+const { normalizeLanguages } = require("./country-directory.cjs");
+
 const CATEGORIES = Object.freeze(["female", "male", "trans", "couples"]);
 const PROVIDERS = Object.freeze(["chaturbate", "bongacams"]);
 
@@ -12,11 +15,18 @@ function summarizeProviderFeedQuality(rooms) {
     const regions = {};
     let missingCountry = 0;
     let missingCategory = 0;
+    let missingLanguage = 0;
+    let languageRoomCount = 0;
+    const languages = {};
 
     for (const room of providerRooms) {
       const country = String(room.country || "").trim().toUpperCase();
       const category = String(room.gender || "").trim().toLowerCase();
-      const region = String(room.region || room.apiRegion || "unassigned").trim() || "unassigned";
+      const region = getDiscoveryRegion({ country: room.country, partnerRegion: room.partnerRegion || room.region, apiRegion: room.apiRegion });
+      const normalizedLanguages = normalizeLanguages(room.languages || room.spoken_languages || room.language).split(", ").filter(Boolean);
+      if (normalizedLanguages.length) languageRoomCount += 1;
+      else missingLanguage += 1;
+      for (const language of normalizedLanguages) languages[language] = (languages[language] || 0) + 1;
 
       if (/^[A-Z]{2}$/.test(country)) countries[country] = (countries[country] || 0) + 1;
       else missingCountry += 1;
@@ -35,6 +45,10 @@ function summarizeProviderFeedQuality(rooms) {
       missingCountryPercent: totalRooms ? Number((missingCountry / totalRooms * 100).toFixed(1)) : 0,
       missingCategory,
       missingCategoryPercent: totalRooms ? Number((missingCategory / totalRooms * 100).toFixed(1)) : 0,
+      missingLanguage,
+      missingLanguagePercent: totalRooms ? Number((missingLanguage / totalRooms * 100).toFixed(1)) : 0,
+      languageRoomCount,
+      languages: Object.entries(languages).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([language, roomCount]) => ({ language, roomCount })),
       categories,
       countries: Object.entries(countries).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([country, roomCount]) => ({ country, roomCount })),
       regions: Object.entries(regions).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([region, roomCount]) => ({ region, roomCount }))
