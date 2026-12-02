@@ -35,6 +35,12 @@ test("region and language values normalize without inferring residence from lang
  assert.equal(normalizeLanguages(["EN","Deutsch","русский","English","promo username 🔥","@model123","https://example.com"]),"English, German, Russian");
  assert.equal(normalizeLanguages("unknown language"),"");
 });
+test("both live provider normalizers use the shared canonical language dictionary",()=>{
+ const source=fs.readFileSync(path.join(__dirname,"..","server.js"),"utf8");
+ assert.ok(source.includes("languages:normalizeLanguages(room.spoken_languages||room.languages||room.language)"),"Chaturbate must use canonical language normalization");
+ assert.ok(source.includes("languages:normalizeLanguages([room.primary_language,room.secondary_language,room.language,room.languages,room.spoken_languages])"),"Bonga must normalize all supported language fields");
+ assert.equal(normalizeLanguages(["EN","Deutsch","русский","FR","promo username 🔥","@model123","https://example.com"]),"English, German, Russian, French");
+});
 test("country indexability requires ten distinct valid feed rooms",()=>{
  const rooms=Array.from({length:10},(_,i)=>({id:"chaturbate:"+i,platform:"chaturbate",country:"US"}));
  assert.equal(isValidCountryRoom(rooms[0]),true);assert.equal(isIndexableCountryRooms(rooms),true);
