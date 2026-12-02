@@ -37,11 +37,8 @@ test("region and language values normalize without inferring residence from lang
 });
 test("both live provider normalizers use the shared canonical language dictionary",()=>{
  const source=fs.readFileSync(path.join(__dirname,"..","server.js"),"utf8");
- const chaturbate=source.match(/function normalizeChaturbateRoom\\([\\s\\S]*?\\n}\\nfunction bongaGender/);
- const bonga=source.match(/function normalizeBongaRoom\\(room\\)[\\s\\S]*?languages:normalizeLanguages\\(\\[room\\.primary_language,room\\.secondary_language,room\\.language,room\\.languages,room\\.spoken_languages\\]\\)/);
- assert.ok(chaturbate,"Chaturbate runtime normalizer should be present");
- assert.match(chaturbate[0],/languages:normalizeLanguages\\(/);
- assert.ok(bonga,"Bonga runtime normalizer should use every supported language field");
+ assert.ok(source.includes("languages:normalizeLanguages(room.spoken_languages||room.languages||room.language)"),"Chaturbate must use canonical language normalization");
+ assert.ok(source.includes("languages:normalizeLanguages([room.primary_language,room.secondary_language,room.language,room.languages,room.spoken_languages])"),"Bonga must normalize all supported language fields");
  assert.equal(normalizeLanguages(["EN","Deutsch","русский","FR","promo username 🔥","@model123","https://example.com"]),"English, German, Russian, French");
 });
 test("country indexability requires ten distinct valid feed rooms",()=>{
