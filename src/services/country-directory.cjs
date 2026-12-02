@@ -76,8 +76,34 @@ function resolveChaturbateCountry(country, location) {
  return normalizeCountryCode(parts[parts.length - 1]);
 }
 function normalizeRegion(value){return textValue(value).replaceAll("\t"," ").replaceAll("\n"," ").split(" ").filter(Boolean).join(" ").slice(0,80);}
+const LANGUAGE_ALIASES = new Map([
+ ["en","English"],["eng","English"],["english","English"],
+ ["de","German"],["ger","German"],["deu","German"],["german","German"],["deutsch","German"],
+ ["fr","French"],["fra","French"],["fre","French"],["french","French"],["français","French"],
+ ["es","Spanish"],["spa","Spanish"],["spanish","Spanish"],["español","Spanish"],
+ ["it","Italian"],["ita","Italian"],["italian","Italian"],["portuguese","Portuguese"],["pt","Portuguese"],["por","Portuguese"],
+ ["ru","Russian"],["rus","Russian"],["russian","Russian"],["русский","Russian"],
+ ["uk","Ukrainian"],["ukr","Ukrainian"],["ukrainian","Ukrainian"],["українська","Ukrainian"],
+ ["pl","Polish"],["pol","Polish"],["polish","Polish"],["nl","Dutch"],["nld","Dutch"],["dut","Dutch"],["dutch","Dutch"],
+ ["sv","Swedish"],["swe","Swedish"],["swedish","Swedish"],["no","Norwegian"],["nor","Norwegian"],["norwegian","Norwegian"],
+ ["da","Danish"],["dan","Danish"],["danish","Danish"],["fi","Finnish"],["fin","Finnish"],["finnish","Finnish"],
+ ["el","Greek"],["gre","Greek"],["ell","Greek"],["greek","Greek"],["tr","Turkish"],["tur","Turkish"],["turkish","Turkish"],
+ ["ro","Romanian"],["ron","Romanian"],["rum","Romanian"],["romanian","Romanian"],["cs","Czech"],["ces","Czech"],["cze","Czech"],
+ ["hu","Hungarian"],["hun","Hungarian"],["ja","Japanese"],["jpn","Japanese"],["japanese","Japanese"],
+ ["zh","Chinese"],["zho","Chinese"],["chi","Chinese"],["chinese","Chinese"],
+ ["ko","Korean"],["kor","Korean"],["korean","Korean"],["ar","Arabic"],["ara","Arabic"],["arabic","Arabic"],
+ ["hi","Hindi"],["hin","Hindi"],["hindi","Hindi"],["th","Thai"],["tha","Thai"],["thai","Thai"],
+ ["he","Hebrew"],["heb","Hebrew"],["hebrew","Hebrew"],["id","Indonesian"],["ind","Indonesian"],["indonesian","Indonesian"],
+ ["vi","Vietnamese"],["vie","Vietnamese"],["vietnamese","Vietnamese"],["hr","Croatian"],["hrv","Croatian"],["croatian","Croatian"],
+ ["sr","Serbian"],["srp","Serbian"],["serbian","Serbian"],["bg","Bulgarian"],["bul","Bulgarian"],["bulgarian","Bulgarian"],
+ ["sk","Slovak"],["slk","Slovak"],["slovak","Slovak"],["sl","Slovenian"],["slv","Slovenian"],["slovenian","Slovenian"]
+]);
+function normalizeLanguageToken(value) {
+ const key=String(value||"").normalize("NFKC").trim().toLocaleLowerCase("und").replace(/\s+/g," ");
+ return LANGUAGE_ALIASES.get(key)||"";
+}
 function normalizeLanguages(value){
- const values=(Array.isArray(value)?value:[value]).map(textValue).flatMap(v=>v.split(/[,;|]/)).map(v=>v.trim()).filter(Boolean);
+ const values=(Array.isArray(value)?value:[value]).map(textValue).flatMap(v=>v.split(/[,;|]/)).map(normalizeLanguageToken).filter(Boolean);
  return [...new Set(values)].slice(0,8).join(", ");
 }
 function isValidCountryRoom(room){
@@ -149,4 +175,4 @@ function buildHtmlSitemap(origin,rooms,countryEntries){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site Map | NightCamFinds</title><meta name="description" content="Explore NightCamFinds live room categories, country directories and broadcaster information."><meta name="robots" content="index,follow"><link rel="canonical" href="'+escapeHtml(base+"/sitemap/")+'"><style>body{font-family:system-ui,sans-serif;line-height:1.6;max-width:960px;margin:0 auto;padding:24px;color:#20212a}a{color:#2455a4;text-decoration:none}a:hover{text-decoration:underline}.brand{font-weight:800;font-size:1.25rem;color:inherit}.intro{max-width:720px;color:#555}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}section{border:1px solid #e5e7eb;border-radius:12px;padding:16px}h1{margin-bottom:4px}h2{font-size:1.05rem;margin-top:0}ul{padding-left:20px;margin-bottom:0}li{margin:6px 0}.note{font-size:.9rem;color:#666}@media(max-width:520px){body{padding:16px}}</style></head><body><a class="brand" href="/">NightCamFinds</a><h1>Site Map</h1><p class="intro">Find your way around NightCamFinds. Browse live room categories, explore countries with sufficient current room inventory, or learn about the directory.</p><main>'+sectionMarkup+'<section><h2>Discover by country</h2><ul><li><a href="/countries/">Browse all countries</a></li></ul>'+countryMarkup+'<p class="note">Country links appear when the partner feeds contain at least 10 distinct valid live rooms for that country. Availability can change.</p></section></main><p class="note">NightCamFinds is an independent 18+ discovery directory. Streams and broadcaster accounts are provided by partner platforms.</p></body></html>';
 }
 
-module.exports={normalizeCountryCode,resolveChaturbateCountry,normalizeRegion,normalizeLanguages,isValidCountryRoom,isIndexableCountryRooms,buildCountrySitemap,buildHtmlSitemap};
+module.exports={normalizeCountryCode,resolveChaturbateCountry,normalizeRegion,normalizeLanguageToken,normalizeLanguages,isValidCountryRoom,isIndexableCountryRooms,buildCountrySitemap,buildHtmlSitemap};

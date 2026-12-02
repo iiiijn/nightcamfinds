@@ -32,6 +32,8 @@ test("Chaturbate country resolution accepts explicit country names and unambiguo
 test("region and language values normalize without inferring residence from language",()=>{
  assert.equal(normalizeRegion("  Bavaria  "),"Bavaria");assert.equal(normalizeLanguages(["English","German","English"]),"English, German");
  assert.equal(normalizeLanguages({name:"French"}),"French");assert.equal(normalizeRegion(""),"");
+ assert.equal(normalizeLanguages(["EN","Deutsch","русский","English","promo username 🔥","@model123","https://example.com"]),"English, German, Russian");
+ assert.equal(normalizeLanguages("unknown language"),"");
 });
 test("country indexability requires ten distinct valid feed rooms",()=>{
  const rooms=Array.from({length:10},(_,i)=>({id:"chaturbate:"+i,platform:"chaturbate",country:"US"}));
