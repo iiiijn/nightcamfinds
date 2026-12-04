@@ -8,7 +8,8 @@ const {
   countCountryContentWords,
   getEligibleCountrySitemapSlugs,
   getCountrySitemapDiagnostics,
-  MINIMUM_INDEXABLE_COUNTRY_ROOMS
+  MINIMUM_INDEXABLE_COUNTRY_ROOMS,
+  MIN_WORDS_BY_TIER
 } = require("../src/services/country-sitemap-eligibility.cjs");
 const { summarizeCountryRouteHealth } = require("../src/services/country-route-health.cjs");
 const { COUNTRIES } = require("../country-pages.js");
