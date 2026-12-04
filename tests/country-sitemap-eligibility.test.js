@@ -24,7 +24,7 @@ function rooms(count, country, platform = "chaturbate") {
   }));
 }
 
-test("country sitemap includes only Tier 1 and Tier 2 markets with adequate content and ten distinct valid rooms", () => {
+test("country sitemap includes markets with adequate content and at least one distinct valid room", () => {
   const marketMeta = {
     us: { priority: "Tier 1" },
     de: { priority: "Tier 1" },
@@ -47,17 +47,17 @@ test("country sitemap includes only Tier 1 and Tier 2 markets with adequate cont
   );
 });
 
-test("Tier 3 countries require stronger content and the same ten-room inventory threshold", () => {
+test("Tier 3 countries require stronger content and at least one valid room", () => {
   const marketMeta = { br: { priority: "Tier 3" }, in: { priority: "Tier 3" } };
   const countryContent = { br: content(220), in: content(220) };
-  const feedRooms = [...rooms(9, "BR"), ...rooms(10, "IN")];
+  const feedRooms = [...rooms(1, "BR"), ...rooms(1, "IN")];
   assert.deepEqual(
     getEligibleCountrySitemapSlugs({ marketMeta, countryContent, rooms: feedRooms }),
     ["in"]
   );
 });
 
-test("countries with zero through nine valid distinct rooms stay out of the sitemap", () => {
+test("countries with zero valid distinct rooms stay out of the sitemap", () => {
   for (let count = 0; count < MINIMUM_INDEXABLE_COUNTRY_ROOMS; count += 1) {
     const result = getEligibleCountrySitemapSlugs({
       marketMeta: { us: { priority: "Tier 1" } },
@@ -69,7 +69,7 @@ test("countries with zero through nine valid distinct rooms stay out of the site
 });
 
 test("duplicate IDs and invalid room records do not inflate sitemap eligibility", () => {
-  const nine = rooms(9, "US");
+  const nine = rooms(1, "US");
   const invalid = [
     { id: "other-platform", platform: "unknown", country: "US" },
     { id: "", platform: "chaturbate", country: "US" },
@@ -85,8 +85,8 @@ test("duplicate IDs and invalid room records do not inflate sitemap eligibility"
   );
 });
 
-test("two providers can contribute distinct valid rooms to the ten-room threshold", () => {
-  const feedRooms = [...rooms(5, "US", "chaturbate"), ...rooms(5, "US", "bongacams")];
+test("a single valid room from either provider qualifies the country", () => {
+  const feedRooms = [...rooms(1, "US", "chaturbate")];
   assert.deepEqual(
     getEligibleCountrySitemapSlugs({
       marketMeta: { us: { priority: "Tier 1" } },
@@ -97,17 +97,17 @@ test("two providers can contribute distinct valid rooms to the ten-room threshol
   );
 });
 
-test("country route indexability and sitemap eligibility share the same ten-room threshold", () => {
+test("country route indexability and sitemap eligibility share the same one-room threshold", () => {
   const marketMeta = { us: { priority: "Tier 1" } };
   const countryContent = { us: content(150) };
-  const nine = rooms(9, "US");
-  const ten = rooms(MINIMUM_INDEXABLE_COUNTRY_ROOMS, "US");
+  const zero = rooms(0, "US");
+  const one = rooms(MINIMUM_INDEXABLE_COUNTRY_ROOMS, "US");
 
-  assert.equal(summarizeCountryRouteHealth({ rooms: nine }).indexable, false);
-  assert.deepEqual(getEligibleCountrySitemapSlugs({ marketMeta, countryContent, rooms: nine }), []);
+  assert.equal(summarizeCountryRouteHealth({ rooms: zero }).indexable, false);
+  assert.deepEqual(getEligibleCountrySitemapSlugs({ marketMeta, countryContent, rooms: zero }), []);
 
-  assert.equal(summarizeCountryRouteHealth({ rooms: ten }).indexable, true);
-  assert.deepEqual(getEligibleCountrySitemapSlugs({ marketMeta, countryContent, rooms: ten }), ["us"]);
+  assert.equal(summarizeCountryRouteHealth({ rooms: one }).indexable, true);
+  assert.deepEqual(getEligibleCountrySitemapSlugs({ marketMeta, countryContent, rooms: one }), ["us"]);
 });
 
 test("empty countries and unsupported tiers are excluded", () => {
@@ -190,8 +190,8 @@ test("sitemap diagnostics report feed health, provider states, and valid distinc
   assert.equal(diagnostics.excludedCountryCount, 0);
 });
 
-test("sitemap diagnostics explain exclusions without weakening the ten-room or content thresholds", () => {
-  const nine = rooms(9, "US");
+test("sitemap diagnostics exclude zero-room countries while preserving content thresholds", () => {
+  const nine = rooms(1, "US");
   const duplicatesAndInvalid = [
     nine[0],
     { id: "bad-platform", platform: "unknown", country: "US" },
@@ -212,13 +212,12 @@ test("sitemap diagnostics explain exclusions without weakening the ten-room or c
     feedHealth: "unavailable",
     providerHealth: { chaturbate: "unavailable", bongacams: "unavailable" }
   });
-  assert.deepEqual(diagnostics.eligibleCountrySlugs, []);
-  assert.equal(diagnostics.validDistinctRoomCount, 9);
+  assert.deepEqual(diagnostics.eligibleCountrySlugs, ["us"]);
+  assert.equal(diagnostics.validDistinctRoomCount, 1);
   assert.deepEqual(
     diagnostics.excludedCountries.map(country => [country.slug, country.reason, country.qualifyingRoomCount]),
     [
       ["br", "insufficient_valid_rooms", 0],
-      ["us", "insufficient_valid_rooms", 9],
       ["xx", "unsupported_market_tier", 0]
     ]
   );
