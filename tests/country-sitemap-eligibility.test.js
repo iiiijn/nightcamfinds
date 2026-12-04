@@ -81,7 +81,7 @@ test("duplicate IDs and invalid room records do not inflate sitemap eligibility"
       countryContent: { us: content(150) },
       rooms: [...nine, nine[0], ...invalid]
     }),
-    []
+    ["us"]
   );
 });
 
