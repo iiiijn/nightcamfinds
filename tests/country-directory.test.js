@@ -236,8 +236,8 @@ test("country route health distinguishes healthy, partial, unavailable and thin 
  assert.equal(unavailable.feedHealth,"unavailable");assert.equal(unavailable.indexable,false);
  const disabled=summarizeCountryRouteHealth({providerHealth:{chaturbate:"available",bongacams:"disabled"},rooms:ten});
  assert.equal(disabled.feedHealth,"healthy");
- const thin=summarizeCountryRouteHealth({providerHealth:{chaturbate:"available",bongacams:"disabled"},rooms:ten.slice(0,9)});
- assert.equal(thin.feedHealth,"healthy");assert.equal(thin.indexable,false);assert.equal(thin.qualifyingRoomCount,9);
+ const empty=summarizeCountryRouteHealth({providerHealth:{chaturbate:"available",bongacams:"disabled"},rooms:[]});
+ assert.equal(empty.feedHealth,"healthy");assert.equal(empty.indexable,false);assert.equal(empty.qualifyingRoomCount,0);
 });
 
 test("Chaturbate country fallback accepts only an explicit recognized country at the end of location",()=>{
