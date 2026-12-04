@@ -9,7 +9,7 @@ const { normalizeViewerCount, firstValidViewerCount } = require("./src/services/
 const { getCountryPage, COUNTRIES: COUNTRY_PAGE_CONTENT } = require("./country-pages.js");
 const { resolveChaturbateCountry, normalizeRegion, normalizeLanguages, buildHtmlSitemap } = require("./src/services/country-directory.cjs");
 const { summarizeCountryRouteHealth } = require("./src/services/country-route-health.cjs");
-const { getEligibleCountrySitemapSlugs } = require("./src/services/country-sitemap-eligibility.cjs");
+const { getEligibleCountrySitemapSlugs, getCountrySitemapDiagnostics } = require("./src/services/country-sitemap-eligibility.cjs");
 const { renderCategorySeoHtml } = require("./src/services/category-seo-renderer.cjs");
 const { renderRoomCards, renderHeroCopy, plainText } = require("./src/services/room-page-renderer.cjs");
 const { classifyUserAgent } = require("./src/services/traffic-quality.cjs");
@@ -469,9 +469,16 @@ const server=http.createServer(async(req,res)=>{
   if(pathname==="/robots.txt") return send(res,200,`User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /dashboard.html\nDisallow: /dashboard-v2.html\nDisallow: /dashboard-ui.html\nDisallow: /analytics-dashboard.html\nDisallow: /campaign-center.html\nDisallow: /promotools.html\nDisallow: /revenue.html\nDisallow: /go/\nDisallow: /bgo/\nDisallow: /api/\nSitemap: ${pageOrigin(req)}/sitemap.xml\n`,"text/plain");
   if (pathname === "/sitemap.xml") {
     const feed = await rooms(req);
-    const eligibleCountrySlugs = getEligibleCountrySitemapSlugs({ marketMeta: MARKET_META, countryContent: COUNTRY_PAGE_CONTENT, rooms: feed.rooms });
-    console.info("[country-sitemap]", JSON.stringify({ status: 200, feedRoomCount: feed.rooms.length, eligibleCountryCount: eligibleCountrySlugs.length, eligibleCountrySlugs }));
-    return send(res, 200, sitemap(pageOrigin(req), eligibleCountrySlugs), "application/xml");
+    const routeHealth = summarizeCountryRouteHealth({ providerHealth: feed.providerHealth, rooms: feed.rooms });
+    const diagnostics = getCountrySitemapDiagnostics({
+      marketMeta: MARKET_META,
+      countryContent: COUNTRY_PAGE_CONTENT,
+      rooms: feed.rooms,
+      feedHealth: routeHealth.feedHealth,
+      providerHealth: feed.providerHealth
+    });
+    console.info("[country-sitemap]", JSON.stringify({ status: 200, ...diagnostics }));
+    return send(res, 200, sitemap(pageOrigin(req), diagnostics.eligibleCountrySlugs), "application/xml");
   }
   if (pathname === "/sitemap/" || pathname === "/sitemap") {
     const feed = await rooms(req);

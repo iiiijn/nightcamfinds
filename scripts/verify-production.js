@@ -82,7 +82,7 @@ const patchedRegionalServerSource = chaturbateRegionPatch.patchChaturbateApiRegi
 if (!patchedRegionalServerSource.includes("NIGHTCAMFINDS_CHATURBATE_API_REGION_V1")) fail("Chaturbate API region preservation patch marker is missing");
 if (serverSource.includes("const countryMatch = pathname.match(")) fail("duplicate early country route remains in the server");
 if (!serverSource.includes("summarizeCountryRouteHealth({ providerHealth: feed.providerHealth, rooms: countryRooms })") || !serverSource.includes("routeHealth.indexable")) fail("country pages must use the minimum indexable room threshold and provider-health diagnostics");
-if (!serverSource.includes("getEligibleCountrySitemapSlugs") || !serverSource.includes("sitemap(pageOrigin(req), eligibleCountrySlugs)")) fail("dynamic country sitemap content and live-feed eligibility filtering are missing");
+if (!serverSource.includes("getCountrySitemapDiagnostics") || !serverSource.includes("sitemap(pageOrigin(req), diagnostics.eligibleCountrySlugs)")) fail("dynamic country sitemap content and live-feed eligibility filtering are missing");
 if (!serverSource.includes("buildHtmlSitemap") || !serverSource.includes('pathname === "/sitemap/"')) fail("feed-backed HTML sitemap route is missing");
 if (!serverSource.includes("html = renderHeroCopy(html, copy)")) fail("server pages must render hero copy through the safe renderer");
 
