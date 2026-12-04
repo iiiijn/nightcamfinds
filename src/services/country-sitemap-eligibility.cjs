@@ -37,26 +37,63 @@ function countIndexableCountryRooms(rooms = []) {
   return uniqueByCountry;
 }
 
-function getEligibleCountrySitemapSlugs({ marketMeta = {}, countryContent = {}, rooms = [] } = {}) {
+function getCountrySitemapDiagnostics({ marketMeta = {}, countryContent = {}, rooms = [], feedHealth = "unknown", providerHealth = {} } = {}) {
   const roomIdsByCountry = countIndexableCountryRooms(rooms);
-  return Object.keys(marketMeta)
-    .map((slug) => String(slug).toLowerCase())
-    .filter((slug) => {
-      if (!/^[a-z]{2}$/.test(slug)) return false;
-      const priority = marketMeta[slug] && marketMeta[slug].priority;
-      const minimumWords = MIN_WORDS_BY_TIER[priority];
-      if (!minimumWords) return false;
-      const qualifyingRoomCount = roomIdsByCountry.get(slug)?.size || 0;
-      if (qualifyingRoomCount < MINIMUM_INDEXABLE_COUNTRY_ROOMS) return false;
-      return countCountryContentWords(countryContent[slug]) >= minimumWords;
-    })
-    .sort();
+  const eligibleCountrySlugs = [];
+  const excludedCountries = [];
+
+  for (const rawSlug of Object.keys(marketMeta).sort()) {
+    const slug = String(rawSlug).toLowerCase();
+    const priority = marketMeta[rawSlug] && marketMeta[rawSlug].priority;
+    const minimumWords = MIN_WORDS_BY_TIER[priority];
+    const qualifyingRoomCount = roomIdsByCountry.get(slug)?.size || 0;
+    const contentWordCount = countCountryContentWords(countryContent[slug]);
+    let exclusionReason = "";
+
+    if (!/^[a-z]{2}$/.test(slug)) exclusionReason = "invalid_country_slug";
+    else if (!minimumWords) exclusionReason = "unsupported_market_tier";
+    else if (qualifyingRoomCount < MINIMUM_INDEXABLE_COUNTRY_ROOMS) exclusionReason = "insufficient_valid_rooms";
+    else if (contentWordCount < minimumWords) exclusionReason = "insufficient_country_content";
+
+    if (exclusionReason) {
+      excludedCountries.push({
+        slug,
+        priority: priority || null,
+        qualifyingRoomCount,
+        requiredRoomCount: MINIMUM_INDEXABLE_COUNTRY_ROOMS,
+        contentWordCount,
+        requiredContentWords: minimumWords || null,
+        reason: exclusionReason
+      });
+    } else {
+      eligibleCountrySlugs.push(slug);
+    }
+  }
+
+  return {
+    feedHealth,
+    providerHealth: {
+      chaturbate: providerHealth.chaturbate || "unknown",
+      bongacams: providerHealth.bongacams || "unknown"
+    },
+    totalFeedRoomCount: Array.isArray(rooms) ? rooms.length : 0,
+    validDistinctRoomCount: [...roomIdsByCountry.values()].reduce((sum, ids) => sum + ids.size, 0),
+    eligibleCountryCount: eligibleCountrySlugs.length,
+    eligibleCountrySlugs,
+    excludedCountryCount: excludedCountries.length,
+    excludedCountries
+  };
+}
+
+function getEligibleCountrySitemapSlugs(options = {}) {
+  return getCountrySitemapDiagnostics(options).eligibleCountrySlugs;
 }
 
 module.exports = {
   countCountryContentWords,
   countIndexableCountryRooms,
   getEligibleCountrySitemapSlugs,
+  getCountrySitemapDiagnostics,
   MINIMUM_INDEXABLE_COUNTRY_ROOMS,
   MIN_WORDS_BY_TIER
 };
