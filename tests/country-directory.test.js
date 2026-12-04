@@ -41,10 +41,12 @@ test("both live provider normalizers use the shared canonical language dictionar
  assert.ok(source.includes("languages:normalizeLanguages([room.primary_language,room.secondary_language,room.language,room.languages,room.spoken_languages])"),"Bonga must normalize all supported language fields");
  assert.equal(normalizeLanguages(["EN","Deutsch","русский","FR","promo username 🔥","@model123","https://example.com"]),"English, German, Russian, French");
 });
-test("country indexability requires ten distinct valid feed rooms",()=>{
+test("country indexability requires one distinct valid feed room by default",()=>{
  const rooms=Array.from({length:10},(_,i)=>({id:"chaturbate:"+i,platform:"chaturbate",country:"US"}));
  assert.equal(isValidCountryRoom(rooms[0]),true);assert.equal(isIndexableCountryRooms(rooms),true);
- assert.equal(isIndexableCountryRooms(rooms.slice(0,9)),false);
+ assert.equal(isIndexableCountryRooms(rooms.slice(0,1)),true);
+ assert.equal(isIndexableCountryRooms([],1),false);
+ assert.equal(isIndexableCountryRooms(rooms.slice(0,9),10),false);
  assert.equal(isIndexableCountryRooms([...rooms,{...rooms[0]}]),true);
  assert.equal(isIndexableCountryRooms(rooms.map(r=>({...r,platform:"unknown"}))),false);
  assert.equal(isIndexableCountryRooms(rooms.map(r=>({...r,country:""}))),false);
@@ -52,7 +54,7 @@ test("country indexability requires ten distinct valid feed rooms",()=>{
 test("sitemap excludes thin, duplicate, invalid and unknown-country rooms",()=>{
  const rooms=[...Array.from({length:10},(_,i)=>({id:"us:"+i,platform:"chaturbate",country:"US"})),...Array.from({length:9},(_,i)=>({id:"gb:"+i,platform:"bongacams",country:"GB"})),...Array.from({length:12},(_,i)=>({id:"de:"+i,platform:"bongacams",country:"Germany"})),{id:"us:0",platform:"chaturbate",country:"US"},{id:"invalid",platform:"unknown",country:"US"}];
  const xml=buildCountrySitemap("https://nightcamfinds.com",rooms,[{slug:"us",code:"US"},{slug:"gb",code:"GB"},{slug:"de",code:"DE"}]);
- assert.match(xml,/\/country\/us\//);assert.doesNotMatch(xml,/\/country\/gb\//);assert.match(xml,/\/country\/de\//);
+ assert.match(xml,/\/country\/us\//);assert.match(xml,/\/country\/gb\//);assert.match(xml,/\/country\/de\//);
  assert.doesNotMatch(xml,/<lastmod>/);
 });
 test("sitemap includes lastmod only when an explicit valid page modification date is supplied",()=>{
@@ -171,7 +173,7 @@ test("country pages publish valid FAQPage structured data from their visible FAQ
  }
 });
 
-test("country startup patch renders live room cards, applies the ten-room robots gate and builds a feed-backed sitemap",()=>{
+test("country startup patch renders live room cards and builds a feed-backed sitemap",()=>{
  const source=fs.readFileSync(path.join(__dirname,"..","scripts","patch-country-directory.js"),"utf8");
  assert.match(source,/rankRoomsByPreferredPlatform\(feed\.rooms\.filter\(\(room\) => room\.country === iso\)/);
  assert.match(source,/renderRoomCards\(countryRooms\.slice\(0, 60\)/);
@@ -274,7 +276,7 @@ test("country startup patch uses strict Chaturbate country fallback and remains 
  assert.equal(patchServerSource(patched),patched);
 });
 
-test("HTML sitemap lists real discovery pages and only countries meeting the ten-room threshold",()=>{
+test("HTML sitemap lists real discovery pages and countries with one valid live room",()=>{
  const {buildHtmlSitemap}=require("../src/services/country-directory.cjs");
  const rooms=[
   ...Array.from({length:10},(_,i)=>({id:"us:"+i,platform:"chaturbate",country:"US"})),
@@ -287,8 +289,8 @@ test("HTML sitemap lists real discovery pages and only countries meeting the ten
  assert.ok(html.includes("<title>Site Map | NightCamFinds</title>"));
  assert.ok(html.includes('href="/male/">Male models'));
  assert.ok(html.includes('href="/country/us/">United States'));
- assert.ok(!html.includes('href="/country/gb/">'));
- assert.ok(html.includes("at least 10 distinct valid live rooms"));
+ assert.ok(html.includes('href="/country/gb/">'));
+ assert.ok(html.includes("at least one distinct valid live room"));
  assert.ok(!html.includes("/guides/"));
 });
 test("country startup patch adds the HTML sitemap and keeps runtime robots exclusions synchronized",()=>{
