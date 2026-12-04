@@ -11,6 +11,8 @@ const {
   MINIMUM_INDEXABLE_COUNTRY_ROOMS
 } = require("../src/services/country-sitemap-eligibility.cjs");
 const { summarizeCountryRouteHealth } = require("../src/services/country-route-health.cjs");
+const { COUNTRIES } = require("../country-pages.js");
+const { MARKET_META } = require("../src/config/market-countries.cjs");
 
 function content(wordCount) {
   return { name: "Sample", intro: Array(wordCount).fill("useful").join(" ") };
@@ -236,6 +238,21 @@ test("sitemap diagnostics distinguish insufficient content from insufficient roo
     diagnostics.excludedCountries.map(country => [country.slug, country.reason, country.contentWordCount, country.requiredContentWords]),
     [["us", "insufficient_country_content", 99, 100]]
   );
+});
+
+
+test("all 56 payout markets have country content and meet their configured SEO word threshold", () => {
+  const payoutCountrySlugs = "no ch us se gb dk au ca de cz at be ee fr fi il nz nl it sk jp ru ie si pl is lv gr es lt lu ae ro hu tr cy bg hr pt mk sg za bh jo rs ar kz ua by cn mx md ba br eg in".split(" ");
+  assert.equal(payoutCountrySlugs.length, 56);
+  for (const slug of payoutCountrySlugs) {
+    assert.ok(MARKET_META[slug], "missing market metadata for " + slug);
+    assert.ok(COUNTRIES[slug], "missing country content for " + slug);
+    const tier = MARKET_META[slug].priority;
+    const required = MIN_WORDS_BY_TIER[tier];
+    assert.ok(required, "missing SEO tier for " + slug);
+    assert.ok(countCountryContentWords(COUNTRIES[slug]) >= required,
+      slug + " has insufficient country content");
+  }
 });
 
 test("empty or missing feed data produces explicit insufficient-room diagnostics", () => {
