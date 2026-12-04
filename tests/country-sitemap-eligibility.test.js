@@ -226,7 +226,7 @@ test("sitemap diagnostics explain exclusions without weakening the ten-room or c
 test("sitemap diagnostics distinguish insufficient content from insufficient room inventory", () => {
   const diagnostics = getCountrySitemapDiagnostics({
     marketMeta: { us: { priority: "Tier 1" }, ru: { priority: "Tier 3" } },
-    countryContent: { us: content(99), ru: content(180) },
+    countryContent: { us: content(98), ru: content(180) },
     rooms: [...rooms(10, "US"), ...rooms(10, "RU")],
     feedHealth: "healthy",
     providerHealth: { chaturbate: "available", bongacams: "available" }
@@ -234,7 +234,7 @@ test("sitemap diagnostics distinguish insufficient content from insufficient roo
   assert.deepEqual(diagnostics.eligibleCountrySlugs, ["ru"]);
   assert.deepEqual(
     diagnostics.excludedCountries.map(country => [country.slug, country.reason, country.contentWordCount, country.requiredContentWords]),
-    [["us", "insufficient_country_content", 100, 100]]
+    [["us", "insufficient_country_content", 99, 100]]
   );
 });
 
