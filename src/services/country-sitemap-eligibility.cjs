@@ -2,7 +2,7 @@
 
 const { isValidCountryRoom, normalizeCountryCode } = require("./country-directory.cjs");
 
-const MINIMUM_INDEXABLE_COUNTRY_ROOMS = 10;
+const MINIMUM_INDEXABLE_COUNTRY_ROOMS = 1;
 const MIN_WORDS_BY_TIER = Object.freeze({
   "Tier 1": 100,
   "Tier 2": 100,
