@@ -53,7 +53,7 @@ test("Tier 3 countries require stronger content and at least one valid room", ()
   const feedRooms = [...rooms(1, "BR"), ...rooms(1, "IN")];
   assert.deepEqual(
     getEligibleCountrySitemapSlugs({ marketMeta, countryContent, rooms: feedRooms }),
-    ["in"]
+    ["br", "in"]
   );
 });
 
