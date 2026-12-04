@@ -132,9 +132,10 @@ test("word count includes paragraph and FAQ content", () => {
 
 test("production sitemap route uses the shared eligibility helper and live feed", () => {
   const server = fs.readFileSync(path.join(__dirname, "..", "server.js"), "utf8");
-  assert.match(server, /getEligibleCountrySitemapSlugs\(\s*\{\s*marketMeta:\s*MARKET_META,\s*countryContent:\s*COUNTRY_PAGE_CONTENT,\s*rooms:\s*feed\.rooms\s*\}\s*\)/);
+  assert.match(server, /getCountrySitemapDiagnostics\(\s*\{\s*marketMeta:\s*MARKET_META,\s*countryContent:\s*COUNTRY_PAGE_CONTENT,\s*rooms:\s*feed\.rooms/);
   assert.ok(server.includes('if (pathname === "/sitemap.xml") {'));
-  assert.ok(server.includes('sitemap(pageOrigin(req), eligibleCountrySlugs)'));
+  assert.ok(server.includes("diagnostics.eligibleCountrySlugs"));
+  assert.ok(server.includes("sitemap(pageOrigin(req), diagnostics.eligibleCountrySlugs)"));
 });
 
 
@@ -159,8 +160,8 @@ test("production XML sitemap emits an eligibility diagnostic for its generated c
   const sitemapEnd = server.indexOf('if (pathname === "/sitemap/"', sitemapStart);
   const route = server.slice(sitemapStart, sitemapEnd);
   assert.ok(route.includes('console.info("[country-sitemap]"'));
-  assert.ok(route.includes("eligibleCountryCount: eligibleCountrySlugs.length"));
-  assert.ok(route.includes("eligibleCountrySlugs"));
+  assert.ok(route.includes("...diagnostics"));
+  assert.ok(route.includes("diagnostics.eligibleCountrySlugs"));
 });
 
 test("Search Console discovered country slugs resolve to country content", () => {
