@@ -1,7 +1,7 @@
 "use strict";
 
 const TRAILING_SLASH_ROUTES = new Set([
-  "/female", "/male", "/trans", "/couples", "/hd", "/new", "/popular", "/countries"
+  "/female", "/male", "/trans", "/couples", "/hd", "/new", "/popular", "/countries", "/earn", "/guides"
 ]);
 
 function canonicalSeoRedirectPath(pathname) {

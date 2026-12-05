@@ -291,7 +291,8 @@ test("HTML sitemap lists real discovery pages and countries with one valid live 
  assert.ok(html.includes('href="/country/us/">United States'));
  assert.ok(html.includes('href="/country/gb/">'));
  assert.ok(html.includes("at least one distinct valid live room"));
- assert.ok(!html.includes("/guides/"));
+ assert.ok(html.includes('href="/guides/">Live cam discovery guides'));
+ assert.ok(html.includes('href="/earn/">Affiliate earning opportunities'));
 });
 test("country startup patch adds the HTML sitemap and keeps runtime robots exclusions synchronized",()=>{
  const source=fs.readFileSync(path.join(__dirname,"..","server.js"),"utf8");
@@ -305,7 +306,8 @@ test("country startup patch adds the HTML sitemap and keeps runtime robots exclu
 test("checked-in sitemap fallback excludes nonexistent guide URLs and advertises the HTML sitemap",()=>{
  const xml=fs.readFileSync(path.join(__dirname,"..","public","sitemap.xml"),"utf8");
  assert.ok(xml.includes("https://nightcamfinds.com/sitemap/"));
- assert.ok(!xml.includes("/guides/"));
+ assert.ok(xml.includes("https://nightcamfinds.com/guides/"));
+ assert.ok(fs.existsSync(path.join(__dirname,"..","public","guides.html")));
 });
 
 test("homepage discovery footer links to the HTML sitemap",()=>{
@@ -338,10 +340,10 @@ test("static public SEO assets use unique canonical sitemap URLs and protect pri
 
 test("XML sitemap contains curated discovery and trust pages, not unverified thin routes",()=>{
  const xml=buildCountrySitemap("https://nightcamfinds.com",[],[]);
- for(const path of ["/","/female/","/male/","/trans/","/couples/","/hd/","/new/","/countries/","/sitemap/","/about","/affiliate-disclosure","/privacy","/terms","/contact"]){
+ for(const path of ["/","/female/","/male/","/trans/","/couples/","/hd/","/new/","/countries/","/sitemap/","/about","/affiliate-disclosure","/privacy","/terms","/contact","/broadcast","/earn/","/guides/"]){
   assert.ok(xml.includes("<loc>https://nightcamfinds.com"+path+"</loc>"),"missing curated sitemap path "+path);
  }
- for(const path of ["/live/","/popular/","/broadcast"]){
+ for(const path of ["/live/","/popular/"]){
   assert.ok(!xml.includes("<loc>https://nightcamfinds.com"+path+"</loc>"),"unverified route must stay out of XML sitemap: "+path);
  }
 });
@@ -374,8 +376,11 @@ test("static fallback sitemap matches the curated discovery set",()=>{
  const sitemap=fs.readFileSync(path.join(__dirname,"..","public","sitemap.xml"),"utf8");
  assert.match(sitemap,/https:\/\/nightcamfinds\.com\/female\//);
  assert.match(sitemap,/https:\/\/nightcamfinds\.com\/countries\//);
- for(const path of ["/live/","/popular/","/broadcast"]){
+ for(const path of ["/live/","/popular/"]){
   assert.ok(!sitemap.includes("https://nightcamfinds.com"+path),"static fallback must omit "+path);
+ }
+ for(const path of ["/broadcast","/earn/","/guides/"]){
+  assert.ok(sitemap.includes("<loc>https://nightcamfinds.com"+path+"</loc>"),"static fallback must include verified page "+path);
  }
 });
 
@@ -384,4 +389,19 @@ test("country route passes only currently indexable markets into related links",
  const source=fs.readFileSync(path.join(__dirname,"..","scripts","patch-country-directory.js"),"utf8");
  assert.match(source,/const eligibleCountrySlugs = Object\.entries\(COUNTRIES\)\.filter\(\(\[slug, country\]\) => isIndexableCountryRooms\(feed\.rooms\.filter\(\(room\) => room\.country === country\.code\)\)\)\.map\(\(\[slug\]\) => slug\);/);
  assert.match(source,/getCountryPage\(countryRoute\[1\], pageOrigin\(req\), roomMarkup, routeHealth\.indexable, eligibleCountrySlugs\)/);
+});
+
+
+test("SEO landing pages have canonical metadata and explicit SPA file rewrites",()=>{
+ const root=path.join(__dirname,"..");
+ const routePatch=fs.readFileSync(path.join(root,"scripts","patch-spa-seo-routes.js"),"utf8");
+ const canonical=fs.readFileSync(path.join(root,"src","services","seo-route-canonical.cjs"),"utf8");
+ for(const [slug,file] of [["earn","earn.html"],["guides","guides.html"]]){
+  const html=fs.readFileSync(path.join(root,"public",file),"utf8");
+  assert.ok(html.includes('rel="canonical" href="https://nightcamfinds.com/'+slug+'/"'),slug+" page must use its canonical URL");
+  assert.ok(html.includes('name="robots" content="index,follow"'),slug+" page must be indexable");
+  assert.ok(routePatch.includes('"/'+slug+'/"'),slug+" page must have an explicit request rewrite");
+  assert.ok(canonical.includes('"/'+slug+'"'),slug+" page must redirect its non-trailing-slash path");
+ }
+ assert.ok(fs.readFileSync(path.join(root,"public","broadcast.html"),"utf8").includes('rel="canonical" href="https://nightcamfinds.com/broadcast"'));
 });
