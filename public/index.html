@@ -22,6 +22,14 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NightCamFinds","url":"__CANONICAL__"}</script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/homepage-refinement.css">
+  <style>
+    .filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;align-items:center}
+    .filter-chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--text);cursor:pointer}
+    .filter-chip:hover{border-color:#ff9fc7}
+    .category-nav a{position:relative}
+    .category-nav a.active{font-weight:800}
+    .result-count{font-size:14px;margin:4px 0 10px;color:var(--muted)}
+  </style>
   <script>
     try {
       if (localStorage.getItem("ncf18") === "1") document.documentElement.classList.add("ok");
@@ -61,12 +69,23 @@
     <section class="directory-section" aria-label="Live room directory">
       <p id="kicker" class="sr-only">Independent discovery</p>
       <h1 id="page-title">Free Live Cams Directory</h1>
-      <p class="lead" style="margin: 6px 0 14px; color: var(--muted); max-width: 58ch;">Explore live webcam rooms from around the world. Free to watch. Always private.</p>
-      <div class="section-heading" style="margin-bottom: 14px;">
+      <p class="lead" style="margin: 6px 0 10px; color: var(--muted); max-width: 58ch;">Explore live webcam rooms from around the world. Free to watch. Always private.</p>
+
+      <div class="filter-chips" aria-label="Quick filters">
+        <span class="filter-chip">HD</span>
+        <span class="filter-chip">Most Viewers</span>
+        <span class="filter-chip">New</span>
+        <span class="filter-chip">Couples</span>
+        <span class="filter-chip">English</span>
+        <span class="filter-chip">Mobile</span>
+      </div>
+
+      <div class="section-heading" style="margin-bottom: 10px;">
         <div class="secondary-filters">
           <select id="sort" aria-label="Sort rooms"><option value="recommended">Recommended</option><option value="viewers">Most viewers</option><option value="newest">Newest</option></select>
         </div>
       </div>
+
       <div class="directory-layout">
         <div class="directory-main">
           <div id="notice" class="notice" hidden>Live rooms are temporarily unavailable. Please check again shortly.</div>
