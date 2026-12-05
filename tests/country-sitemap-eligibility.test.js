@@ -265,7 +265,7 @@ test("SEO content eligibility uses seoTier independently of commercial market pr
     },
     countryContent: {
       us: content(100),
-      de: content(100),
+      de: content(180),
       pl: content(220)
     },
     rooms: [...rooms(1, "US"), ...rooms(1, "DE"), ...rooms(1, "PL")]
