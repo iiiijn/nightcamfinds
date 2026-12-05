@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>NightCamFinds — Dashboard Hub</title>
+<style>
+:root{--bg:#0d0b10;--panel:#15131a;--line:#2c2732;--text:#f7f4f7;--muted:#aaa2ad;--pink:#ff78aa;--blue:#8bb8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif}
+.wrap{width:min(860px,calc(100% - 32px));margin:48px auto 80px}
+.eyebrow{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+h1{margin:0 0 8px;font-size:32px}
+.lead{color:var(--muted);margin:0 0 28px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--pink);transform:translateY(-2px)}
+.card h2{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:800;color:var(--pink);letter-spacing:.04em;text-transform:uppercase}
+.note{margin-top:32px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}
+.note strong{color:var(--text)}
+a.back{color:var(--blue);text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Private tools</p>
+  <h1>NightCamFinds Dashboard Hub</h1>
+  <p class="lead">All private analytics and campaign tools in one place. These pages are not indexed and require sign-in where applicable.</p>
+
+  <div class="grid">
+    <a class="card" href="/dashboard">
+      <h2>Main Analytics</h2>
+      <p>Traffic, country preferences, category performance, bot quality, click traces and system health.</p>
+      <span class="tag">Primary →</span>
+    </a>
+    <a class="card" href="/revenue">
+      <h2>Revenue & Conversions</h2>
+      <p>Attributed earnings, unmatched callbacks, BongaCash reconciliation and pipeline health.</p>
+      <span class="tag">Money →</span>
+    </a>
+    <a class="card" href="/campaign-center">
+      <h2>Campaign Center</h2>
+      <p>Generate clean tracking links with source, platform, country, category and placement.</p>
+      <span class="tag">Links →</span>
+    </a>
+    <a class="card" href="/promotools">
+      <h2>Promo Lab</h2>
+      <p>Test Chaturbate placements and live room listings with full attribution.</p>
+      <span class="tag">Testing →</span>
+    </a>
+  </div>
+
+  <div class="note">
+    <strong>Security note:</strong> Keep your dashboard password strong and unique. Sessions are cookie-based. These pages are blocked in robots.txt and marked noindex. Do not share dashboard URLs publicly.
+  </div>
+
+  <p style="margin-top:24px"><a class="back" href="/">← Back to directory</a></p>
+</main>
+</body>
+</html>
