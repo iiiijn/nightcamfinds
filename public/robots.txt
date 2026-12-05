@@ -4,6 +4,7 @@ Disallow: /admin.html
 Disallow: /dashboard.html
 Disallow: /dashboard-v2.html
 Disallow: /dashboard-ui.html
+Disallow: /dashboard-hub.html
 Disallow: /analytics-dashboard.html
 Disallow: /campaign-center.html
 Disallow: /promotools.html
