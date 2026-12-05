@@ -291,7 +291,8 @@ test("HTML sitemap lists real discovery pages and countries with one valid live 
  assert.ok(html.includes('href="/country/us/">United States'));
  assert.ok(html.includes('href="/country/gb/">'));
  assert.ok(html.includes("at least one distinct valid live room"));
- assert.ok(!html.includes("/guides/"));
+ assert.ok(html.includes('href="/guides/">Live cam discovery guides'));
+ assert.ok(html.includes('href="/earn/">Affiliate earning opportunities'));
 });
 test("country startup patch adds the HTML sitemap and keeps runtime robots exclusions synchronized",()=>{
  const source=fs.readFileSync(path.join(__dirname,"..","server.js"),"utf8");
