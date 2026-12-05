@@ -8,9 +8,12 @@ const {
   countCountryContentWords,
   getEligibleCountrySitemapSlugs,
   getCountrySitemapDiagnostics,
-  MINIMUM_INDEXABLE_COUNTRY_ROOMS
+  MINIMUM_INDEXABLE_COUNTRY_ROOMS,
+  MIN_WORDS_BY_TIER
 } = require("../src/services/country-sitemap-eligibility.cjs");
 const { summarizeCountryRouteHealth } = require("../src/services/country-route-health.cjs");
+const { COUNTRIES } = require("../country-pages.js");
+const { MARKET_META } = require("../src/config/market-countries.cjs");
 
 function content(wordCount) {
   return { name: "Sample", intro: Array(wordCount).fill("useful").join(" ") };
@@ -26,11 +29,11 @@ function rooms(count, country, platform = "chaturbate") {
 
 test("country sitemap includes markets with adequate content and at least one distinct valid room", () => {
   const marketMeta = {
-    us: { priority: "Tier 1" },
-    de: { priority: "Tier 1" },
-    pl: { priority: "Tier 2" },
-    cz: { priority: "Tier 2" },
-    ru: { priority: "Tier 3" }
+    us: { priority: "Tier 1", seoTier: "Tier 1" },
+    de: { priority: "Tier 1", seoTier: "Tier 1" },
+    pl: { priority: "Tier 2", seoTier: "Tier 2" },
+    cz: { priority: "Tier 2", seoTier: "Tier 2" },
+    ru: { priority: "Tier 3", seoTier: "Tier 3" }
   };
   const countryContent = {
     us: content(120), de: content(120), pl: content(120), cz: content(80), ru: content(220)
@@ -48,7 +51,7 @@ test("country sitemap includes markets with adequate content and at least one di
 });
 
 test("Tier 3 countries require stronger content and at least one valid room", () => {
-  const marketMeta = { br: { priority: "Tier 3" }, in: { priority: "Tier 3" } };
+  const marketMeta = { br: { priority: "Tier 3", seoTier: "Tier 3" }, in: { priority: "Tier 3", seoTier: "Tier 3" } };
   const countryContent = { br: content(220), in: content(220) };
   const feedRooms = [...rooms(1, "BR"), ...rooms(1, "IN")];
   assert.deepEqual(
@@ -60,7 +63,7 @@ test("Tier 3 countries require stronger content and at least one valid room", ()
 test("countries with zero valid distinct rooms stay out of the sitemap", () => {
   for (let count = 0; count < MINIMUM_INDEXABLE_COUNTRY_ROOMS; count += 1) {
     const result = getEligibleCountrySitemapSlugs({
-      marketMeta: { us: { priority: "Tier 1" } },
+      marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" } },
       countryContent: { us: content(150) },
       rooms: rooms(count, "US")
     });
@@ -77,7 +80,7 @@ test("duplicate IDs and invalid room records do not inflate sitemap eligibility"
   ];
   assert.deepEqual(
     getEligibleCountrySitemapSlugs({
-      marketMeta: { us: { priority: "Tier 1" } },
+      marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" } },
       countryContent: { us: content(150) },
       rooms: [...nine, nine[0], ...invalid]
     }),
@@ -89,7 +92,7 @@ test("a single valid room from either provider qualifies the country", () => {
   const feedRooms = [...rooms(1, "US", "chaturbate")];
   assert.deepEqual(
     getEligibleCountrySitemapSlugs({
-      marketMeta: { us: { priority: "Tier 1" } },
+      marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" } },
       countryContent: { us: content(150) },
       rooms: feedRooms
     }),
@@ -98,7 +101,7 @@ test("a single valid room from either provider qualifies the country", () => {
 });
 
 test("country route indexability and sitemap eligibility share the same one-room threshold", () => {
-  const marketMeta = { us: { priority: "Tier 1" } };
+  const marketMeta = { us: { priority: "Tier 1", seoTier: "Tier 1" } };
   const countryContent = { us: content(150) };
   const zero = rooms(0, "US");
   const one = rooms(MINIMUM_INDEXABLE_COUNTRY_ROOMS, "US");
@@ -113,7 +116,7 @@ test("country route indexability and sitemap eligibility share the same one-room
 test("empty countries and unsupported tiers are excluded", () => {
   assert.deepEqual(
     getEligibleCountrySitemapSlugs({
-      marketMeta: { au: { priority: "Tier 1" }, xx: { priority: "Tier 4" } },
+      marketMeta: { au: { priority: "Tier 1", seoTier: "Tier 1" }, xx: { priority: "Tier 4" } },
       countryContent: { au: content(150), xx: content(500) },
       rooms: []
     }),
@@ -175,7 +178,7 @@ test("Search Console discovered country slugs resolve to country content", () =>
 
 test("sitemap diagnostics report feed health, provider states, and valid distinct inventory", () => {
   const diagnostics = getCountrySitemapDiagnostics({
-    marketMeta: { us: { priority: "Tier 1" } },
+    marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" } },
     countryContent: { us: content(120) },
     rooms: [...rooms(5, "US"), ...rooms(5, "US", "bongacams")],
     feedHealth: "partial",
@@ -199,8 +202,8 @@ test("sitemap diagnostics exclude zero-room countries while preserving content t
   ];
   const diagnostics = getCountrySitemapDiagnostics({
     marketMeta: {
-      us: { priority: "Tier 1" },
-      br: { priority: "Tier 3" },
+      us: { priority: "Tier 1", seoTier: "Tier 1" },
+      br: { priority: "Tier 3", seoTier: "Tier 3" },
       xx: { priority: "Tier 4" }
     },
     countryContent: {
@@ -218,14 +221,14 @@ test("sitemap diagnostics exclude zero-room countries while preserving content t
     diagnostics.excludedCountries.map(country => [country.slug, country.reason, country.qualifyingRoomCount]),
     [
       ["br", "insufficient_valid_rooms", 0],
-      ["xx", "unsupported_market_tier", 0]
+      ["xx", "unsupported_seo_tier", 0]
     ]
   );
 });
 
 test("sitemap diagnostics distinguish insufficient content from insufficient room inventory", () => {
   const diagnostics = getCountrySitemapDiagnostics({
-    marketMeta: { us: { priority: "Tier 1" }, ru: { priority: "Tier 3" } },
+    marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" }, ru: { priority: "Tier 3", seoTier: "Tier 3" } },
     countryContent: { us: content(98), ru: content(180) },
     rooms: [...rooms(10, "US"), ...rooms(10, "RU")],
     feedHealth: "healthy",
@@ -238,9 +241,60 @@ test("sitemap diagnostics distinguish insufficient content from insufficient roo
   );
 });
 
+
+test("all 56 payout markets have country content and meet their configured SEO word threshold", () => {
+  const payoutCountrySlugs = "no ch us se gb dk au ca de cz at be ee fr fi il nz nl it sk jp ru ie si pl is lv gr es lt lu ae ro hu tr cy bg hr pt mk sg za bh jo rs ar kz ua by cn mx md ba br eg in".split(" ");
+  assert.equal(payoutCountrySlugs.length, 56);
+  for (const slug of payoutCountrySlugs) {
+    assert.ok(MARKET_META[slug], "missing market metadata for " + slug);
+    assert.ok(COUNTRIES[slug], "missing country content for " + slug);
+    const tier = MARKET_META[slug].seoTier;
+    const required = MIN_WORDS_BY_TIER[tier];
+    assert.ok(required, "missing SEO tier for " + slug);
+    assert.ok(countCountryContentWords(COUNTRIES[slug]) >= required,
+      slug + " has insufficient country content");
+  }
+});
+
+test("SEO content eligibility uses seoTier independently of commercial market priority", () => {
+  const result = getEligibleCountrySitemapSlugs({
+    marketMeta: {
+      us: { priority: "Tier 3", seoTier: "Tier 1" },
+      de: { priority: "Tier 1", seoTier: "Tier 3" },
+      pl: { priority: "Tier 1" }
+    },
+    countryContent: {
+      us: content(100),
+      de: content(180),
+      pl: content(220)
+    },
+    rooms: [...rooms(1, "US"), ...rooms(1, "DE"), ...rooms(1, "PL")]
+  });
+  assert.deepEqual(result, ["de", "us"]);
+});
+
+test("unsupported or missing SEO tiers are excluded even when commercial priority exists", () => {
+  const diagnostics = getCountrySitemapDiagnostics({
+    marketMeta: {
+      us: { priority: "Tier 1" },
+      de: { priority: "Tier 1", seoTier: "Tier 4" }
+    },
+    countryContent: { us: content(500), de: content(500) },
+    rooms: [...rooms(1, "US"), ...rooms(1, "DE")]
+  });
+  assert.deepEqual(diagnostics.eligibleCountrySlugs, []);
+  assert.deepEqual(
+    diagnostics.excludedCountries.map(country => [country.slug, country.reason, country.priority, country.seoTier]),
+    [
+      ["de", "unsupported_seo_tier", "Tier 1", "Tier 4"],
+      ["us", "unsupported_seo_tier", "Tier 1", null]
+    ]
+  );
+});
+
 test("empty or missing feed data produces explicit insufficient-room diagnostics", () => {
   const diagnostics = getCountrySitemapDiagnostics({
-    marketMeta: { us: { priority: "Tier 1" } },
+    marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" } },
     countryContent: { us: content(120) },
     rooms: null,
     feedHealth: "unknown"

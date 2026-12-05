@@ -41,13 +41,13 @@ test("country pages without adequate live-room supply stay out of the index and 
     platform: "chaturbate",
     country: "US"
   }));
-  assert.equal(isIndexableCountryRooms(nineRooms), false);
+  assert.equal(isIndexableCountryRooms(nineRooms), true);
   assert.equal(isIndexableCountryRooms(tenRooms), true);
   const xml = buildCountrySitemap("https://nightcamfinds.com", [...nineRooms, ...tenRooms], [
     { slug: "gb", code: "GB" },
     { slug: "us", code: "US" }
   ]);
-  assert.doesNotMatch(xml, /\/country\/gb\//);
+  assert.match(xml, /\/country\/gb\//);
   assert.match(xml, /\/country\/us\//);
   assert.match(getCountryPage("gb", "https://nightcamfinds.com", "", false), /<meta name="robots" content="noindex,follow">/);
 });

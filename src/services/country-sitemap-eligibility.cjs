@@ -45,13 +45,14 @@ function getCountrySitemapDiagnostics({ marketMeta = {}, countryContent = {}, ro
   for (const rawSlug of Object.keys(marketMeta).sort()) {
     const slug = String(rawSlug).toLowerCase();
     const priority = marketMeta[rawSlug] && marketMeta[rawSlug].priority;
-    const minimumWords = MIN_WORDS_BY_TIER[priority];
+    const seoTier = marketMeta[rawSlug] && marketMeta[rawSlug].seoTier;
+    const minimumWords = MIN_WORDS_BY_TIER[seoTier];
     const qualifyingRoomCount = roomIdsByCountry.get(slug)?.size || 0;
     const contentWordCount = countCountryContentWords(countryContent[slug]);
     let exclusionReason = "";
 
     if (!/^[a-z]{2}$/.test(slug)) exclusionReason = "invalid_country_slug";
-    else if (!minimumWords) exclusionReason = "unsupported_market_tier";
+    else if (!minimumWords) exclusionReason = "unsupported_seo_tier";
     else if (qualifyingRoomCount < MINIMUM_INDEXABLE_COUNTRY_ROOMS) exclusionReason = "insufficient_valid_rooms";
     else if (contentWordCount < minimumWords) exclusionReason = "insufficient_country_content";
 
@@ -59,6 +60,7 @@ function getCountrySitemapDiagnostics({ marketMeta = {}, countryContent = {}, ro
       excludedCountries.push({
         slug,
         priority: priority || null,
+        seoTier: seoTier || null,
         qualifyingRoomCount,
         requiredRoomCount: MINIMUM_INDEXABLE_COUNTRY_ROOMS,
         contentWordCount,
