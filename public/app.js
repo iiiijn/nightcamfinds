@@ -52,6 +52,28 @@ document.querySelectorAll("nav a").forEach((a) => {
   if (a.getAttribute("href") === location.pathname) a.setAttribute("aria-current", "page");
 });
 
+// Make filter chips functional
+document.querySelectorAll(".filter-chip").forEach(chip => {
+  chip.style.cursor = "pointer";
+  chip.addEventListener("click", () => {
+    const label = chip.textContent.trim().toLowerCase();
+    if (label === "hd") location.href = "/hd/";
+    else if (label === "new") location.href = "/new/";
+    else if (label === "couples") location.href = "/couples/";
+    else if (label === "most viewers") {
+      const url = new URL(location.href);
+      url.searchParams.set("sort", "viewers");
+      location.href = url.toString();
+    } else if (label === "english") {
+      const url = new URL(location.href);
+      url.searchParams.set("language", "en");
+      location.href = url.toString();
+    } else if (label === "mobile") {
+      chip.style.opacity = "0.6";
+    }
+  });
+});
+
 const NAMES = {"US":"United States","CA":"Canada","GB":"United Kingdom","IE":"Ireland","AU":"Australia","NZ":"New Zealand","DE":"Germany","AT":"Austria","CH":"Switzerland","FR":"France","BE":"Belgium","NL":"Netherlands","LU":"Luxembourg","SE":"Sweden","NO":"Norway","DK":"Denmark","FI":"Finland","IS":"Iceland","JP":"Japan","SG":"Singapore","CZ":"Czechia","EE":"Estonia","IL":"Israel","IT":"Italy","SK":"Slovakia","RU":"Russia","SI":"Slovenia","PL":"Poland","LV":"Latvia","GR":"Greece","ES":"Spain","LT":"Lithuania","AE":"United Arab Emirates","RO":"Romania","HU":"Hungary","TR":"Turkey","CY":"Cyprus","BG":"Bulgaria","HR":"Croatia","PT":"Portugal","MK":"North Macedonia","ZA":"South Africa","BH":"Bahrain","JO":"Jordan","RS":"Serbia","AR":"Argentina","KZ":"Kazakhstan","UA":"Ukraine","BY":"Belarus","CN":"China","MX":"Mexico","MD":"Republic of Moldova","BA":"Bosnia and Herzegovina","BR":"Brazil","EG":"Egypt","IN":"India","CO":"Colombia","CL":"Chile","PE":"Peru","VE":"Venezuela","PH":"Philippines","TH":"Thailand","KE":"Kenya"};
 const QUICK = ["US","GB","CA","IE","AU","NZ","DE","FR","NL","SE","NO","DK","FI","CH","AT","BE","LU","IS"];
 
@@ -292,223 +314,3 @@ function pickHomeRooms(rooms, gender) {
 
   return selected.slice(0, 4);
 }
-
-// Category pages also use a balanced first block so one platform cannot occupy
-// the entire visible section simply because it has a larger feed.
-function balanceCategoryRooms(rooms) {
-  const bonga = rooms.filter((room) => room.platform === "bongacams");
-  const chaturbate = rooms.filter((room) => room.platform === "chaturbate");
-  const mixed = [];
-  const maxPairs = Math.max(bonga.length, chaturbate.length);
-  for (let i = 0; i < maxPairs; i++) {
-    if (bonga[i]) mixed.push(bonga[i]);
-    if (chaturbate[i]) mixed.push(chaturbate[i]);
-  }
-  return mixed;
-}
-
-function renderRegionalSections(regionalRooms) {
-  const categoryRows = document.querySelector("#category-rows");
-  if (!categoryRows) return;
-  const groups = regionalRooms && typeof regionalRooms === "object" ? regionalRooms : {};
-  const regions = Object.keys(groups);
-  const homeLike = category === "all" || category === "live";
-  categoryRows.replaceChildren();
-  grid.hidden = true;
-  if (homeLike) {
-    const providerRows = [
-      ["Chaturbate", "chaturbate", window.__ncfTopChaturbateByCategory || {}],
-      ["BongaCams", "bongacams", window.__ncfTopBongaByCategory || {}]
-    ];
-    for (const [platformLabel, platformKey, byCategory] of providerRows) {
-      for (const [gender, label] of [["female", "Female"], ["male", "Male"], ["trans", "Trans"], ["couples", "Couples"]]) {
-        const rooms = Array.isArray(byCategory[gender]) ? byCategory[gender] : [];
-        if (!rooms.length) continue;
-        const section = document.createElement("section");
-        section.className = "home-group global-platform-group " + platformKey + "-group";
-        const heading = document.createElement("h2");
-        heading.className = "row-heading";
-        const title = document.createElement("span");
-        title.textContent = "Popular " + platformLabel + " " + label + " Rooms";
-        const count = document.createElement("small");
-        count.textContent = rooms.length + " live rooms worldwide";
-        const more = document.createElement("a");
-        more.href = "/" + gender + "/?ncf_platform=" + platformKey + "&sort=viewers";
-        more.textContent = "See all";
-        heading.append(title, count, more);
-        const row = document.createElement("div");
-        row.className = "category-row";
-        row.append(...rooms.map(card));
-        section.append(heading, row);
-        categoryRows.append(section);
-      }
-    }
-  }
-  for (const region of regions) {
-    const rooms = Array.isArray(groups[region]) ? groups[region] : [];
-    if (!rooms.length) continue;
-    const section = document.createElement("section");
-    section.className = "home-group regional-group";
-    const heading = document.createElement("h2");
-    heading.className = "row-heading";
-    const title = document.createElement("span");
-    title.textContent = homeLike ? region : page[0] + " in " + region;
-    const count = document.createElement("small");
-    count.textContent = rooms.length + " top rooms";
-    const more = document.createElement("a");
-    more.href = location.pathname + "?region=" + encodeURIComponent(region);
-    more.textContent = "See all";
-    heading.append(title, count, more);
-    const row = document.createElement("div");
-    row.className = "category-row";
-    row.append(...rooms.map(card));
-    section.append(heading, row);
-    categoryRows.append(section);
-  }
-  if (!categoryRows.children.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty-state";
-    empty.textContent = "No live rooms with verified regional information are available in this category right now.";
-    categoryRows.append(empty);
-  }
-}
-
-let timer;
-function schedule() { clearTimeout(timer); timer = setTimeout(load, 250); }
-
-async function load(offset = 0, append = false) {
-  const params = new URLSearchParams({ category: campaignCategory || category, sort: sort.value, q: q.value, limit: "60", offset: String(offset) });
-  if (campaignPlatform) params.set("platform", campaignPlatform);
-  if (countrySelect.value) params.set("country", countrySelect.value);
-  if (regionSelect.value) params.set("region", regionSelect.value);
-  const roomSizeSelect = document.querySelector("#room-size");
-  if (roomSizeSelect?.value) params.set("roomSize", roomSizeSelect.value);
-  if (languageSelect.value) params.set("language", languageSelect.value);
-  if (selectedTag) params.set("tag", selectedTag);
-  const response = await fetch("/api/rooms?" + params);
-  if (!response.ok) throw new Error("Room feed request failed (" + response.status + ").");
-  const data = await response.json();
-  if (!data || typeof data !== "object" || Array.isArray(data)) {
-    throw new Error("Room feed returned an invalid response.");
-  }
-  if (countrySelect.options.length === 1) {
-    for (const iso of data.countries || []) {
-      const opt = document.createElement("option");
-      opt.value = iso;
-      opt.textContent = NAMES[iso] || iso;
-      countrySelect.append(opt);
-    }
-    // Only explicit country landing pages force a country filter. The homepage stays global by default.
-    if (!countrySelect.value && forced && (data.countries || []).includes(forced)) countrySelect.value = forced;
-    if (countrySelect.value) return load();
-  }
-  const syncOptions = (select, values, label) => {
-    const selected = select.value;
-    const available = [...new Set((values || []).filter(Boolean))];
-    if (select !== regionSelect) available.sort((x, y) => x.localeCompare(y));
-    select.replaceChildren(new Option(label, ""));
-    for (const value of available) select.add(new Option(value, value));
-    if (available.includes(selected)) select.value = selected;
-  };
-  syncOptions(regionSelect, data.regions, "All regions");
-  syncOptions(languageSelect, data.languages, "All languages");
-  if (!initialFiltersApplied) {
-    if (initialFilters.country) {
-      if (![...countrySelect.options].some(option => option.value === initialFilters.country)) countrySelect.add(new Option(NAMES[initialFilters.country] || initialFilters.country, initialFilters.country));
-      countrySelect.value = initialFilters.country;
-    }
-    if (initialFilters.region && [...regionSelect.options].some(option => option.value === initialFilters.region)) regionSelect.value = initialFilters.region;
-    const roomSizeSelect = document.querySelector("#room-size");
-    if (initialFilters.roomSize && roomSizeSelect && [...roomSizeSelect.options].some(option => option.value === initialFilters.roomSize)) roomSizeSelect.value = initialFilters.roomSize;
-    if (initialFilters.language && [...languageSelect.options].some(option => option.value === initialFilters.language)) languageSelect.value = initialFilters.language;
-    initialFiltersApplied = true;
-    if (countrySelect.value || regionSelect.value || languageSelect.value || q.value || document.querySelector("#room-size")?.value) return load();
-  }
-  const rooms = data.rooms || [];
-  const tagSection = document.querySelector("#popular-tags");
-  const tagList = document.querySelector("#popular-tags-list");
-  const clearTag = document.querySelector("#clear-tag");
-  if (tagSection && tagList) {
-    tagSection.hidden = !(data.popularTags || []).length;
-    tagList.replaceChildren(...(data.popularTags || []).map(item => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "popular-tag" + (selectedTag === String(item.tag).toLowerCase() ? " active" : "");
-      button.textContent = "#" + item.tag + " · " + item.count;
-      button.setAttribute("aria-pressed", selectedTag === String(item.tag).toLowerCase() ? "true" : "false");
-      button.addEventListener("click", () => { selectedTag = String(item.tag).toLowerCase(); load(); });
-      return button;
-    }));
-    if (clearTag) { clearTag.hidden = !selectedTag; clearTag.onclick = () => { selectedTag = ""; load(); }; }
-  }
-  window.__ncfTopChaturbateByCategory = data.topChaturbateByCategory || {};
-  window.__ncfTopBongaByCategory = data.topBongaByCategory || {};
-  if (append) {
-    const displayed = balanceCategoryRooms(rooms);
-    grid.append(...displayed.map(card));
-    currentOffset = offset + rooms.length;
-    if (loadMoreButton) {
-      loadMoreButton.hidden = !data.hasMore;
-      loadMoreButton.disabled = false;
-    }
-    countEl.textContent = (data.liveCount || 0) + " live rooms · showing " + currentOffset;
-    notice.hidden = !data.notice;
-    notice.textContent = data.notice || "";
-    return;
-  }
-  currentOffset = rooms.length;
-  partners(rooms);
-  const isUnfilteredRegionalView = ["all","live","female","male","trans","couples","hd","new","popular"].includes(category) &&
-    !q.value && !countrySelect.value && !regionSelect.value && !languageSelect.value && !selectedTag;
-  if (isUnfilteredRegionalView) {
-    renderRegionalSections(data.regionalRooms || {});
-  } else {
-    const categoryRows = document.querySelector("#category-rows");
-    if (categoryRows) categoryRows.replaceChildren();
-    grid.hidden = false;
-    const displayed = balanceCategoryRooms(rooms);
-    grid.replaceChildren(...displayed.map(card));
-  }
-  countEl.textContent = (data.liveCount ? data.liveCount + " live rooms" : "No rooms match that filter.") +
-    (isUnfilteredRegionalView ? " across regions · top picks shown" : " · showing " + rooms.length) + " · updated " + new Date().toLocaleTimeString();
-  if (loadMoreButton) {
-    loadMoreButton.hidden = isUnfilteredRegionalView || !data.hasMore;
-    loadMoreButton.disabled = false;
-  }
-  notice.hidden = !data.notice;
-  notice.textContent = data.notice || "";
-}
-
-loadMoreButton?.addEventListener("click", () => {
-  loadMoreButton.disabled = true;
-  load(currentOffset, true).catch(() => {
-    loadMoreButton.disabled = false;
-    notice.hidden = false;
-    notice.textContent = "Could not load more rooms. Please try again.";
-  });
-});
-
-sort.addEventListener("change", load);
-countrySelect.addEventListener("change", load);
-regionSelect.addEventListener("change", load);
-document.querySelector("#room-size")?.addEventListener("change", load);
-languageSelect.addEventListener("change", load);
-q.addEventListener("input", schedule);
-document.querySelector("#quick-exit")?.addEventListener("click", () => {
-  location.replace("https://www.google.com");
-});
-load().catch(() => {
-  notice.hidden = false;
-  notice.textContent = "Could not load rooms. Please try again.";
-});
-// Refresh live partner room data every 30 seconds while the page is visible.
-const ROOM_REFRESH_INTERVAL_MS = 30 * 1000;
-setInterval(() => {
-  if (document.hidden || q.value) return;
-  load().catch(() => {
-    notice.hidden = false;
-    notice.textContent = "Could not refresh rooms. Please try again.";
-  });
-}, ROOM_REFRESH_INTERVAL_MS);
-// NIGHTCAMFINDS_SEO_ATTRIBUTION_CLIENT_V2
-// NIGHTCAMFINDS_SEO_ATTRIBUTION_CLIENT_V3
