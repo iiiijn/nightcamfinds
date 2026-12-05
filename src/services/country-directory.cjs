@@ -121,7 +121,7 @@ function buildCountrySitemap(origin,rooms,countryEntries,lastmodByPath={}){
  const base=(String(origin||"").endsWith("/")?String(origin||"").slice(0,-1):String(origin||""));
  // Include only stable discovery and trust pages in the XML sitemap. Dynamic
  // feeds below add country pages only when they meet the one-room availability threshold.
- const staticPaths=["/","/female/","/male/","/trans/","/couples/","/hd/","/new/","/countries/","/sitemap/","/about","/affiliate-disclosure","/privacy","/terms","/contact"];
+ const staticPaths=["/","/female/","/male/","/trans/","/couples/","/hd/","/new/","/countries/","/sitemap/","/about","/affiliate-disclosure","/privacy","/terms","/contact","/broadcast","/earn/","/guides/"];
  const byCountry=new Map();
  for(const room of Array.isArray(rooms)?rooms:[]){
   if(!isValidCountryRoom(room))continue;
@@ -153,6 +153,8 @@ function buildHtmlSitemap(origin,rooms,countryEntries){
   {title:"Live room discovery",links:[["/live/","All live rooms"],["/popular/","Popular live rooms"],["/new/","New live rooms"],["/hd/","HD live rooms"]]},
   {title:"Browse by category",links:[["/female/","Female models"],["/male/","Male models"],["/trans/","Trans models"],["/couples/","Couple models"]]},
   {title:"For broadcasters",links:[["/broadcast","Become a broadcaster"]]},
+  {title:"Earning opportunities",links:[["/earn/","Affiliate earning opportunities"]]},
+  {title:"Guides",links:[["/guides/","Live cam discovery guides"]]},
   {title:"About NightCamFinds",links:[["/about","About us"],["/contact","Contact"],["/affiliate-disclosure","Affiliate disclosure"],["/privacy","Privacy policy"],["/terms","Terms and conditions"]]}
  ];
  const byCountry=new Map();
