@@ -33,7 +33,7 @@ const helper = `
  // Only SPA entry points are rewritten. Category and country routes retain
  // their server-rendered content and canonical URL structure.
  const { canonicalSeoRedirectPath } = require("./src/services/seo-route-canonical.cjs");
- const NCF_SEO_PATHS_V16 = new Set(["/", "/broadcast"]);
+ const NCF_SEO_PATHS_V16 = new Set(["/", "/broadcast", "/earn/", "/guides/"]);
 
  function ncfRedirectSeoCanonicalV16(req, res) {
    try {
@@ -58,9 +58,14 @@ const helper = `
    try {
      const current = new URL(String(req.url || "/"), "http://nightcamfinds.local");
      if (!NCF_SEO_PATHS_V16.has(current.pathname)) return;
-     req.url = current.pathname === "/broadcast"
-       ? "/broadcast.html" + current.search
-       : "/" + current.search;
+     const entryPoint = current.pathname === "/broadcast"
+       ? "/broadcast.html"
+       : current.pathname === "/earn/"
+         ? "/earn.html"
+         : current.pathname === "/guides/"
+           ? "/guides.html"
+           : "/";
+     req.url = entryPoint + current.search;
    } catch {}
  }
 
