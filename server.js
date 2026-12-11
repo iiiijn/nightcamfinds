@@ -451,13 +451,13 @@ const LEGAL_PAGE_META = {
 };
 // Operator details for the legal pages. Set OPERATOR_NAME, OPERATOR_ADDRESS and
 // CONTACT_EMAIL in the environment; until then the pages show clearly marked
-// Operator details. Defaults to NightCamFinds Ltd and contact@nightcamfinds.com
+// Operator details. Defaults to NightCamFinds and contact@nightcamfinds.com
 // is preferable to a personal Gmail for legal and privacy contact.
-const OPERATOR_NAME = String(process.env.OPERATOR_NAME || "NightCamFinds Ltd").trim();
+const OPERATOR_NAME = String(process.env.OPERATOR_NAME || "NightCamFinds").trim();
 const OPERATOR_ADDRESS = String(process.env.OPERATOR_ADDRESS || "00100 Kangundo Road, Nairobi, Kenya").trim();
 const escapeLegal = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function operatorDetailsHtml() {
-  const name = escapeLegal(OPERATOR_NAME || "NightCamFinds Ltd");
+  const name = escapeLegal(OPERATOR_NAME || "NightCamFinds");
   const address = escapeLegal(OPERATOR_ADDRESS || "00100 Kangundo Road, Nairobi, Kenya");
   const email = `<a href="mailto:${escapeLegal(CONTACT)}">${escapeLegal(CONTACT)}</a>`;
   return `<ul class="operator-details"><li>Operator: ${name}</li><li>Address: ${address}</li><li>Contact email: ${email}</li></ul>`;
