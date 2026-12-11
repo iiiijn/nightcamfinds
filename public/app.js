@@ -85,8 +85,17 @@ function isLive(room) {
   return false;
 }
 
+function matchesGender(room, gender) {
+  const g = String(room.gender || "").toLowerCase();
+  if (gender === "female") return g === "female" || g === "f" || g === "woman" || g === "women";
+  if (gender === "male") return g === "male" || g === "m" || g === "man" || g === "men";
+  if (gender === "couples") return g === "couples" || g === "couple" || g === "c";
+  if (gender === "trans") return g === "trans" || g === "transgender" || g === "t" || g === "shemale";
+  return g === gender;
+}
+
 function pickHomeRooms(rooms, gender) {
-  const matches = rooms.filter(r => isLive(r) && isSafe(r) && String(r.gender || "").toLowerCase() === gender);
+  const matches = rooms.filter(r => isLive(r) && isSafe(r) && matchesGender(r, gender));
   const bonga = matches.filter(r => r.platform === "bongacams").slice(0, 24);
   const cb = matches.filter(r => r.platform === "chaturbate").slice(0, 24);
   const out = [];
