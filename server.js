@@ -822,7 +822,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
   if(category==="popular") list.sort((a,b)=>Number(b.viewerCount||0)-Number(a.viewerCount||0));
   list=rankRoomsByPreferredPlatform(list,null,category==="popular"?"viewers":"recommended");
   if(category!=="popular")list=interleavePlatforms(list);
-  list=list.slice(0,60);
+  list=list.slice(0,200);
   const home = (category==="all"||category==="live") && !forced;
   const roomMarkup = renderRoomCards(list,{category,pagePath:pathname,home});
   const hasRooms = list.length > 0;
