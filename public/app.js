@@ -13,37 +13,28 @@ document.querySelector("#enter")?.addEventListener("click", () => {
   if (gate) gate.hidden = true;
 });
 
-const path = location.pathname.replaceAll("/", "") || "all";
-const category = path === "" ? "all" : path;
-
 function placement() {
   const country = countrySelect && countrySelect.value ? "country-" + countrySelect.value.toLowerCase() : "";
-  const base = category === "all" ? "home" : category;
-  return country || base + "-card";
+  return country || "home-card";
 }
 
 function trackingQuery(extra = {}) {
-  const params = new URLSearchParams({
-    src: extra.src || placement(),
-    cat: extra.cat || "all"
-  });
-  return params.toString();
+  return new URLSearchParams({ src: extra.src || placement(), cat: extra.cat || "all" }).toString();
 }
 
 function card(room) {
   const isBonga = room.platform === "bongacams";
   const a = document.createElement("a");
-  const redirect = isBonga ? "/bgo/" : "/go/";
   a.className = "card";
-  a.href = redirect + encodeURIComponent(room.id) + "?" + trackingQuery({ cat: room.gender || "all" });
+  a.href = (isBonga ? "/bgo/" : "/go/") + encodeURIComponent(room.id) + "?" + trackingQuery({ cat: room.gender || "all" });
   a.rel = "sponsored nofollow noopener";
   const img = document.createElement(room.image ? "img" : "div");
   img.className = "thumb";
   if (room.image) {
-    img.alt = (room.displayName || "Model") + " live room preview";
+    img.alt = (room.displayName || "Model") + " live";
     img.src = room.image;
     img.loading = "lazy";
-    img.onerror = () => { img.src = "/og.svg"; img.alt = "Preview unavailable"; };
+    img.onerror = () => { img.src = "/og.svg"; };
   }
   const meta = document.createElement("div");
   meta.className = "meta";
@@ -64,54 +55,50 @@ function card(room) {
 }
 
 function pickHomeRooms(rooms, gender) {
-  const matches = rooms.filter(room => String(room.gender || "").toLowerCase() === gender);
-  const bonga = matches.filter(room => room.platform === "bongacams").slice(0, 18);
-  const chaturbate = matches.filter(room => room.platform === "chaturbate").slice(0, 18);
-  const selected = [];
-  const maxLen = Math.max(bonga.length, chaturbate.length);
-  for (let i = 0; i < maxLen; i++) {
-    if (chaturbate[i]) selected.push(chaturbate[i]);
-    if (bonga[i]) selected.push(bonga[i]);
+  const matches = rooms.filter(r => String(r.gender || "").toLowerCase() === gender);
+  const bonga = matches.filter(r => r.platform === "bongacams").slice(0, 24);
+  const cb = matches.filter(r => r.platform === "chaturbate").slice(0, 24);
+  const out = [];
+  const max = Math.max(bonga.length, cb.length);
+  for (let i = 0; i < max; i++) {
+    if (cb[i]) out.push(cb[i]);
+    if (bonga[i]) out.push(bonga[i]);
   }
-  return selected;
+  return out;
 }
 
-async function loadHomeCategories() {
+async function loadHome() {
   const rows = document.querySelector("#category-rows");
-  if (!rows) return;
-  rows.innerHTML = ""; // clear any server-rendered duplicates
+  const grid = document.querySelector("#grid");
+  if (rows) rows.innerHTML = "";
+  if (grid) grid.innerHTML = "";
   try {
-    const res = await fetch("/api/rooms?limit=400&sort=recommended");
+    const res = await fetch("/api/rooms?limit=500&sort=recommended");
     const data = await res.json();
     const rooms = Array.isArray(data.rooms) ? data.rooms : [];
-    const categories = [
+    const cats = [
       { key: "female", title: "Top female" },
       { key: "male", title: "Top male" },
       { key: "couples", title: "Top couples" },
       { key: "trans", title: "Top trans" }
     ];
-    for (const cat of categories) {
-      const selected = pickHomeRooms(rooms, cat.key);
+    for (const c of cats) {
+      const selected = pickHomeRooms(rooms, c.key);
       if (!selected.length) continue;
       const section = document.createElement("div");
       section.className = "home-group";
       const h2 = document.createElement("h2");
-      h2.textContent = cat.title;
-      const gridEl = document.createElement("div");
-      gridEl.className = "grid";
-      for (const room of selected) gridEl.append(card(room));
-      section.append(h2, gridEl);
-      rows.append(section);
+      h2.textContent = c.title;
+      const g = document.createElement("div");
+      g.className = "grid";
+      for (const r of selected) g.append(card(r));
+      section.append(h2, g);
+      if (rows) rows.append(section);
     }
     if (countEl) countEl.textContent = rooms.length + " live rooms";
-  } catch (err) {
-    if (notice) {
-      notice.hidden = false;
-      notice.textContent = "Live rooms are temporarily unavailable. Please check again shortly.";
-    }
+  } catch (e) {
+    if (notice) { notice.hidden = false; notice.textContent = "Live rooms are temporarily unavailable."; }
   }
 }
 
-if (location.pathname === "/" || category === "all") {
-  loadHomeCategories();
-}
+if (location.pathname === "/" || location.pathname === "") loadHome();
