@@ -13,6 +13,14 @@ document.querySelector("#enter")?.addEventListener("click", () => {
   if (gate) gate.hidden = true;
 });
 
+// Block youth-themed, underage-adjacent, and solicitation wording
+const BLOCKED = /\b(teen|teens|teenage|underage|preteen|lolita|child|children|kid|kids|young|barely\s*legal|18\s*yo|19\s*yo|#18\b|#19\b|schoolgirl|school\s*girl|jailbait)\b/i;
+
+function isSafe(room) {
+  const text = [room.displayName, room.subject, room.tags, room.username].filter(Boolean).join(" ");
+  return !BLOCKED.test(text);
+}
+
 function placement() {
   const country = countrySelect && countrySelect.value ? "country-" + countrySelect.value.toLowerCase() : "";
   return country || "home-card";
@@ -55,15 +63,13 @@ function card(room) {
 }
 
 function isLive(room) {
-  // Accept rooms that are online / live
   if (room.live === true || room.is_online === true || room.status === "live" || room.status === "online") return true;
-  // If no explicit flag, assume the feed only returns live rooms
   if (room.live === undefined && room.is_online === undefined && !room.status) return true;
   return false;
 }
 
 function pickHomeRooms(rooms, gender) {
-  const matches = rooms.filter(r => isLive(r) && String(r.gender || "").toLowerCase() === gender);
+  const matches = rooms.filter(r => isLive(r) && isSafe(r) && String(r.gender || "").toLowerCase() === gender);
   const bonga = matches.filter(r => r.platform === "bongacams").slice(0, 24);
   const cb = matches.filter(r => r.platform === "chaturbate").slice(0, 24);
   const out = [];
@@ -84,7 +90,7 @@ async function loadHome() {
     const res = await fetch("/api/rooms?limit=500&sort=recommended&live=1");
     const data = await res.json();
     const rooms = Array.isArray(data.rooms) ? data.rooms : [];
-    const liveRooms = rooms.filter(isLive);
+    const liveRooms = rooms.filter(r => isLive(r) && isSafe(r));
     const cats = [
       { key: "female", title: "Top female" },
       { key: "male", title: "Top male" },
