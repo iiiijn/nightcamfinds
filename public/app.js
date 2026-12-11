@@ -37,14 +37,21 @@ function placement() {
 }
 
 function trackingQuery(extra = {}) {
-  return new URLSearchParams({ src: extra.src || placement(), cat: extra.cat || "all" }).toString();
+  const params = new URLSearchParams({
+    src: extra.src || placement(),
+    cat: extra.cat || "all",
+    source: extra.source || "directory",
+    medium: extra.medium || "card",
+    campaign: extra.campaign || "homepage"
+  });
+  return params.toString();
 }
 
 function card(room) {
   const isBonga = room.platform === "bongacams";
   const a = document.createElement("a");
   a.className = "card";
-  a.href = (isBonga ? "/bgo/" : "/go/") + encodeURIComponent(room.id) + "?" + trackingQuery({ cat: room.gender || "all" });
+  a.href = (isBonga ? "/bgo/" : "/go/") + encodeURIComponent(room.id) + "?" + trackingQuery({ cat: room.gender || "all", campaign: "homepage-" + (room.gender || "all") });
   a.rel = "sponsored nofollow noopener";
   const img = document.createElement(room.image ? "img" : "div");
   img.className = "thumb";
