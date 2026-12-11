@@ -46,8 +46,8 @@ test("country page output escapes an untrusted origin value", () => {
 
 test("US and Germany country pages use concise search-intent metadata", () => {
   for (const [slug, title] of [
-    ["us", "Best Cam Sites USA 2026 | Chaturbate & Live Cams"],
-    ["de", "Best Cam Sites Germany 2026 | Chaturbate & Live Cams"]
+    ["us", "Best Cam Sites United States | Chaturbate & Live Cams"],
+    ["de", "Best Cam Sites Germany | Chaturbate & Live Cams"]
   ]) {
     const country = COUNTRIES[slug];
     const html = getCountryPage(slug, "https://nightcamfinds.com", "", true);

@@ -229,7 +229,7 @@ const COUNTRIES = {
   },
   jp: {
     code: "JP", name: "Japan", adjective: "Japanese", region: "Japan", language: "ja-JP",
-    seoTitle: "Best Cam Sites Japan 2026 | Chaturbate & Live Cams",
+    seoTitle: "Best Cam Sites Japan | Chaturbate & Live Cams",
     metaDescription: "Discover cam sites Japan and Chaturbate Japan rooms by category and viewer activity before continuing to an external partner platform.",
     intro: "Discover cam sites Japan and Chaturbate Japan listings through the NightCamFinds country directory. Compare room categories, descriptions and current viewer activity for public live rooms associated with Japan before continuing to an external partner platform. Listings come from partner feeds and can change quickly.",
     paragraphs: [
@@ -245,7 +245,7 @@ const COUNTRIES = {
   },
   sg: {
     code: "SG", name: "Singapore", adjective: "Singaporean", region: "Singapore", language: "en-SG",
-    seoTitle: "Best Cam Sites Singapore 2026 | Chaturbate & Live Cams",
+    seoTitle: "Best Cam Sites Singapore | Chaturbate & Live Cams",
     metaDescription: "Explore cam sites Singapore and Chaturbate Singapore rooms by category and viewer activity before choosing an external platform.",
     intro: "Explore cam sites Singapore and Chaturbate Singapore listings in the NightCamFinds directory. The page helps adult visitors compare room categories, descriptions and viewer activity for public live rooms associated with Singapore before choosing an external platform. Feeds update often, so a room shown as live may be offline when you open it.",
     paragraphs: [
