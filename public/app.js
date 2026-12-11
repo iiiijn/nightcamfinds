@@ -23,8 +23,8 @@ enterBtn?.addEventListener("click", () => {
   if (gate) gate.hidden = true;
 });
 
-// Block youth-themed, underage-adjacent, and solicitation wording
-const BLOCKED = /\b(teen|teens|teenage|underage|preteen|lolita|child|children|kid|kids|young|barely\s*legal|18\s*yo|19\s*yo|#18\b|#19\b|schoolgirl|school\s*girl|jailbait)\b/i;
+// Stronger filter: youth-themed, underage-adjacent, solicitation, and off-platform wording
+const BLOCKED = /\b(teen|teens|teenage|underage|preteen|lolita|child|children|kid|kids|young|barely\s*legal|18\s*yo|19\s*yo|#18\b|#19\b|schoolgirl|school\s*girl|jailbait|meet\s*me|fuck\s*me|onlyfans|only\s*fans|bio\s*link|link\s*in\s*bio|snapchat|snap|telegram|whatsapp|whats\s*app|discord|skype|add\s*me|pm\s*me|private\s*message)\b/i;
 
 function isSafe(room) {
   const text = [room.displayName, room.subject, room.tags, room.username].filter(Boolean).join(" ");
