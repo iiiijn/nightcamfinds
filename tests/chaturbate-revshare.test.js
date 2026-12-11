@@ -180,5 +180,5 @@ test("NightCamFinds earning page clearly separates Chaturbate referral paths and
     assert.ok(page.includes(phrase), "earning page missing: " + phrase);
   }
   assert.ok(page.includes("tour=LQps&amp;campaign=C6yxN&amp;track=default&amp;room=masterteja"));
-  assert.ok(page.includes("/broadcast/"));
+  assert.ok(page.includes("href=\"/broadcast\"") && !page.includes("href=\"/broadcast/\""));
 });

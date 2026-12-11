@@ -33,30 +33,30 @@ test("country sitemap includes markets with adequate content and at least one di
     de: { priority: "Tier 1", seoTier: "Tier 1" },
     pl: { priority: "Tier 2", seoTier: "Tier 2" },
     cz: { priority: "Tier 2", seoTier: "Tier 2" },
-    ru: { priority: "Tier 3", seoTier: "Tier 3" }
+    co: { priority: "Tier 3", seoTier: "Tier 3" }
   };
   const countryContent = {
-    us: content(120), de: content(120), pl: content(120), cz: content(80), ru: content(220)
+    us: content(120), de: content(120), pl: content(120), cz: content(80), co: content(220)
   };
   const feedRooms = [
     ...rooms(10, "US"),
     ...rooms(10, "PL"),
     ...rooms(10, "CZ"),
-    ...rooms(10, "RU")
+    ...rooms(10, "CO")
   ];
   assert.deepEqual(
     getEligibleCountrySitemapSlugs({ marketMeta, countryContent, rooms: feedRooms }),
-    ["pl", "ru", "us"]
+    ["co", "pl", "us"]
   );
 });
 
 test("Tier 3 countries require stronger content and at least one valid room", () => {
-  const marketMeta = { br: { priority: "Tier 3", seoTier: "Tier 3" }, in: { priority: "Tier 3", seoTier: "Tier 3" } };
-  const countryContent = { br: content(220), in: content(220) };
-  const feedRooms = [...rooms(1, "BR"), ...rooms(1, "IN")];
+  const marketMeta = { br: { priority: "Tier 3", seoTier: "Tier 3" }, pe: { priority: "Tier 3", seoTier: "Tier 3" } };
+  const countryContent = { br: content(220), pe: content(220) };
+  const feedRooms = [...rooms(1, "BR"), ...rooms(1, "PE")];
   assert.deepEqual(
     getEligibleCountrySitemapSlugs({ marketMeta, countryContent, rooms: feedRooms }),
-    ["br", "in"]
+    ["br", "pe"]
   );
 });
 
@@ -228,13 +228,13 @@ test("sitemap diagnostics exclude zero-room countries while preserving content t
 
 test("sitemap diagnostics distinguish insufficient content from insufficient room inventory", () => {
   const diagnostics = getCountrySitemapDiagnostics({
-    marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" }, ru: { priority: "Tier 3", seoTier: "Tier 3" } },
-    countryContent: { us: content(98), ru: content(180) },
-    rooms: [...rooms(10, "US"), ...rooms(10, "RU")],
+    marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" }, co: { priority: "Tier 3", seoTier: "Tier 3" } },
+    countryContent: { us: content(98), co: content(180) },
+    rooms: [...rooms(10, "US"), ...rooms(10, "CO")],
     feedHealth: "healthy",
     providerHealth: { chaturbate: "available", bongacams: "available" }
   });
-  assert.deepEqual(diagnostics.eligibleCountrySlugs, ["ru"]);
+  assert.deepEqual(diagnostics.eligibleCountrySlugs, ["co"]);
   assert.deepEqual(
     diagnostics.excludedCountries.map(country => [country.slug, country.reason, country.contentWordCount, country.requiredContentWords]),
     [["us", "insufficient_country_content", 99, 100]]
@@ -302,4 +302,16 @@ test("empty or missing feed data produces explicit insufficient-room diagnostics
   assert.equal(diagnostics.totalFeedRoomCount, 0);
   assert.equal(diagnostics.validDistinctRoomCount, 0);
   assert.equal(diagnostics.excludedCountries[0].reason, "insufficient_valid_rooms");
+});
+
+test("thin or high-risk markets are kept out of the sitemap even with rooms and content", () => {
+  const { NOINDEX_COUNTRY_SLUGS } = require("../src/config/market-countries.cjs");
+  for (const slug of ["ru", "by", "cn"]) assert.ok(NOINDEX_COUNTRY_SLUGS.has(slug), slug);
+  const diagnostics = getCountrySitemapDiagnostics({
+    marketMeta: { us: { priority: "Tier 1", seoTier: "Tier 1" }, ru: { priority: "Tier 3", seoTier: "Tier 3" } },
+    countryContent: { us: content(120), ru: content(220) },
+    rooms: [...rooms(10, "US"), ...rooms(10, "RU")]
+  });
+  assert.deepEqual(diagnostics.eligibleCountrySlugs, ["us"]);
+  assert.deepEqual(diagnostics.excludedCountries.map((country) => [country.slug, country.reason]), [["ru", "noindex_thin_or_high_risk_market"]]);
 });

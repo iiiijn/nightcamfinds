@@ -26,7 +26,7 @@ test("all 57 supported country pages render distinct, substantive content", () =
     const country = COUNTRIES[slug];
     const html = getCountryPage(slug);
     assert.equal(country.code, code);
-    const expectedLanguage = country.language || ({ DE: "de", FR: "fr", NL: "nl" }[code] || "en");
+    const expectedLanguage = "en";
     assert.match(html, new RegExp("<h1>" + country.name + " Live Cams</h1>"));
     assert.ok(html.includes('rel="canonical" href="https://nightcamfinds.com/country/' + slug + '/"'));
     assert.ok(html.includes('<html lang="' + expectedLanguage + '">'));
@@ -36,7 +36,8 @@ test("all 57 supported country pages render distinct, substantive content", () =
     assert.equal((html.match(/<section class="country-faq-item">/g) || []).length, 3);
     assert.match(html, /href="\/female\/"/);
     assert.match(html, /href="\/male\/"/);
-    assert.match(html, /href="\/live\/"/);
+    assert.match(html, /href="\/"/);
+    assert.doesNotMatch(html, /href="\/live\/"/);
     const words = introWordCount(html);
     assert.ok(words >= 150 && words <= 300, slug + " introduction has " + words + " words");
   }

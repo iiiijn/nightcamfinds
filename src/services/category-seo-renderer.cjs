@@ -32,9 +32,12 @@ function renderCategorySeoHtml(html, categorySeo, categoryUrl, countryLinks = []
       ${(categorySeo.paragraphs || []).map((paragraph) => `<p>${escape(paragraph)}</p>`).join("")}
       <nav aria-label="Related room categories"><p>Explore more: ${relatedLinks}</p></nav>
       ${countryNav}
-      <p class="category-model-cta">Are you a model? <a href="/broadcast/" data-ncf-path="model" data-ncf-placement="category-seo">Start broadcasting</a>. 18+ only; earnings vary and are not guaranteed.</p>
+      <p class="category-model-cta">Are you a model? <a href="/broadcast" data-ncf-path="model" data-ncf-placement="category-seo">Start broadcasting</a>. 18+ only; earnings vary and are not guaranteed.</p>
     </section>`;
-  html = html.replace("<footer>", `${seoSection}<footer>`);
+  // Mobile-only sticky button: reuses the first tracked room link on the page
+  // (same /go/ or /bgo/ href and parameters as the card) and falls back to the grid.
+  const stickyWatch = `<a class="sticky-watch" href="#grid" data-ncf-path="viewer" data-ncf-placement="sticky-mobile">Watch live rooms</a><script>(function(){var s=document.querySelector(".sticky-watch");if(!s)return;var f=document.querySelector('.grid a[href^="/go/"],.grid a[href^="/bgo/"]');if(f){s.setAttribute("href",f.getAttribute("href"));s.setAttribute("rel","sponsored nofollow noopener");}})();<\/script>`;
+  html = html.replace("<footer>", `${seoSection}${stickyWatch}<footer>`);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

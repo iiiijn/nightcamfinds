@@ -1258,3 +1258,10 @@ footer span { flex: 1 1 100%; }
 .cb-category-promo{width:100%;}
 .cb-category-links{grid-template-columns:repeat(4,minmax(0,1fr));}
 .cb-category-link{overflow-wrap:anywhere;}
+
+/* Mobile sticky "Watch live rooms" button on category and country pages */
+.sticky-watch{display:none}
+@media(max-width:700px){.sticky-watch{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;padding:14px 16px;border-radius:999px;background:var(--accent,#ff5c93);color:#1b0f17;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}body:has(.sticky-watch){padding-bottom:76px}}
+.age-pending .sticky-watch{display:none!important}
+.country-footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-size:13px}
+.operator-details{padding-left:18px}

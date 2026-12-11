@@ -28,7 +28,7 @@ test("all priority country pages render distinct content and canonical URLs", ()
     assert.match(html, /Frequently asked questions/);
     assert.equal((html.match(/<section class="country-faq-item">/g) || []).length, 3);
     assert.match(html, /href="\/female\/"/);
-    assert.match(html, /href="\/live\/"/);
+    assert.match(html, /href="\/"/);
     const words = introWords(html);
     assert.ok(words >= 150 && words <= 300, slug + " main country copy has " + words + " words");
   }

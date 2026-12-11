@@ -1,6 +1,6 @@
 "use strict";
 
-const { MARKET_META } = require("./src/config/market-countries.cjs");
+const { MARKET_META, NOINDEX_COUNTRY_SLUGS } = require("./src/config/market-countries.cjs");
 
 const COUNTRIES = {
   us: {
@@ -61,44 +61,44 @@ const COUNTRIES = {
   },
   de: {
     code: "DE", name: "Germany", adjective: "German", region: "Germany",
-    intro: "Cam Seiten Deutschland und Chaturbate Deutschland im Vergleich: Im NightCamFinds-Verzeichnis finden Sie öffentliche Live-Räume mit Deutschland-Bezug. Vergleichen Sie Kategorien, Rauminformationen und aktuelle Zuschauerzahlen, bevor Sie zu einer Partnerplattform wechseln. Die Angaben stammen aus externen Feeds, daher kann ein Raum offline sein, wenn Sie ihn öffnen.",
+    intro: "Looking for the best cam sites in Germany (often searched as “Cam Seiten Deutschland” or “Chaturbate Deutschland”)? The NightCamFinds directory lists public live rooms associated with Germany. Compare categories, room details and current viewer counts before you continue to a partner platform. Listings come from external feeds, so a room may be offline by the time you open it.",
     paragraphs: [
-      "Über die Kategorie-Links erreichen Sie Female-, Male-, Trans- und Paar-Räume. Ein Länderhinweis erscheint nur, wenn der Partner-Feed ihn liefert, und er bestätigt weder Wohnort noch Staatsangehörigkeit oder Identität einer Person.",
-      "NightCamFinds ist ein unabhängiges Verzeichnis und hostet keine Videos. Beim Öffnen eines Raums wechseln Sie zu einer Partnerplattform wie Chaturbate oder BongaCams. Prüfen Sie dort Altersvorgaben, Datenschutzinformationen und Preise sowie die Verfügbarkeit des Dienstes an Ihrem Standort, bevor Sie ein Konto erstellen oder bezahlen.",
-      "Die Aktivität schwankt je nach Tageszeit und Sendeplänen der Broadcaster, auch für Besucher in Berlin, Hamburg, München und anderen Orten. Zuschauerzahlen sind Momentaufnahmen, kein Ranking und keine Garantie. Lesen Sie die Raumbeschreibung auf der Partnerseite und nutzen Sie deren Melde- und Blockierfunktionen, falls Sie interagieren.",
+      "Use the category links to reach female, male, trans and couples rooms. A Germany label only appears when the partner feed supplies one, and it does not confirm anyone's residence, nationality or identity.",
+      "NightCamFinds is an independent directory and does not host video. Opening a room takes you to a partner platform such as Chaturbate or BongaCams. Check its age rules, privacy information and prices, and whether the service is available where you are, before you create an account or pay.",
+      "Activity changes with the time of day and broadcasters' schedules, including for visitors in Berlin, Hamburg, Munich and elsewhere. Viewer counts are snapshots, not a ranking or a guarantee. Read the room description on the partner site and use its reporting and blocking tools if you interact.",
     ],
     faqs: [
-      ["Welche Cam Seiten für Deutschland sind die besten?", "NightCamFinds erstellt keine Rangliste von Personen oder Plattformen. Das Verzeichnis zeigt öffentliche Räume mit Deutschland-Bezug von Partnerplattformen wie Chaturbate und BongaCams, damit Sie Kategorien und aktuelle Aktivität selbst vergleichen können."],
-      ["Finde ich hier Chaturbate-Deutschland-Räume?", "Räume erscheinen auf dieser Seite, wenn der Partner-Feed ein Deutschland-Label liefert. Zum Zuschauen wechseln Sie zu Chaturbate oder BongaCams; ob der Dienst verfügbar ist, hängt von Ihrem Standort ab."],
-      ["Bestätigt das Deutschland-Label den Wohnort?", "Nein. Es basiert auf Angaben im Partner-Feed und ist nicht unabhängig überprüft. Das Stöbern auf NightCamFinds ist kostenlos; kostenpflichtige Funktionen berechnet die Partnerplattform nach ihren eigenen Bedingungen."]
+      ["Which cam sites are best for Germany?", "NightCamFinds does not rank people or platforms. The directory shows public rooms associated with Germany from partner platforms such as Chaturbate and BongaCams so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Germany rooms here?", "Rooms appear on this page when the partner feed supplies a Germany label. To watch, you continue to Chaturbate or BongaCams; whether the service is available depends on your location."],
+      ["Does the Germany label confirm where someone lives?", "No. It is based on partner-feed information and is not independently verified. Browsing NightCamFinds is free; paid features are charged by the partner platform under its own terms."]
     ]
   },
   fr: {
     code: "FR", name: "France", adjective: "French", region: "France",
-    intro: "Vous cherchez des sites de cam France et des salons Chaturbate France ? L'annuaire indépendant NightCamFinds réunit des salons publics en direct associés à la France. Comparez les catégories, les informations disponibles et le nombre de spectateurs avant de rejoindre une plateforme partenaire. Les annonces proviennent de flux externes : un salon affiché en direct peut être hors ligne à l'ouverture.",
+    intro: "Looking for the best cam sites in France (often searched as “sites de cam France” or “Chaturbate France”)? The independent NightCamFinds directory brings together public live rooms associated with France. Compare categories, available details and viewer counts before you continue to a partner platform. Listings come from external feeds, so a room shown as live may be offline when you open it.",
     paragraphs: [
-      "Les liens de catégorie permettent de parcourir les salons féminins, masculins, trans et couples. Le pays affiché dépend des données du flux partenaire ; ce n'est pas une vérification indépendante du domicile, de la nationalité ou de l'identité d'une personne.",
-      "NightCamFinds n'héberge pas les vidéos et ne traite aucun paiement. En ouvrant un salon, vous accédez à une plateforme partenaire comme Chaturbate ou BongaCams. Consultez ses conditions d'âge, sa politique de confidentialité et ses tarifs, et vérifiez que le service est accessible depuis votre localisation, avant toute inscription ou dépense.",
-      "L'activité varie selon l'heure et les horaires des diffuseurs, pour les visiteurs de Paris, Lyon, Marseille ou d'ailleurs. Le nombre de spectateurs est un instantané, pas un classement ni une garantie de disponibilité. Lisez la description du salon sur la plateforme partenaire et utilisez ses outils de blocage et de signalement si vous participez.",
+      "Category links let you browse female, male, trans and couples rooms. The country shown depends on partner-feed data; it is not an independent check of anyone's residence, nationality or identity.",
+      "NightCamFinds does not host video or process payments. Opening a room takes you to a partner platform such as Chaturbate or BongaCams. Review its age requirements, privacy policy and prices, and check that the service is available where you are, before you register or spend anything.",
+      "Activity varies with the time of day and broadcasters' schedules, for visitors in Paris, Lyon, Marseille or elsewhere. Viewer counts are a snapshot, not a ranking or a guarantee of availability. Read the room description on the partner platform and use its blocking and reporting tools if you take part.",
     ],
     faqs: [
-      ["Quels sont les meilleurs sites de cam en France ?", "NightCamFinds ne classe ni les personnes ni les plateformes. L'annuaire liste des salons publics associés à la France sur des plateformes partenaires comme Chaturbate et BongaCams, pour comparer vous-même les catégories et l'activité du moment."],
-      ["Trouve-t-on des salons Chaturbate France ici ?", "Les salons apparaissent sur cette page lorsque le flux partenaire fournit une étiquette France. Vous continuez ensuite sur Chaturbate ou BongaCams ; la disponibilité de ces services dépend de votre localisation."],
-      ["L'étiquette France confirme-t-elle le lieu de résidence ?", "Non. Elle provient des données du flux partenaire et n'est pas vérifiée indépendamment. La navigation sur NightCamFinds est gratuite ; les fonctions payantes sont facturées par la plateforme partenaire selon ses propres conditions."]
+      ["What are the best cam sites in France?", "NightCamFinds does not rank people or platforms. The directory lists public rooms associated with France on partner platforms such as Chaturbate and BongaCams so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate France rooms here?", "Rooms appear on this page when the partner feed supplies a France label. You then continue to Chaturbate or BongaCams; whether those services are available depends on your location."],
+      ["Does the France label confirm where someone lives?", "No. It comes from partner-feed data and is not independently verified. Browsing NightCamFinds is free; paid features are charged by the partner platform under its own terms."]
     ]
   },
   nl: {
-    code: "NL", name: "Netherlands", adjective: "Dutch", region: "Nederland",
-    intro: "Zoek je camsites Nederland of Chaturbate Nederland? De onafhankelijke gids NightCamFinds toont openbare livekamers die volgens partnerfeeds met Nederland in verband staan. Vergelijk categorieën, kamerinformatie en actuele kijkersaantallen voordat je naar een partnerplatform gaat. De gegevens komen uit externe feeds, dus een kamer kan offline zijn wanneer je hem opent.",
+    code: "NL", name: "Netherlands", adjective: "Dutch", region: "Netherlands",
+    intro: "Looking for the best cam sites in the Netherlands (often searched as “camsites Nederland” or “Chaturbate Nederland”)? The independent NightCamFinds directory shows public live rooms that partner feeds associate with the Netherlands. Compare categories, room details and current viewer counts before you go to a partner platform. Data comes from external feeds, so a room may be offline when you open it.",
     paragraphs: [
-      "Gebruik de categorielinks voor vrouwelijke, mannelijke, trans- en koppelskamers. Een landvermelding verschijnt alleen als de partnerfeed landgegevens levert en bevestigt niet waar iemand woont, welke nationaliteit iemand heeft of wie iemand is.",
-      "NightCamFinds host geen video's en verwerkt geen betalingen. Als je een kamer opent, ga je naar een partnerplatform zoals Chaturbate of BongaCams. Controleer daar de leeftijdsvoorwaarden, het privacybeleid en de prijzen, en of de dienst op jouw locatie beschikbaar is, voordat je je registreert of betaalt.",
-      "De activiteit verschilt per tijdstip en per planning van broadcasters, ook voor bezoekers in Amsterdam, Rotterdam, Utrecht en elders. Kijkersaantallen zijn momentopnames, geen ranglijst en geen garantie. Lees de kamerbeschrijving op het partnerplatform en gebruik de blokkeer- en meldfuncties als je deelneemt.",
+      "Use the category links for female, male, trans and couples rooms. A country label only appears when the partner feed supplies country data, and it does not confirm where someone lives, their nationality or who they are.",
+      "NightCamFinds does not host video or process payments. Opening a room takes you to a partner platform such as Chaturbate or BongaCams. Check its age requirements, privacy policy and prices, and whether the service is available where you are, before you register or pay.",
+      "Activity differs by time of day and broadcasters' schedules, including for visitors in Amsterdam, Rotterdam, Utrecht and elsewhere. Viewer counts are snapshots, not a ranking or a guarantee. Read the room description on the partner platform and use its blocking and reporting tools if you take part.",
     ],
     faqs: [
-      ["Wat zijn de beste camsites in Nederland?", "NightCamFinds rangschikt geen personen of platforms. De gids toont openbare kamers met een link naar Nederland op partnerplatforms zoals Chaturbate en BongaCams, zodat je zelf categorieën en actuele activiteit kunt vergelijken."],
-      ["Vind ik hier Chaturbate Nederland-kamers?", "Kamers verschijnen op deze pagina wanneer een partnerfeed het label Nederland meegeeft. Je gaat daarna naar Chaturbate of BongaCams; of die diensten beschikbaar zijn, hangt af van je locatie."],
-      ["Bewijst het label Nederland waar iemand woont?", "Nee. Het label komt uit partnerfeeds en is niet onafhankelijk gecontroleerd. Bladeren op NightCamFinds is gratis; betaalde functies worden door het partnerplatform berekend volgens zijn eigen voorwaarden."]
+      ["What are the best cam sites in the Netherlands?", "NightCamFinds does not rank people or platforms. The directory shows public rooms associated with the Netherlands on partner platforms such as Chaturbate and BongaCams so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Netherlands rooms here?", "Rooms appear on this page when a partner feed supplies a Netherlands label. You then continue to Chaturbate or BongaCams; whether those services are available depends on your location."],
+      ["Does the Netherlands label prove where someone lives?", "No. The label comes from partner feeds and is not independently verified. Browsing NightCamFinds is free; paid features are charged by the partner platform under its own terms."]
     ]
   },
   ie: {
@@ -315,7 +315,7 @@ function getCountryPage(slug, origin = "https://nightcamfinds.com", roomMarkup =
   const links = [
     ["Female live rooms", "/female/"], ["Male live rooms", "/male/"],
     ["Trans live rooms", "/trans/"], ["Couples live rooms", "/couples/"],
-    ["All live rooms", "/live/"], ["Browse countries", "/countries/"], ["Site map", "/sitemap/"], ...(country.regionGroup ? [[`More ${country.regionGroup} markets`, `/#markets-${country.regionGroup.toLowerCase().replace(/[^a-z]+/g, "-")}`]] : [])
+    ["All live rooms", "/"], ["Browse countries", "/countries/"], ["Site map", "/sitemap/"], ...(country.regionGroup ? [[`More ${country.regionGroup} markets`, `/#markets-${country.regionGroup.toLowerCase().replace(/[^a-z]+/g, "-")}`]] : [])
   ];
   const faqHtml = country.faqs.map(([question, answer]) =>
     `<section class="country-faq-item"><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></section>`
@@ -338,11 +338,11 @@ function getCountryPage(slug, origin = "https://nightcamfinds.com", roomMarkup =
     ]
   }).replace(/</g, "\u003c");
   return `<!doctype html>
-<html lang="${country.language || (country.code === "DE" ? "de" : country.code === "FR" ? "fr" : country.code === "NL" ? "nl" : "en")}">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}">
-<meta name="robots" content="${hasRooms ? "index,follow" : "noindex,follow"}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:url" content="${escapeHtml(canonical)}">
+<meta name="robots" content="${hasRooms && !NOINDEX_COUNTRY_SLUGS.has(String(slug).toLowerCase()) ? "index,follow" : "noindex,follow"}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:url" content="${escapeHtml(canonical)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="NightCamFinds"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}">
 <script type="application/ld+json">${faqStructuredData}</script>
 <script type="application/ld+json">${breadcrumbStructuredData}</script>
@@ -373,8 +373,10 @@ ${relatedMarketGroups.length ? '<section class="country-related-markets" aria-la
 <section aria-labelledby="country-faq"><h2 id="country-faq">Frequently asked questions</h2>${faqHtml}</section>
 <p class="country-disclosure">NightCamFinds is an independent directory. Room listings and country information are supplied by partner feeds and may be incomplete or out of date. Some links are affiliate links.</p>
 <p><a class="btn" href="/">Browse all live rooms</a></p>
-<p class="country-model-cta">Are you a performer aged 18 or over? <a href="/broadcast/" data-ncf-path="model" data-ncf-placement="country-page">Start broadcasting</a> on Chaturbate or BongaCams. Earnings vary and are not guaranteed.</p>
+<p class="country-model-cta">Are you a performer aged 18 or over? <a href="/broadcast" data-ncf-path="model" data-ncf-placement="country-page">Start broadcasting</a> on Chaturbate or BongaCams. Earnings vary and are not guaranteed.</p>
+<footer class="country-footer"><span><strong>18+ only.</strong> Independent directory. Some links are affiliate links.</span><a href="/">Live rooms</a><a href="/broadcast" data-ncf-path="model" data-ncf-placement="country-footer">Become a model</a><a href="/earn/">Earn with Chaturbate</a><a href="/earn/#bongacams">Earn with BongaCams</a><a href="/affiliate-disclosure">Affiliate disclosure</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/sitemap/">Site map</a></footer>
 </main>
+<a class="sticky-watch" href="#country-live-heading" data-ncf-path="viewer" data-ncf-placement="sticky-mobile">Watch live rooms</a><script>(function(){var s=document.querySelector(".sticky-watch");if(!s)return;var f=document.querySelector('.grid a[href^="/go/"],.grid a[href^="/bgo/"]');if(f){s.setAttribute("href",f.getAttribute("href"));s.setAttribute("rel","sponsored nofollow noopener");}})();<\/script>
 <script src="/visit-tracking.js"></script>
 <script>
 (() => {

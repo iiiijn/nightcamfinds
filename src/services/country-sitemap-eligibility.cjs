@@ -1,6 +1,7 @@
 "use strict";
 
 const { isValidCountryRoom, normalizeCountryCode } = require("./country-directory.cjs");
+const { NOINDEX_COUNTRY_SLUGS } = require("../config/market-countries.cjs");
 
 const MINIMUM_INDEXABLE_COUNTRY_ROOMS = 1;
 const MIN_WORDS_BY_TIER = Object.freeze({
@@ -52,6 +53,7 @@ function getCountrySitemapDiagnostics({ marketMeta = {}, countryContent = {}, ro
     let exclusionReason = "";
 
     if (!/^[a-z]{2}$/.test(slug)) exclusionReason = "invalid_country_slug";
+    else if (NOINDEX_COUNTRY_SLUGS.has(slug)) exclusionReason = "noindex_thin_or_high_risk_market";
     else if (!minimumWords) exclusionReason = "unsupported_seo_tier";
     else if (qualifyingRoomCount < MINIMUM_INDEXABLE_COUNTRY_ROOMS) exclusionReason = "insufficient_valid_rooms";
     else if (contentWordCount < minimumWords) exclusionReason = "insufficient_country_content";
