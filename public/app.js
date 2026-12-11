@@ -12,7 +12,7 @@ const languageSelect = document.querySelector("#language");
 let selectedTag = "";
 
 let ageAccepted = false;
-try { ageAccepted = localStorage.getItem("ncf18") === "1"; } catch (_) {}
+try { ageAccepted = localStorage.getItem("ncf18") === "1"); } catch (_) {}
 if (ageAccepted && gate) gate.hidden = true;
 document.querySelector("#enter")?.addEventListener("click", () => {
   try { localStorage.setItem("ncf18", "1"); } catch (_) {}
@@ -53,159 +53,6 @@ document.querySelectorAll("nav a").forEach((a) => {
 });
 
 const NAMES = {"US":"United States","CA":"Canada","GB":"United Kingdom","IE":"Ireland","AU":"Australia","NZ":"New Zealand","DE":"Germany","AT":"Austria","CH":"Switzerland","FR":"France","BE":"Belgium","NL":"Netherlands","LU":"Luxembourg","SE":"Sweden","NO":"Norway","DK":"Denmark","FI":"Finland","IS":"Iceland","JP":"Japan","SG":"Singapore","CZ":"Czechia","EE":"Estonia","IL":"Israel","IT":"Italy","SK":"Slovakia","RU":"Russia","SI":"Slovenia","PL":"Poland","LV":"Latvia","GR":"Greece","ES":"Spain","LT":"Lithuania","AE":"United Arab Emirates","RO":"Romania","HU":"Hungary","TR":"Turkey","CY":"Cyprus","BG":"Bulgaria","HR":"Croatia","PT":"Portugal","MK":"North Macedonia","ZA":"South Africa","BH":"Bahrain","JO":"Jordan","RS":"Serbia","AR":"Argentina","KZ":"Kazakhstan","UA":"Ukraine","BY":"Belarus","CN":"China","MX":"Mexico","MD":"Republic of Moldova","BA":"Bosnia and Herzegovina","BR":"Brazil","EG":"Egypt","IN":"India","CO":"Colombia","CL":"Chile","PE":"Peru","VE":"Venezuela","PH":"Philippines","TH":"Thailand","KE":"Kenya"};
-const QUICK = ["US","GB","CA","IE","AU","NZ","DE","FR","NL","SE","NO","DK","FI","CH","AT","BE","LU","IS"];
-
-const hinted = document.querySelector('meta[name="ncf-country"]')?.content || "";
-const forced = document.querySelector('meta[name="ncf-force"]')?.content || "";
-const campaignCountry = /^[a-z]{2}$/i.test(queryParams.get("ncf_country") || "") ? queryParams.get("ncf_country").toUpperCase() : "";
-const campaignPlatform = ["chaturbate", "bongacams"].includes((queryParams.get("ncf_platform") || "").toLowerCase()) ? queryParams.get("ncf_platform").toLowerCase() : "";
-const campaignCategory = ["all", "live", "female", "male", "trans", "couples", "hd", "new"].includes((queryParams.get("ncf_category") || "").toLowerCase()) ? queryParams.get("ncf_category").toLowerCase() : "";
-const campaignPlacement = String(queryParams.get("ncf_placement") || "").trim().replace(/[^a-z0-9._-]/gi, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
-const initialFilters = { country: queryParams.get("country") || campaignCountry, region: queryParams.get("region") || "", language: queryParams.get("language") || "", q: queryParams.get("q") || "", roomSize: queryParams.get("roomSize") || "" };
-selectedTag = String(queryParams.get("tag") || "").trim().toLowerCase();
-let initialFiltersApplied = false;
-if (initialFilters.q) q.value = initialFilters.q;
-const incomingAttribution = {
-  source: queryParams.get("utm_source") || queryParams.get("source") || "",
-  medium: queryParams.get("utm_medium") || queryParams.get("medium") || "",
-  campaign: queryParams.get("utm_campaign") || queryParams.get("campaign") || "",
-  content: queryParams.get("utm_content") || queryParams.get("content") || ""
-};
-let referralSource = "";
-try {
-  const referrer = document.referrer ? new URL(document.referrer) : null;
-  const normalizeReferralHost = (hostname) => String(hostname || "").toLowerCase().replace(/^www\./, "");
-  const referrerHost = referrer ? normalizeReferralHost(referrer.hostname) : "";
-  const currentHost = normalizeReferralHost(location.hostname);
-  if (referrerHost && referrerHost !== currentHost) {
-    referralSource = referrerHost.slice(0, 30);
-  }
-} catch (_) {}
-const hasExplicitAttribution = Object.values(incomingAttribution).some((value) => String(value).trim() !== "");
-const hasReferralAttribution = Boolean(referralSource) && !incomingAttribution.source.trim();
-const validSourceEvidence = new Set(["url_parameter", "browser_referrer", "stored_attribution", "unknown"]);
-const suppliedSourceEvidence = String(queryParams.get("evidence") || "").trim().toLowerCase();
-const explicitSourceEvidence = validSourceEvidence.has(suppliedSourceEvidence) ? suppliedSourceEvidence : "";
-let savedAttribution = {};
-try { savedAttribution = JSON.parse(localStorage.getItem("ncf_attribution") || "{}"); } catch (_) { savedAttribution = {}; }
-if (hasExplicitAttribution || hasReferralAttribution) {
-  savedAttribution = {
-    source: incomingAttribution.source || (hasReferralAttribution ? referralSource : "unknown"),
-    medium: incomingAttribution.medium || (hasReferralAttribution ? "referral" : "unknown"),
-    campaign: incomingAttribution.campaign || (hasReferralAttribution ? "referral" : "unknown"),
-    content: incomingAttribution.content || "",
-    sourceEvidence: explicitSourceEvidence || (incomingAttribution.source.trim() ? "url_parameter" : hasReferralAttribution ? "browser_referrer" : "unknown"),
-    landingPath: location.pathname,
-    savedAt: Date.now()
-  };
-  try { localStorage.setItem("ncf_attribution", JSON.stringify(savedAttribution)); } catch (_) {}
-}
-const attributionFresh = Number(savedAttribution.savedAt || 0) > Date.now() - 30 * 24 * 60 * 60 * 1000;
-const trafficSource = String(incomingAttribution.source || (attributionFresh ? savedAttribution.source : "") || "unknown").slice(0, 30);
-const trafficSourceEvidence = explicitSourceEvidence || (incomingAttribution.source.trim() ? "url_parameter" : hasReferralAttribution ? "browser_referrer" : attributionFresh ? (validSourceEvidence.has(savedAttribution.sourceEvidence) ? savedAttribution.sourceEvidence : "stored_attribution") : "unknown");
-const trafficCampaign = String(incomingAttribution.campaign || (attributionFresh ? savedAttribution.campaign : "") || "unknown").slice(0, 40);
-const trafficMedium = String(incomingAttribution.medium || (attributionFresh ? savedAttribution.medium : "") || "unknown").slice(0, 30);
-const trafficContent = String(incomingAttribution.content || (attributionFresh ? savedAttribution.content : "") || "").slice(0, 40);
-
-const paidCampaign = /^(paid|cpc|ppc|ad|ads)$/i.test(trafficMedium);
-if (paidCampaign && category !== "all") {
-  const market = forced || hinted;
-  const marketName = NAMES[market] || "your market";
-  const campaignTitle = {
-    female: `Live female cams in ${marketName}`,
-    male: `Live male cams in ${marketName}`,
-    trans: `Live trans cams in ${marketName}`,
-    couples: `Live couples cams in ${marketName}`
-  }[category];
-  if (campaignTitle) {
-    const campaignPageTitle = document.querySelector("#page-title");
-    if (campaignPageTitle) campaignPageTitle.textContent = campaignTitle;
-    const campaignIntro = document.querySelector("#page-intro");
-    if (campaignIntro) campaignIntro.textContent = `See who is live now, compare viewer counts, and choose a public room. Click a room to continue on its partner platform.`;
-  }
-}
-
-function placement() {
-  if (campaignPlacement) return campaignPlacement;
-  const country = countrySelect.value ? "country-" + countrySelect.value.toLowerCase() : "";
-  const base = category === "all" ? "home" : category;
-  return country || base + "-card";
-}
-
-const visitId = window.NCFVisitTracking ? window.NCFVisitTracking.getVisitId() : "";
-const visitLandingPath = window.NCFVisitTracking ? window.NCFVisitTracking.getLandingPath(location.pathname) : location.pathname;
-function sendEngagement(eventType) {
-  if (!visitId) return;
-  fetch("/api/engage", {
-    method: "POST",
-    credentials: "same-origin",
-    keepalive: true,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      visitId, eventType, pagePath: location.pathname, landingPath: visitLandingPath,
-      platform: "directory", source: trafficSource, medium: trafficMedium,
-      campaign: trafficCampaign, content: trafficContent,
-      placement: placement()
-    })
-  }).catch(() => {});
-}
-window.__NCF_CORE_ENGAGEMENT_INITIALIZED__ = true;
-sendEngagement("page_view");
-let activeTimer;
-function scheduleActiveEngagement() {
-  clearTimeout(activeTimer);
-  if (!document.hidden) activeTimer = setTimeout(() => sendEngagement("active_10s"), 10000);
-}
-document.addEventListener("visibilitychange", scheduleActiveEngagement);
-scheduleActiveEngagement();
-let scrollQualified = false;
-window.addEventListener("scroll", () => {
-  if (scrollQualified) return;
-  const height = document.documentElement.scrollHeight - window.innerHeight;
-  if (height > 0 && window.scrollY / height >= 0.5) {
-    scrollQualified = true;
-    sendEngagement("scroll_50");
-  }
-}, { passive: true });
-function trackingQuery(extra = {}) {
-  const src = extra.src || placement();
-  const params = new URLSearchParams({
-    src,
-    cat: extra.cat || (category === "all" ? "all" : category),
-    source: trafficSource,
-    medium: trafficMedium || "unknown",
-    campaign: trafficCampaign,
-    content: trafficContent || "",
-    placement: extra.placement || placement(),
-    lp: String(visitLandingPath || location.pathname || "/").slice(0, 255),
-    vid: visitId
-  });
-  return params.toString();
-}
-function partners(rooms = []) {
-  const src = category === "all" ? "home-footer" : category + "-footer";
-  const wrap = document.querySelector("#partner-actions");
-  if (!wrap) return;
-  wrap.replaceChildren();
-  const chaturbate = rooms.find((room) => room.platform === "chaturbate");
-  if (chaturbate) {
-    const cb = document.createElement("a");
-    cb.className = "btn";
-    cb.href = "/go/" + encodeURIComponent(chaturbate.id) + "?" + trackingQuery({ src: src + "-chaturbate", cat: chaturbate.gender || "all" });
-    cb.textContent = "Open a Chaturbate room";
-    cb.rel = "sponsored nofollow noopener";
-    wrap.append(cb);
-  }
-  const bonga = rooms.find((room) => room.platform === "bongacams");
-  if (bonga) {
-    const bc = document.createElement("a");
-    bc.className = "btn ghost";
-    bc.href = "/bgo/" + encodeURIComponent(bonga.id) + "?" + trackingQuery({ src: src + "-bongacams", cat: bonga.gender || "all" });
-    bc.textContent = "Open a BongaCams room";
-    bc.rel = "sponsored nofollow noopener";
-    wrap.append(bc);
-  }
-}
 
 function countryFlag(country) { const code = String(country || "").trim().toUpperCase(); if (!/^[A-Z]{2}$/.test(code)) return ""; return String.fromCodePoint(...[...code].map(letter => 127397 + letter.charCodeAt(0))); }
 
@@ -236,7 +83,7 @@ function card(room) {
   meta.className = "meta";
   const badges = document.createElement("div");
   badges.className = "badges";
-  const bits = [[isBonga ? "BongaCams" : "Chaturbate", "platform"], ["Live", "live"], room.isHd ? ["HD", ""] : null, room.isNew ? ["New", ""] : null].filter(Boolean);
+  const bits = [[isBonga ? "BongaCams" : "Chaturbate", "platform"]].filter(Boolean);
   for (const [label, extra] of bits) {
     const span = document.createElement("span");
     span.className = extra ? "badge " + extra : "badge";
@@ -248,27 +95,16 @@ function card(room) {
   strong.textContent = room.displayName;
   const identity = document.createElement("div");
   identity.className = "model-identity";
-  const flag = countryFlag(room.country);
-  if (flag) { const flagEl = document.createElement("span"); flagEl.className = "model-country-flag"; flagEl.textContent = flag; flagEl.title = room.countryName || NAMES[room.country] || room.country; flagEl.setAttribute("aria-label", flagEl.title); identity.append(flagEl); }
   identity.append(strong);
-  const stats = document.createElement("div"); stats.className = "model-stats";
-  const viewers = document.createElement("span"); viewers.textContent = Number(room.viewerCount || 0).toLocaleString() + " viewers"; stats.append(viewers);
-  const subject = document.createElement("p");
-  subject.className = "muted subject";
-  subject.textContent = room.roomSubject || "Live room";
-  const cta = document.createElement("span");
-  cta.className = "btn";
-  cta.textContent = isBonga ? "Open live room on BongaCams" : "Open live room on Chaturbate";
-  meta.append(badges, identity, subject, stats, cta);
+  meta.append(badges, identity);
   a.append(img, meta);
   return a;
 }
 
-// Home category rows: 6 models from each platform, alternating.
 function pickHomeRooms(rooms, gender) {
-  const matches = rooms.filter((room) => room.gender === gender);
-  const bonga = matches.filter((room) => room.platform === "bongacams").slice(0, 6);
-  const chaturbate = matches.filter((room) => room.platform === "chaturbate").slice(0, 6);
+  const matches = rooms.filter((room) => String(room.gender || "").toLowerCase() === gender);
+  const bonga = matches.filter((room) => room.platform === "bongacams").slice(0, 8);
+  const chaturbate = matches.filter((room) => room.platform === "chaturbate").slice(0, 8);
   const selected = [];
   const maxLen = Math.max(bonga.length, chaturbate.length);
   for (let i = 0; i < maxLen; i++) {
@@ -278,4 +114,44 @@ function pickHomeRooms(rooms, gender) {
   return selected;
 }
 
-// Remaining original functions preserved below if present in full file.
+async function loadHomeCategories() {
+  const rows = document.querySelector("#category-rows");
+  if (!rows) return;
+  rows.innerHTML = "";
+  try {
+    const res = await fetch("/api/rooms?limit=200&sort=recommended");
+    const data = await res.json();
+    const rooms = Array.isArray(data.rooms) ? data.rooms : [];
+    const categories = [
+      { key: "female", title: "Top female" },
+      { key: "male", title: "Top male" },
+      { key: "couples", title: "Top couples" },
+      { key: "trans", title: "Top trans" }
+    ];
+    for (const cat of categories) {
+      const selected = pickHomeRooms(rooms, cat.key);
+      if (!selected.length) continue;
+      const section = document.createElement("div");
+      section.className = "home-group";
+      const h2 = document.createElement("h2");
+      h2.textContent = cat.title;
+      const gridEl = document.createElement("div");
+      gridEl.className = "grid";
+      for (const room of selected) {
+        gridEl.append(card(room));
+      }
+      section.append(h2, gridEl);
+      rows.append(section);
+    }
+    if (countEl) countEl.textContent = rooms.length + " live rooms";
+  } catch (err) {
+    if (notice) {
+      notice.hidden = false;
+      notice.textContent = "Live rooms are temporarily unavailable. Please check again shortly.";
+    }
+  }
+}
+
+if (category === "all" || location.pathname === "/") {
+  loadHomeCategories();
+}
