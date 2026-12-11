@@ -36,7 +36,23 @@
     }
   }
 
+  // UTM tags on the current URL win over stored attribution, so the first click
+  // after landing from e.g. ?utm_source=x&utm_medium=social&utm_campaign=... is
+  // attributed even before app/country scripts have saved ncf_attribution.
+  function readUrlAttribution() {
+    try {
+      const params = new URLSearchParams(root.location.search || '');
+      const pick = (key, max) => String(params.get('utm_' + key) || params.get(key) || '').trim().slice(0, max);
+      const result = { source: pick('source', 30), medium: pick('medium', 30), campaign: pick('campaign', 40), content: pick('content', 40) };
+      return result.source || result.medium || result.campaign ? result : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
   function readAttribution() {
+    const fromUrl = readUrlAttribution();
+    if (fromUrl.source || fromUrl.medium || fromUrl.campaign) return fromUrl;
     try {
       const saved = JSON.parse(root.localStorage.getItem('ncf_attribution') || '{}');
       if (!saved || typeof saved !== 'object' || Number(saved.savedAt || 0) <= Date.now() - 30 * 24 * 60 * 60 * 1000) return {};
@@ -61,6 +77,20 @@
       target.searchParams.set('vid', visitId);
       target.searchParams.set('lp', getLandingPath(root.location.pathname));
       const attribution = readAttribution();
+      // Server-rendered cards carry placeholder values (source=unknown, content=)
+      // so the redirect still works without JavaScript; replace placeholders when
+      // real campaign attribution is known. Explicit non-placeholder tags are kept.
+      let replacedSource = false;
+      for (const key of ['source', 'medium', 'campaign', 'content']) {
+        const existing = String(target.searchParams.get(key) || '').trim().toLowerCase();
+        if (attribution[key] && target.searchParams.has(key) && (existing === '' || existing === 'unknown')) {
+          target.searchParams.delete(key);
+          if (key === 'source') replacedSource = true;
+        }
+      }
+      if (replacedSource && String(target.searchParams.get('evidence') || 'unknown').toLowerCase() === 'unknown') {
+        target.searchParams.set('evidence', readUrlAttribution().source ? 'url_parameter' : 'stored_attribution');
+      }
       for (const key of ['source', 'medium', 'campaign', 'content']) {
         if (attribution[key] && !target.searchParams.has(key) && !target.searchParams.has('utm_' + key)) {
           target.searchParams.set(key, attribution[key]);
