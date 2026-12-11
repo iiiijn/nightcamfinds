@@ -20,7 +20,8 @@ function renderHeroCopy(html, copy) {
   const values = Array.isArray(copy) ? copy : [];
   return String(html)
     .replace('id="kicker">Independent discovery', `id="kicker">${escapeHtml(values[0] || "")}`)
-    .replace('id="page-title">Discover live cams right now', `id="page-title">${escapeHtml(values[1] || "")}`)
+    .replace(/id="page-title">[^<]*/, () => `id="page-title">${escapeHtml(values[1] || "")}`)
+    .replace(/<p class="lead">[^<]*<\/p>/, (match) => (values[2] ? `<p class="lead" id="page-intro">${escapeHtml(values[2])}</p>` : match))
     .replace('id="page-intro">Explore live rooms, compare viewer counts, and open a room on Chaturbate or BongaCams. NightCamFinds does not stream video itself.', `id="page-intro">${escapeHtml(values[2] || "")}`)
     .replace("<title>NightCamFinds — Live cam directory</title>", `<title>${escapeHtml(values[3] || "")}</title>`)
     .replace('content="Browse live rooms by country from Chaturbate and BongaCams. NightCamFinds does not stream video."', `content="${escapeHtml(values[2] || "")}"`);
