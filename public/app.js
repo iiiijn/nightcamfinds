@@ -54,8 +54,16 @@ function card(room) {
   return a;
 }
 
+function isLive(room) {
+  // Accept rooms that are online / live
+  if (room.live === true || room.is_online === true || room.status === "live" || room.status === "online") return true;
+  // If no explicit flag, assume the feed only returns live rooms
+  if (room.live === undefined && room.is_online === undefined && !room.status) return true;
+  return false;
+}
+
 function pickHomeRooms(rooms, gender) {
-  const matches = rooms.filter(r => String(r.gender || "").toLowerCase() === gender);
+  const matches = rooms.filter(r => isLive(r) && String(r.gender || "").toLowerCase() === gender);
   const bonga = matches.filter(r => r.platform === "bongacams").slice(0, 24);
   const cb = matches.filter(r => r.platform === "chaturbate").slice(0, 24);
   const out = [];
@@ -73,9 +81,10 @@ async function loadHome() {
   if (rows) rows.innerHTML = "";
   if (grid) grid.innerHTML = "";
   try {
-    const res = await fetch("/api/rooms?limit=500&sort=recommended");
+    const res = await fetch("/api/rooms?limit=500&sort=recommended&live=1");
     const data = await res.json();
     const rooms = Array.isArray(data.rooms) ? data.rooms : [];
+    const liveRooms = rooms.filter(isLive);
     const cats = [
       { key: "female", title: "Top female" },
       { key: "male", title: "Top male" },
@@ -83,7 +92,7 @@ async function loadHome() {
       { key: "trans", title: "Top trans" }
     ];
     for (const c of cats) {
-      const selected = pickHomeRooms(rooms, c.key);
+      const selected = pickHomeRooms(liveRooms, c.key);
       if (!selected.length) continue;
       const section = document.createElement("div");
       section.className = "home-group";
@@ -95,7 +104,7 @@ async function loadHome() {
       section.append(h2, g);
       if (rows) rows.append(section);
     }
-    if (countEl) countEl.textContent = rooms.length + " live rooms";
+    if (countEl) countEl.textContent = liveRooms.length + " live rooms";
   } catch (e) {
     if (notice) { notice.hidden = false; notice.textContent = "Live rooms are temporarily unavailable."; }
   }
