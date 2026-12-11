@@ -36,6 +36,24 @@
     }
   }
 
+  function pageDefaultCampaign() {
+    try {
+      const path = String(root.location.pathname || '').toLowerCase();
+      if (path.startsWith('/country/')) {
+        const slug = path.split('/')[2] || 'country';
+        return 'country-' + slug;
+      }
+      if (path.startsWith('/female')) return 'female';
+      if (path.startsWith('/male')) return 'male';
+      if (path.startsWith('/couples')) return 'couples';
+      if (path.startsWith('/trans')) return 'trans';
+      if (path === '/' || path === '') return 'homepage';
+      return 'directory';
+    } catch (_) {
+      return 'directory';
+    }
+  }
+
   // UTM tags on the current URL win over stored attribution, so the first click
   // after landing from e.g. ?utm_source=x&utm_medium=social&utm_campaign=... is
   // attributed even before app/country scripts have saved ncf_attribution.
@@ -77,6 +95,7 @@
       target.searchParams.set('vid', visitId);
       target.searchParams.set('lp', getLandingPath(root.location.pathname));
       const attribution = readAttribution();
+      const defaultCampaign = pageDefaultCampaign();
       // Server-rendered cards carry placeholder values (source=unknown, content=)
       // so the redirect still works without JavaScript; replace placeholders when
       // real campaign attribution is known. Explicit non-placeholder tags are kept.
@@ -95,6 +114,16 @@
         if (attribution[key] && !target.searchParams.has(key) && !target.searchParams.has('utm_' + key)) {
           target.searchParams.set(key, attribution[key]);
         }
+      }
+      // Apply clear page defaults when still missing or unknown
+      if (!target.searchParams.get('source') || target.searchParams.get('source') === 'unknown') {
+        target.searchParams.set('source', 'directory');
+      }
+      if (!target.searchParams.get('medium') || target.searchParams.get('medium') === 'unknown') {
+        target.searchParams.set('medium', 'card');
+      }
+      if (!target.searchParams.get('campaign') || target.searchParams.get('campaign') === 'unknown') {
+        target.searchParams.set('campaign', defaultCampaign);
       }
       anchor.href = target.pathname + target.search + target.hash;
       return true;
