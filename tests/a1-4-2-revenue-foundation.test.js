@@ -10,12 +10,12 @@ const broadcast = fs.readFileSync('public/broadcast.html', 'utf8');
 const route = fs.readFileSync('route.js', 'utf8');
 
 test('creator acquisition CTA is placed before the room directory', () => {
-  const heading = homepage.indexOf('class="section-heading"');
-  const cta = homepage.indexOf('class="creator-entry-cta"');
+  const heading = homepage.indexOf('id="page-title"');
+  const cta = homepage.indexOf('creator-entry-cta" href=');
   const directory = homepage.indexOf('class="directory-layout"');
   assert.ok(heading >= 0 && cta > heading && directory > cta);
   assert.match(homepage, /href="\/earn\/" data-ncf-path="model" data-ncf-placement="home-top-cta"/);
-  assert.match(homepage, />Become a Model/);
+  assert.match(homepage, /Are you a model\? Start broadcasting/);
 });
 
 test('creator acquisition CTA remains full-width and visible on mobile', () => {

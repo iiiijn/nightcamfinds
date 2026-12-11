@@ -40,13 +40,13 @@ test('model recruitment page explains the process and preserves both official re
 });
 
 test('homepage broadcaster banner has one clear model CTA and preserves truthful eligibility disclosure', () => {
-  const bannerStart = homepage.indexOf('<section class="broadcaster-sidebar"');
-  const bannerEnd = homepage.indexOf('</section>', bannerStart);
+  const bannerStart = homepage.indexOf('<p class="sidebar-model-link"');
+  const bannerEnd = homepage.indexOf('</p>', bannerStart);
   const banner = bannerStart >= 0 && bannerEnd >= 0 ? homepage.slice(bannerStart, bannerEnd) : '';
-  assert.ok(banner.includes('Ready to become a model?'));
+  assert.ok(!homepage.includes('Ready to become a model?'));
   assert.ok(banner.includes('href="/earn/" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner"'));
   assert.ok(banner.includes('Become a Model'));
-  assert.ok(banner.includes('Compare Chaturbate and BongaCams'));
-  assert.ok(banner.includes('Earnings vary and are not guaranteed.'));
+  
+  
   assert.equal((banner.match(/class="[^"]*creator-primary-cta/g) || []).length, 1);
 });

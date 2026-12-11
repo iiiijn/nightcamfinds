@@ -37,7 +37,7 @@
     } catch (_) { document.documentElement.classList.add("age-pending"); }
   </script>
 </head>
-<body>
+<body class="home-shell">
   <!-- Self-declaration age gate only (choice stored in localStorage "ncf18"). This is NOT legal age verification and NOT "highly effective age assurance" under the UK Online Safety Act (Ofcom Part 5 guidance); meeting that standard would require integrating a real age-assurance provider. See README "Age gate". -->
   <div class="age-gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="panel">
@@ -83,7 +83,8 @@
           <div id="grid" class="grid" aria-live="polite"></div>
           <button id="load-more" class="btn ghost" type="button" hidden>Load more rooms</button>
         </div>
-        <aside class="bonga-promo-sidebar" aria-label="Filters and promotions">
+        <aside class="bonga-promo-sidebar" aria-label="Broadcaster signup and filters">
+          <p class="sidebar-model-link"><a class="btn ghost broadcaster-choice creator-primary-cta" href="/earn/" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner">Become a Model</a></p>
           <section class="sidebar-filter-group" aria-labelledby="regions-title"><h3 id="regions-title">Browse by region</h3><select id="region" aria-label="Region"><option value="">All regions</option></select></section>
           <section class="sidebar-filter-group" aria-labelledby="room-size-title"><h3 id="room-size-title">Room size</h3><select id="room-size" aria-label="Room size"><option value="">All room sizes</option><option value="intimate">Intimate · 0–50 viewers</option><option value="mid-sized">Mid-sized · 51–500 viewers</option><option value="high-traffic">High-traffic · 501+ viewers</option></select></section>
           <section id="popular-tags" class="popular-tags sidebar-filter-group" aria-label="Popular room tags" hidden><div class="popular-tags-heading"><h3>Popular tags</h3><button id="clear-tag" class="btn ghost" type="button" hidden>Clear tag</button></div><div id="popular-tags-list" class="popular-tags-list"></div></section>

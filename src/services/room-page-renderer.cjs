@@ -69,6 +69,25 @@ function card(room, category = "all", pagePath = "/") {
   return `<${tag} class="${cardClass}"${linkAttrs}>${image ? `<img class="thumb" src="${escapeHtml(image)}" alt="${escapeHtml(room.displayName || room.username)} live room preview" loading="lazy" decoding="async">` : '<div class="thumb" aria-hidden="true"></div>'}<div class="meta"><div class="badges">${badges}</div><strong>${escapeHtml(room.displayName || room.username)}</strong><p class="muted subject">${escapeHtml(room.roomSubject || "Live room")}</p><span class="btn">${action}</span></div></${tag}>`;
 }
 
+// Homepage category rows strictly alternate platforms, starting with Chaturbate
+// (CB, BC, CB, BC, ...). Order within each platform is preserved (already ranked).
+// When one platform runs out, the other fills the remaining slots. Rooms from
+// other/unknown platforms are appended last. Nothing after this reorders a row.
+const HOME_ROW_SIZE = 8;
+function alternatePlatforms(rooms, first = "chaturbate") {
+  const list = Array.isArray(rooms) ? rooms : [];
+  const second = first === "chaturbate" ? "bongacams" : "chaturbate";
+  const a = list.filter((room) => room && room.platform === first);
+  const b = list.filter((room) => room && room.platform === second);
+  const rest = list.filter((room) => room && room.platform !== first && room.platform !== second);
+  const out = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i]) out.push(a[i]);
+    if (b[i]) out.push(b[i]);
+  }
+  return out.concat(rest);
+}
+
 function renderRoomCards(rooms, options = {}) {
   const list = Array.isArray(rooms) ? rooms : [];
   const category = options.category || "all";
@@ -78,18 +97,8 @@ function renderRoomCards(rooms, options = {}) {
     const groups = [["female", "Top female"], ["male", "Top male"], ["trans", "Top trans"], ["couples", "Top couples"]];
     return groups.map(([gender, label]) => {
       const matches = list.filter((room) => room.gender === gender);
-      const selected = [];
-      const bonga = matches.filter((room) => room.platform === "bongacams");
-      const chaturbate = matches.filter((room) => room.platform === "chaturbate");
-      for (let i = 0; i < 2; i++) {
-        if (bonga[i]) selected.push(bonga[i]);
-        if (chaturbate[i]) selected.push(chaturbate[i]);
-      }
-      for (const room of matches) {
-        if (selected.length >= 4) break;
-        if (!selected.some((item) => item.id === room.id)) selected.push(room);
-      }
-      return selected.length ? `<section class="home-group"><h2>${label}</h2><div class="grid">${selected.slice(0, 4).map((room) => card(room, gender, pagePath)).join("")}</div></section>` : "";
+      const selected = alternatePlatforms(matches, "chaturbate").slice(0, HOME_ROW_SIZE);
+      return selected.length ? `<section class="home-group"><h2>${label}</h2><div class="grid">${selected.slice(0, HOME_ROW_SIZE).map((room) => card(room, gender, pagePath)).join("")}</div></section>` : "";
     }).join("") || '<p class="empty-state">No live rooms are available in this directory right now. Please check again soon.</p>';
   }
   const bonga = list.filter((room) => room.platform === "bongacams");
@@ -102,4 +111,4 @@ function renderRoomCards(rooms, options = {}) {
   return balanced.map((room) => card(room, category, pagePath)).join("");
 }
 
-module.exports = { escapeHtml, plainText, renderHeroCopy, renderRoomCards };
+module.exports = { escapeHtml, plainText, renderHeroCopy, renderRoomCards, alternatePlatforms, HOME_ROW_SIZE };

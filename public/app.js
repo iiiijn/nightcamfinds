@@ -47,31 +47,9 @@ if (pageIntro) pageIntro.textContent = page[2];
 document.title = page[3];
 document.querySelector('meta[name="description"]').setAttribute("content", page[2]);
 document.querySelector('link[rel="canonical"]').href = location.origin + location.pathname;
-if (category === "popular" || queryParams.get("sort") === "viewers") sort.value = "viewers";
+if (sort && (category === "popular" || queryParams.get("sort") === "viewers")) sort.value = "viewers";
 document.querySelectorAll("nav a").forEach((a) => {
   if (a.getAttribute("href") === location.pathname) a.setAttribute("aria-current", "page");
-});
-
-// Make filter chips functional
-document.querySelectorAll(".filter-chip").forEach(chip => {
-  chip.style.cursor = "pointer";
-  chip.addEventListener("click", () => {
-    const label = chip.textContent.trim().toLowerCase();
-    if (label === "hd") location.href = "/hd/";
-    else if (label === "new") location.href = "/new/";
-    else if (label === "couples") location.href = "/couples/";
-    else if (label === "most viewers") {
-      const url = new URL(location.href);
-      url.searchParams.set("sort", "viewers");
-      location.href = url.toString();
-    } else if (label === "english") {
-      const url = new URL(location.href);
-      url.searchParams.set("language", "en");
-      location.href = url.toString();
-    } else if (label === "mobile") {
-      chip.style.opacity = "0.6";
-    }
-  });
 });
 
 const NAMES = {"US":"United States","CA":"Canada","GB":"United Kingdom","IE":"Ireland","AU":"Australia","NZ":"New Zealand","DE":"Germany","AT":"Austria","CH":"Switzerland","FR":"France","BE":"Belgium","NL":"Netherlands","LU":"Luxembourg","SE":"Sweden","NO":"Norway","DK":"Denmark","FI":"Finland","IS":"Iceland","JP":"Japan","SG":"Singapore","CZ":"Czechia","EE":"Estonia","IL":"Israel","IT":"Italy","SK":"Slovakia","RU":"Russia","SI":"Slovenia","PL":"Poland","LV":"Latvia","GR":"Greece","ES":"Spain","LT":"Lithuania","AE":"United Arab Emirates","RO":"Romania","HU":"Hungary","TR":"Turkey","CY":"Cyprus","BG":"Bulgaria","HR":"Croatia","PT":"Portugal","MK":"North Macedonia","ZA":"South Africa","BH":"Bahrain","JO":"Jordan","RS":"Serbia","AR":"Argentina","KZ":"Kazakhstan","UA":"Ukraine","BY":"Belarus","CN":"China","MX":"Mexico","MD":"Republic of Moldova","BA":"Bosnia and Herzegovina","BR":"Brazil","EG":"Egypt","IN":"India","CO":"Colombia","CL":"Chile","PE":"Peru","VE":"Venezuela","PH":"Philippines","TH":"Thailand","KE":"Kenya"};

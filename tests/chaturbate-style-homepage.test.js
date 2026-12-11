@@ -38,7 +38,9 @@ test("search is part of the compact top navigation and existing filter controls 
   assert.ok(topbar.includes('id="country"'));
   assert.ok(html.includes('id="language"'));
   assert.ok(html.includes('id="region"'));
-  assert.ok(html.includes('id="sort"'));
+  // The homepage sort dropdown and filter chips were removed at the owner's request.
+  assert.ok(!html.includes('id="sort"'));
+  assert.ok(!html.includes('class="filter-chips"'));
 });
 
 test("live room feed refreshes every 30 seconds without interrupting hidden pages or active searches", () => {
@@ -93,11 +95,11 @@ test("model recruitment page retains responsive two-platform cards", () => {
 
 test("homepage places one clear model-recruitment CTA beside the room directory", () => {
   const directory = html.slice(html.indexOf('<section class="directory-section"'), html.indexOf('<div class="two">'));
-  assert.ok(directory.includes('class="broadcaster-sidebar"'));
-  assert.ok(directory.includes("Ready to become a model?"));
+  assert.ok(directory.includes('class="sidebar-model-link"'));
+  assert.ok(!directory.includes("Ready to become a model?"));
   assert.ok(directory.includes('href="/earn/" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner"'));
   assert.ok(directory.includes("Become a Model"));
-  assert.ok(directory.includes("creator-benefits"));
+  assert.ok(!directory.includes("creator-benefits"));
   assert.ok(!directory.includes('href="/broadcast#platform-chaturbate"'));
   assert.ok(!directory.includes('href="/broadcast#platform-bongacams"'));
   assert.ok(read("public/broadcast.html").includes('id="platform-chaturbate"'));

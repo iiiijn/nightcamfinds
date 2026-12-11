@@ -386,3 +386,26 @@
 @media (prefers-reduced-motion: reduce) {
   .directory-section .creator-entry-cta span { transition: none; }
 }
+
+/* Cleaner, grid-first directory layout (style inspiration only; own branding kept). */
+body.home-shell .directory-section{padding-top:4px!important}
+body.home-shell #page-title{font-size:clamp(20px,2.4vw,28px)!important;margin:0 0 2px}
+body.home-shell .lead{font-size:13px!important;margin:0 0 6px!important}
+body.home-shell .cta-row{margin:6px 0 10px}
+body.home-shell .result-count{font-size:12px;margin:0 0 6px}
+body.home-shell .home-group{margin:14px 0}
+body.home-shell .home-group h2{font-size:19px;margin:0 0 8px}
+body.home-shell .grid,body.home-shell .home-group .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+body.home-shell .card{border-radius:10px}
+body.home-shell .card .thumb{aspect-ratio:4/3;object-fit:cover}
+body.home-shell .card .meta{padding:6px 8px 8px;gap:3px}
+body.home-shell .card .meta strong{font-size:13px;line-height:1.25;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.home-shell .card .badges{gap:4px}
+body.home-shell .card .badge{font-size:10px;padding:1px 6px}
+body.home-shell .card .badge:not(.platform){display:none}
+body.home-shell .card .subject,body.home-shell .card .meta>.btn,body.home-shell .card .model-stats{display:none!important}
+body.home-shell .sidebar-model-link{margin:0}
+body.home-shell .sidebar-model-link .btn{display:block;text-align:center}
+@media(max-width:700px){body.home-shell .grid,body.home-shell .home-group .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media(min-width:1100px){body.home-shell .grid,body.home-shell .home-group .grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}}
+
