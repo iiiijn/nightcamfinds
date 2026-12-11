@@ -19,7 +19,7 @@ const COUNTRIES = {
   },
   gb: {
     code: "GB", name: "United Kingdom", adjective: "UK", region: "the United Kingdom",
-    intro: "Find the best cam sites UK in 2026 with NightCamFinds, an independent directory of public live rooms associated with the United Kingdom. Compare Chaturbate United Kingdom rooms, free public cams and rooms from other partner platforms by category, and check feed-reported viewer counts before you visit a partner site. Listings update often, so a room may be offline by the time you open it.",
+    intro: "Find the best cam sites UK with NightCamFinds, an independent directory of public live rooms associated with the United Kingdom. Compare Chaturbate United Kingdom rooms, free public cams and rooms from other partner platforms by category, and check feed-reported viewer counts before you visit a partner site. Listings update often, so a room may be offline by the time you open it.",
     paragraphs: [
       "Looking for cam sites UK or Chaturbate United Kingdom rooms? This page collects rooms associated with the UK from partner feeds. Browse female, male, trans and couples categories, then open a room to continue on the partner platform. UK labels come from the feeds and are not independently verified, and some rooms have no country label.",
       "NightCamFinds is a free discovery directory. It does not host streams or process payments. When you select a room you go to the partner site, such as Chaturbate, where its age rules, privacy policy and pricing apply. Review those terms, and check the service is available where you are, before registering or spending.",
@@ -371,7 +371,8 @@ ${relatedMarketGroups.length ? '<section class="country-related-markets" aria-la
 <ul class="country-links">${links.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("")}</ul></section>
 <section aria-labelledby="country-faq"><h2 id="country-faq">Frequently asked questions</h2>${faqHtml}</section>
 <p class="country-disclosure">NightCamFinds is an independent directory. Room listings and country information are supplied by partner feeds and may be incomplete or out of date. Some links are affiliate links.</p>
-<p><a class="btn" href="/live/">Browse live rooms</a></p>
+<p><a class="btn" href="/">Browse all live rooms</a></p>
+<p class="country-model-cta">Are you a performer aged 18 or over? <a href="/broadcast/" data-ncf-path="model" data-ncf-placement="country-page">Start broadcasting</a> on Chaturbate or BongaCams. Earnings vary and are not guaranteed.</p>
 </main>
 <script src="/visit-tracking.js"></script>
 <script>

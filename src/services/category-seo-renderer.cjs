@@ -32,6 +32,7 @@ function renderCategorySeoHtml(html, categorySeo, categoryUrl, countryLinks = []
       ${(categorySeo.paragraphs || []).map((paragraph) => `<p>${escape(paragraph)}</p>`).join("")}
       <nav aria-label="Related room categories"><p>Explore more: ${relatedLinks}</p></nav>
       ${countryNav}
+      <p class="category-model-cta">Are you a model? <a href="/broadcast/" data-ncf-path="model" data-ncf-placement="category-seo">Start broadcasting</a>. 18+ only; earnings vary and are not guaranteed.</p>
     </section>`;
   html = html.replace("<footer>", `${seoSection}<footer>`);
   const structuredData = {
