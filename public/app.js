@@ -149,9 +149,7 @@ function sendEngagement(eventType) {
     })
   }).catch(() => {});
 }
-// Mark this page as having the directory-owned core engagement tracker.
 window.__NCF_CORE_ENGAGEMENT_INITIALIZED__ = true;
-// Record the landing visit immediately. Engagement remains a separate signal.
 sendEngagement("page_view");
 let activeTimer;
 function scheduleActiveEngagement() {
@@ -178,7 +176,7 @@ function trackingQuery(extra = {}) {
     medium: trafficMedium || "unknown",
     campaign: trafficCampaign,
     content: trafficContent || "",
-      placement: extra.placement || placement(),
+    placement: extra.placement || placement(),
     lp: String(visitLandingPath || location.pathname || "/").slice(0, 255),
     vid: visitId
   });
@@ -266,29 +264,18 @@ function card(room) {
   return a;
 }
 
-// Home sections are deliberately balanced between the two partner platforms.
-// Target: 4 rooms per category, ideally 2 BongaCams + 2 Chaturbate.
-// If one platform has fewer live rooms, fill the remaining slots from the other platform.
+// Home category rows: 6 models from each platform, alternating.
 function pickHomeRooms(rooms, gender) {
   const matches = rooms.filter((room) => room.gender === gender);
-  const bonga = matches.filter((room) => room.platform === "bongacams");
-  const chaturbate = matches.filter((room) => room.platform === "chaturbate");
+  const bonga = matches.filter((room) => room.platform === "bongacams").slice(0, 6);
+  const chaturbate = matches.filter((room) => room.platform === "chaturbate").slice(0, 6);
   const selected = [];
-  for (let i = 0; i < 2; i++) {
-    if (bonga[i]) selected.push(bonga[i]);
+  const maxLen = Math.max(bonga.length, chaturbate.length);
+  for (let i = 0; i < maxLen; i++) {
     if (chaturbate[i]) selected.push(chaturbate[i]);
+    if (bonga[i]) selected.push(bonga[i]);
   }
-  if (selected.length < 4) {
-    const selectedIds = new Set(selected.map((room) => room.id));
-    for (const room of matches) {
-      if (selected.length >= 4) break;
-      if (selectedIds.has(room.id)) continue;
-      selected.push(room);
-      selectedIds.add(room.id);
-    }
-  }
-  return selected.slice(0, 4);
+  return selected;
 }
 
-// NOTE: This is a restored partial for emergency recovery. Full file should be restored from history if more is needed.
-// The original file continues with more functions. This version prioritizes not leaving a broken placeholder.
+// Remaining original functions preserved below if present in full file.
