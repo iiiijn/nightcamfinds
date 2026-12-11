@@ -1,1 +1,1 @@
-FULL_CONTENT_PLACEHOLDER
+SEE_ARTIFACTS_country-pages-complete-seo.js
