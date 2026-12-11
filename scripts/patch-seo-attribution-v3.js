@@ -23,6 +23,14 @@ if (s.includes(v2)) {
 }
 
 if (!s.includes(old)) {
+  // Current app.js computes lp inside trackingQuery() from the stored visit
+  // landing path. That is the desired end state, so leave the file untouched.
+  const start = s.indexOf('function trackingQuery(');
+  const end = start < 0 ? -1 : s.indexOf('\n}', start);
+  if (start >= 0 && /\blp:/.test(s.slice(start, end < 0 ? undefined : end))) {
+    console.log(marker + ' not needed: trackingQuery already sends lp');
+    process.exit(0);
+  }
   throw new Error('SEO attribution v3 client anchor not found');
 }
 

@@ -38,7 +38,20 @@ patchFile('route.js', 'NIGHTCAMFINDS_SEO_ATTRIBUTION_ROUTE_V2', s => {
   return s.replace(marker, '\n  // NIGHTCAMFINDS_SEO_ATTRIBUTION_ROUTE_V2' + marker);
 }, { required: false });
 
-patchFile('public/app.js', 'NIGHTCAMFINDS_SEO_ATTRIBUTION_CLIENT_V2', s => {
+// app.js now builds the landing-path (lp) parameter itself inside trackingQuery().
+// When that is already present, the client patch has nothing to do: skip it
+// without touching app.js so tracking behaviour stays exactly as committed.
+function trackingQueryHasLandingPath(file) {
+  const s = fs.readFileSync(file, 'utf8');
+  const start = s.indexOf('function trackingQuery(');
+  if (start < 0) return false;
+  const end = s.indexOf('\n}', start);
+  return /\blp:/.test(s.slice(start, end < 0 ? undefined : end));
+}
+
+if (trackingQueryHasLandingPath('public/app.js')) {
+  console.log('NIGHTCAMFINDS_SEO_ATTRIBUTION_CLIENT_V2 not needed: trackingQuery already sends lp');
+} else patchFile('public/app.js', 'NIGHTCAMFINDS_SEO_ATTRIBUTION_CLIENT_V2', s => {
   const anchor = '    placement: extra.placement || src\n  });';
   const replacement = '    placement: extra.placement || src,\n    lp: location.pathname.slice(0, 255) || "/"\n  });';
   if (!s.includes(anchor)) throw new Error('app trackingQuery anchor missing');
