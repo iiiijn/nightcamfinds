@@ -41,4 +41,29 @@ function rankRoomsByPreferredPlatform(rooms, preferredPlatform, sort = "recommen
   return list.map(({ room }) => room);
 }
 
-module.exports = { roomQualityScore, rankRoomsByPreferredPlatform };
+// Round-robin the already-ranked list across providers so a much larger feed
+// (Chaturbate) cannot push every BongaCams room past the first page. Order within
+// each provider is preserved; when one provider runs out the other fills in.
+function interleavePlatforms(rooms) {
+  const list = Array.isArray(rooms) ? rooms : [];
+  const queues = new Map();
+  for (const room of list) {
+    const key = String(room && room.platform || "");
+    if (!queues.has(key)) queues.set(key, []);
+    queues.get(key).push(room);
+  }
+  if (queues.size < 2) return list.slice();
+  const order = [...queues.keys()].sort();
+  const out = [];
+  const cursors = new Map(order.map((key) => [key, 0]));
+  while (out.length < list.length) {
+    for (const key of order) {
+      const queue = queues.get(key);
+      const index = cursors.get(key);
+      if (index < queue.length) { out.push(queue[index]); cursors.set(key, index + 1); }
+    }
+  }
+  return out;
+}
+
+module.exports = { roomQualityScore, rankRoomsByPreferredPlatform, interleavePlatforms };

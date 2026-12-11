@@ -8,7 +8,10 @@ const PROMO_SPAM = /\b(?:telegram|whatsapp|snapchat|kik|cashapp|venmo|click\s+he
 function normalizeRoomGender(value) {
   const key = String(value == null ? "" : value).normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
   const categories = { f:"female",female:"female",woman:"female",women:"female",weiblich:"female",m:"male",male:"male",man:"male",men:"male",t:"trans",s:"trans",trans:"trans",transgender:"trans",c:"couples",couple:"couples",couples:"couples","paar weiblich + männlich":"couples","paar weiblich + weiblich":"couples" };
-  return categories[key] || "";
+  if (categories[key]) return categories[key];
+  // BongaCams reports couples as e.g. "Couple Female + Male".
+  if (/^couples?\b/.test(key)) return "couples";
+  return "";
 }
 function cleanRoomTitle(value) {
   return String(value == null ? "" : value).replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);

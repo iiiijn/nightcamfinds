@@ -3,7 +3,7 @@ const https = require("https");
 const fs = require("fs");
 const path = require("path");
 const { URL } = require("url");
-const { rankRoomsByPreferredPlatform } = require("./src/services/platform-ranking.cjs");
+const { rankRoomsByPreferredPlatform, interleavePlatforms } = require("./src/services/platform-ranking.cjs");
 const { buildTopRoomsByProviderCategory } = require("./src/services/homepage-room-ranking.cjs");
 const { normalizeViewerCount, firstValidViewerCount } = require("./src/services/viewer-count.cjs");
 const { getCountryPage, COUNTRIES: COUNTRY_PAGE_CONTENT } = require("./country-pages.js");
@@ -285,7 +285,7 @@ function normalizeChaturbateRoom(room,apiRegion="") {
  return {id:"chaturbate:"+room.username,platform:"chaturbate",platformName:"Chaturbate",username:room.username,displayName:clean(room.display_name||room.username)||room.username,gender:normalizeRoomGender(room.gender),country,countryName:NAMES[country]||country,partnerRegion,apiRegion:normalizeRegion(apiRegion),region:getDiscoveryRegion({country,partnerRegion,apiRegion}),location:clean(room.location),viewerCount:normalizeViewerCount(room.num_users),isLive:true,freshness:"FRESH",isHd:!!room.is_hd,isNew:!!room.is_new,image:room.image_url_360x270||room.image_url||"",roomSubject:clean(room.room_subject),tags:normalizeTags(room.tags).map(tag=>tag.slice(0,40)),languages:normalizeLanguages(room.spoken_languages||room.languages||room.language),href:room.chat_room_url_revshare||room.chat_room_url||""};
 }
 function bongaGender(value) { return normalizeRoomGender(value); }
-function normalizeBongaRoom(room) { const username=clean(room.username||room.user_name||room.nickname||room.model||room.id); if(!username)return null; const rawImages=room.profile_images||room.images||{}; const images=typeof rawImages==="string"?{}:rawImages; const age=Number(room.display_age||room.age||0); const tags=normalizeTags(room.tags); if(Number.isFinite(age)&&age>0&&age<18)return null; const country=normalizeBongaCountry(room); const viewers=firstValidViewerCount(room.members_count,room.num_users,room.viewers,room.viewer_count); const image=(typeof rawImages==="string"?rawImages:"")||resolveBongaRoomImage(room); return {id:"bongacams:"+username,platform:"bongacams",platformName:"BongaCams",username,displayName:clean(room.display_name||room.name||username)||username,gender:bongaGender(room.gender||room.sex),country:country.match(/^[A-Z]{2}$/)?.[0]||"",countryName:NAMES[country]||clean(country),location:clean(room.hometown||room.location||country),viewerCount:viewers,isLive:true,freshness:"FRESH",isHd:isBongaHd(room)||/\bhd\b/i.test(tags.join(" ")),isNew:!!room.is_new||!!room.new,image,roomSubject:clean(room.chat_topic||room.room_subject||room.topic||tags.join(" ")),tags:tags.map(tag=>tag.slice(0,40)),languages:normalizeLanguages([room.primary_language,room.secondary_language,room.language,room.languages,room.spoken_languages]),href:room.chat_url||room.direct_chat_url||room.room_url||room.url||""}; }
+function normalizeBongaRoom(room) { const username=clean(room.username||room.user_name||room.nickname||room.model||room.id); if(!username)return null; const rawImages=room.profile_images||room.images||{}; const images=typeof rawImages==="string"?{}:rawImages; const age=Number(room.display_age||room.age||0); const tags=normalizeTags(room.tags); if(Number.isFinite(age)&&age>0&&age<18)return null; const country=normalizeBongaCountry(room); const viewers=firstValidViewerCount(room.members_count,room.num_users,room.viewers,room.viewer_count); const rawImage=(typeof rawImages==="string"?rawImages:"")||resolveBongaRoomImage(room); const image=typeof rawImage==="string"&&rawImage.startsWith("//")?"https:"+rawImage:rawImage; return {id:"bongacams:"+username,platform:"bongacams",platformName:"BongaCams",username,displayName:clean(room.display_name||room.name||username)||username,gender:bongaGender(room.gender||room.sex),country:country.match(/^[A-Z]{2}$/)?.[0]||"",countryName:NAMES[country]||clean(country),location:clean(room.hometown||room.location||country),viewerCount:viewers,isLive:true,freshness:"FRESH",isHd:isBongaHd(room)||/\bhd\b/i.test(tags.join(" ")),isNew:!!room.is_new||!!room.new,image,roomSubject:clean(room.chat_topic||room.room_subject||room.topic||tags.join(" ")),tags:tags.map(tag=>tag.slice(0,40)),languages:normalizeLanguages([room.primary_language,room.secondary_language,room.language,room.languages,room.spoken_languages]),href:room.chat_url||room.direct_chat_url||room.room_url||room.url||""}; }
 async function fetchChaturbateRegion(req,apiRegion,diagnosticsCollector) {
  const ip=encodeURIComponent(clientIp(req));
  const maxPages=resolveChaturbateRegionMaxPages(apiRegion,{globalMaxPages:CHATURBATE_MAX_PAGES,regionalMaxPages:CHATURBATE_REGION_MAX_PAGES,southAmericaMaxPages:CHATURBATE_SOUTHAMERICA_MAX_PAGES});
@@ -525,6 +525,7 @@ const server=http.createServer(async(req,res)=>{
   if(["chaturbate","bongacams"].includes(platform))list=list.filter(r=>r.platform===platform);
   if(q)list=list.filter(r=>`${r.displayName} ${r.roomSubject} ${r.country} ${r.location} ${r.platformName} ${r.languages}`.toLowerCase().includes(q));
   list=rankRoomsByPreferredPlatform(list,preferredPlatform,sort);
+  if(sort==="recommended"&&!preferredPlatform&&!["chaturbate","bongacams"].includes(platform))list=interleavePlatforms(list);
   const countries=[...new Set(feed.rooms.map(r=>r.country).filter(Boolean))].sort();
   const platforms=[...new Set(feed.rooms.map(r=>r.platform).filter(Boolean))].sort();
   const regions=[...new Set(feed.rooms.map(r=>r.region||regionFor(r)))].sort((a,b)=>{const ai=REGION_ORDER.indexOf(a),bi=REGION_ORDER.indexOf(b);return (ai<0?REGION_ORDER.length:ai)-(bi<0?REGION_ORDER.length:bi)||a.localeCompare(b);});
@@ -698,7 +699,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
   if (countryRoute) {
     const feed = await rooms(req);
     const iso = countryRoute[1].toUpperCase();
-    const countryRooms = rankRoomsByPreferredPlatform(feed.rooms.filter((room) => room.country === iso), null, "recommended");
+    const countryRooms = interleavePlatforms(rankRoomsByPreferredPlatform(feed.rooms.filter((room) => room.country === iso), null, "recommended"));
     const routeHealth = summarizeCountryRouteHealth({ providerHealth: feed.providerHealth, rooms: countryRooms });
     const roomMarkup = renderRoomCards(countryRooms.slice(0, 60), { category: "all", pagePath: pathname });
     const eligibleCountrySlugs = getEligibleCountrySitemapSlugs({ marketMeta: MARKET_META, countryContent: COUNTRY_PAGE_CONTENT, rooms: feed.rooms });
@@ -783,7 +784,9 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
   if(category==="new") list=list.filter(room=>room.isNew);
   if(forced) list=list.filter(room=>room.country===forced[1]);
   if(category==="popular") list.sort((a,b)=>Number(b.viewerCount||0)-Number(a.viewerCount||0));
-  list=rankRoomsByPreferredPlatform(list,null,category==="popular"?"viewers":"recommended").slice(0,60);
+  list=rankRoomsByPreferredPlatform(list,null,category==="popular"?"viewers":"recommended");
+  if(category!=="popular")list=interleavePlatforms(list);
+  list=list.slice(0,60);
   const home = (category==="all"||category==="live") && !forced;
   const roomMarkup = renderRoomCards(list,{category,pagePath:pathname,home});
   const hasRooms = list.length > 0;
