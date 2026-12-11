@@ -1,5 +1,7 @@
 "use strict";
 
+const { blockedContentReason } = require("../config/room-content-filter.cjs");
+
 const UNSAFE_ROOM_TEXT = /\b(?:underage|preteen|teen(?:age)?|child(?:ren)?|kids?|lolita|barely\s*legal|18\s*yo|19\s*yo)\b/i;
 const VALID_GENDERS = new Set(["female", "male", "trans", "couples"]);
 const URL_OR_LINK = /(?:https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|me|io|tv)\b)/i;
@@ -52,6 +54,9 @@ function getRoomRejectionReason(room, rawText = "") {
   const sourceText = cleanRoomTitle(rawText);
   if (UNSAFE_ROOM_TEXT.test([sourceText, room.displayName, title].join(" "))) return "unsafe_age_related_text";
   if (hasSpamTitle(sourceText)) return "promotional_spam";
+  const tags = Array.isArray(room.tags) ? room.tags.join(" ") : "";
+  const blocked = blockedContentReason([sourceText, room.displayName, title, tags].join(" | "));
+  if (blocked) return blocked;
   return "";
 }
 function isDisplayableRoom(room, rawText = "") { return !getRoomRejectionReason(room, rawText); }

@@ -49,3 +49,14 @@ The GitHub Actions production verification workflow runs the same checks on push
 Push to `main` and Render auto-deploys the updated service. Do not manually trigger a second deployment when an auto-deploy is already running.
 
 The public site does not host video. Room cards link visitors to the partner platform where the room is hosted.
+
+
+## Age gate
+
+The 18+ overlay on the homepage, category pages and country pages (`public/index.html`, `country-pages.js`) is a **self-declaration notice only**. Visitors click "I am 18 or older" and the choice is stored in `localStorage` (`ncf18`). Room thumbnails stay blurred until the choice is accepted (`.age-pending .thumb` in `public/styles.css`).
+
+This is **not** legal age verification. In particular it is not "highly effective age assurance" as required for pornographic content under the UK Online Safety Act 2023 (Part 5, Ofcom guidance), and other jurisdictions (several US states, France, Germany) have similar rules. Meeting those requirements would need a real third-party age-assurance provider (e.g. facial age estimation, ID or credit-card checks, digital ID) integrated before adult content is shown. Take legal advice before relying on this gate in those markets.
+
+## Room content filter
+
+Rooms are hidden when their display name, title/subject, tags or raw feed text match the central lists in `src/config/room-content-filter.cjs`: youth-themed wording, solicitation (meetings, escorting, prices) and off-platform contact (Snapchat, Telegram, WhatsApp, Kik, OnlyFans, phone numbers, e-mail addresses). Edit the arrays there; `tests/room-content-filter.test.js` covers them.
