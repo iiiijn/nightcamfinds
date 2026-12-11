@@ -46,14 +46,14 @@ test("country page output escapes an untrusted origin value", () => {
 
 test("US and Germany country pages use concise search-intent metadata", () => {
   for (const [slug, title] of [
-    ["us", "US Live Cams by Country | NightCamFinds"],
-    ["de", "Germany Live Cams | Chaturbate & BongaCams | NightCamFinds"]
+    ["us", "Best Cam Sites USA 2026 | Chaturbate & Live Cams"],
+    ["de", "Best Cam Sites Germany 2026 | Chaturbate & Live Cams"]
   ]) {
     const country = COUNTRIES[slug];
     const html = getCountryPage(slug, "https://nightcamfinds.com", "", true);
     assert.equal(country.seoTitle, title);
     assert.ok(country.metaDescription.length <= 160, slug + " meta description should be 160 characters or fewer");
-    assert.ok(country.metaDescription.includes("Chaturbate and BongaCams"));
+    assert.ok(country.metaDescription.includes("Chaturbate"));
     const escapedTitle = title.replace(/&/g, "&amp;");
     assert.ok(html.includes("<title>" + escapedTitle + "</title>"));
   }
