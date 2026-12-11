@@ -23,9 +23,6 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/homepage-refinement.css">
   <style>
-    .filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;align-items:center}
-    .filter-chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--text);cursor:pointer;white-space:nowrap}
-    .filter-chip:hover{border-color:#ff9fc7}
     .category-nav a{position:relative}
     .category-nav a.active{font-weight:800}
     .result-count{font-size:13px;margin:2px 0 8px;color:var(--muted)}
@@ -75,23 +72,7 @@
       <h1 id="page-title">Free Live Cams Directory</h1>
       <p class="lead">Explore live webcam rooms from around the world. Free to browse; rooms open on Chaturbate or BongaCams.</p>
 
-      <div class="filter-chips" aria-label="Quick filters">
-        <span class="filter-chip">HD</span>
-        <span class="filter-chip">Most Viewers</span>
-        <span class="filter-chip">New</span>
-        <span class="filter-chip">Couples</span>
-        <span class="filter-chip">English</span>
-        <span class="filter-chip">Mobile</span>
-      </div>
-
-      <div class="section-heading" style="margin-bottom: 6px;">
-        <div class="secondary-filters">
-          <select id="sort" aria-label="Sort rooms"><option value="recommended">Recommended</option><option value="viewers">Most viewers</option><option value="newest">Newest</option></select>
-        </div>
-      </div>
-
       <div class="cta-row" aria-label="Quick actions"><a class="btn viewer-entry-cta" href="#category-rows" data-ncf-path="viewer" data-ncf-placement="home-top-viewer">Browse Live Rooms</a><a class="btn ghost creator-entry-cta" href="/earn/" data-ncf-path="model" data-ncf-placement="home-top-cta">Are you a model? Start broadcasting <span aria-hidden="true">&rarr;</span></a></div>
-      <a class="creator-entry-cta" href="/broadcast" data-ncf-path="model" data-ncf-placement="home-top-cta">Are you a model? Become a Model <span aria-hidden="true">→</span></a>
 
       <div class="directory-layout">
         <div class="directory-main">
@@ -102,20 +83,7 @@
           <div id="grid" class="grid" aria-live="polite"></div>
           <button id="load-more" class="btn ghost" type="button" hidden>Load more rooms</button>
         </div>
-        <aside class="bonga-promo-sidebar" aria-label="Broadcaster signup and filters">
-          <section class="broadcaster-sidebar" aria-labelledby="broadcaster-sidebar-title">
-            <div class="creator-banner-art"><img src="/creator-studio.svg" alt="Illustration of an adult creator building a brand in a pink and purple studio" loading="lazy"></div>
-            <p class="eyebrow">For adult performers (18+)</p>
-            <h2 id="broadcaster-sidebar-title">Ready to become a model?</h2>
-            <p>Compare Chaturbate and BongaCams, then sign up directly with the platform that suits you.</p>
-            <ul class="creator-benefits" aria-label="What to expect">
-              <li>Official sign-up on each platform</li>
-              <li>Age and ID verification handled by the platform</li>
-              <li>Broadcast on your own schedule</li>
-            </ul>
-            <a class="btn broadcaster-choice creator-primary-cta" href="/earn/" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner">Become a Model</a>
-            <p class="model-recruitment-note">18+ only. Free to join. Platform eligibility applies. Earnings vary and are not guaranteed.</p>
-          </section>
+        <aside class="bonga-promo-sidebar" aria-label="Filters and promotions">
           <section class="sidebar-filter-group" aria-labelledby="regions-title"><h3 id="regions-title">Browse by region</h3><select id="region" aria-label="Region"><option value="">All regions</option></select></section>
           <section class="sidebar-filter-group" aria-labelledby="room-size-title"><h3 id="room-size-title">Room size</h3><select id="room-size" aria-label="Room size"><option value="">All room sizes</option><option value="intimate">Intimate · 0–50 viewers</option><option value="mid-sized">Mid-sized · 51–500 viewers</option><option value="high-traffic">High-traffic · 501+ viewers</option></select></section>
           <section id="popular-tags" class="popular-tags sidebar-filter-group" aria-label="Popular room tags" hidden><div class="popular-tags-heading"><h3>Popular tags</h3><button id="clear-tag" class="btn ghost" type="button" hidden>Clear tag</button></div><div id="popular-tags-list" class="popular-tags-list"></div></section>
