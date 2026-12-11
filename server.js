@@ -82,7 +82,7 @@ const CHATURBATE_PAGE_SIZE = 500;
 const CHATURBATE_MAX_PAGES = Math.max(1, Math.min(20, Number(process.env.CHATURBATE_MAX_PAGES || 10)));
 const CHATURBATE_REGION_MAX_PAGES = resolveRegionalMaxPages(process.env.CHATURBATE_REGION_MAX_PAGES, CHATURBATE_MAX_PAGES);
 const CHATURBATE_SOUTHAMERICA_MAX_PAGES = process.env.CHATURBATE_SOUTHAMERICA_MAX_PAGES;
-const CONTACT = process.env.CONTACT_EMAIL || "bunnybelle188@gmail.com";
+const CONTACT = process.env.CONTACT_EMAIL || "contact@nightcamfinds.com";
 const PUBLIC = path.join(__dirname, "public");
 // Static guide pages live in /guides (outside /public). Only files present at
 // startup are routable; names are validated so no path traversal is possible.
@@ -453,8 +453,8 @@ const LEGAL_PAGE_META = {
 // CONTACT_EMAIL in the environment; until then the pages show clearly marked
 // [OWNER TO FILL] placeholders. A domain address (e.g. privacy@nightcamfinds.com)
 // is preferable to a personal Gmail for legal and privacy contact.
-const OPERATOR_NAME = String(process.env.OPERATOR_NAME || "").trim();
-const OPERATOR_ADDRESS = String(process.env.OPERATOR_ADDRESS || "").trim();
+const OPERATOR_NAME = String(process.env.OPERATOR_NAME || "NightCamFinds Ltd").trim();
+const OPERATOR_ADDRESS = String(process.env.OPERATOR_ADDRESS || "00100 Kangundo Road, Nairobi, Kenya").trim();
 const escapeLegal = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function operatorDetailsHtml() {
   const name = OPERATOR_NAME ? escapeLegal(OPERATOR_NAME) : "<strong>[OWNER TO FILL: legal name of the operator (person or company)]</strong>";
