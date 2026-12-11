@@ -23,7 +23,6 @@ enterBtn?.addEventListener("click", () => {
   if (gate) gate.hidden = true;
 });
 
-// Stronger filter: youth-themed, underage-adjacent, solicitation, and off-platform wording
 const BLOCKED = /\b(teen|teens|teenage|underage|preteen|lolita|child|children|kid|kids|young|barely\s*legal|18\s*yo|19\s*yo|#18\b|#19\b|schoolgirl|school\s*girl|jailbait|meet\s*me|fuck\s*me|onlyfans|only\s*fans|bio\s*link|link\s*in\s*bio|snapchat|snap|telegram|whatsapp|whats\s*app|discord|skype|add\s*me|pm\s*me|private\s*message)\b/i;
 
 function isSafe(room) {
@@ -115,7 +114,19 @@ async function loadHome() {
   try {
     const res = await fetch("/api/rooms?limit=500&sort=recommended&live=1");
     const data = await res.json();
-    const rooms = Array.isArray(data.rooms) ? data.rooms : [];
+    let rooms = Array.isArray(data.rooms) ? data.rooms : [];
+    // If male or trans are missing, try a second fetch with different sorting
+    const hasMale = rooms.some(r => matchesGender(r, "male"));
+    const hasTrans = rooms.some(r => matchesGender(r, "trans"));
+    if (!hasMale || !hasTrans) {
+      try {
+        const res2 = await fetch("/api/rooms?limit=500&sort=viewers&live=1");
+        const data2 = await res2.json();
+        const more = Array.isArray(data2.rooms) ? data2.rooms : [];
+        const seen = new Set(rooms.map(r => r.id));
+        for (const r of more) if (!seen.has(r.id)) rooms.push(r);
+      } catch (_) {}
+    }
     const liveRooms = rooms.filter(r => isLive(r) && isSafe(r));
     const cats = [
       { key: "female", title: "Top female" },
