@@ -118,8 +118,8 @@ function card(room) {
 
 function pickHomeRooms(rooms, gender) {
   const matches = rooms.filter((room) => String(room.gender || "").toLowerCase() === gender);
-  const bonga = matches.filter((room) => room.platform === "bongacams").slice(0, 8);
-  const chaturbate = matches.filter((room) => room.platform === "chaturbate").slice(0, 8);
+  const bonga = matches.filter((room) => room.platform === "bongacams").slice(0, 12);
+  const chaturbate = matches.filter((room) => room.platform === "chaturbate").slice(0, 12);
   const selected = [];
   const maxLen = Math.max(bonga.length, chaturbate.length);
   for (let i = 0; i < maxLen; i++) {
@@ -134,7 +134,7 @@ async function loadHomeCategories() {
   if (!rows) return;
   rows.innerHTML = "";
   try {
-    const res = await fetch("/api/rooms?limit=200&sort=recommended");
+    const res = await fetch("/api/rooms?limit=300&sort=recommended");
     const data = await res.json();
     const rooms = Array.isArray(data.rooms) ? data.rooms : [];
     const categories = [
