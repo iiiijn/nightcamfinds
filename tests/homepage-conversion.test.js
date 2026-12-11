@@ -12,10 +12,10 @@ const broadcast = fs.readFileSync('public/broadcast.html', 'utf8');
 test('homepage presents live discovery first with separate viewer and adult-creator actions', () => {
   assert.ok(homepage.includes('<section class="directory-section" aria-label="Live room directory">'));
   assert.ok(homepage.includes('href="#category-rows" data-ncf-path="viewer"'));
-  assert.ok(homepage.includes('href="/broadcast" data-ncf-path="model"'));
-  assert.ok(homepage.includes('Browse live rooms'));
+  assert.ok(homepage.includes('href="/earn/" data-ncf-path="model"'));
+  assert.ok(homepage.includes('Browse Live Rooms'));
   assert.ok(homepage.includes('Become a Model'));
-  assert.ok(homepage.includes('href="/broadcast" data-ncf-path="model" data-ncf-placement="home-top-cta"'));
+  assert.ok(homepage.includes('href="/earn/" data-ncf-path="model" data-ncf-placement="home-top-cta"'));
   assert.ok(!homepage.includes('<section class="hero" aria-label="Choose how to use NightCamFinds">'));
 });
 
@@ -44,7 +44,7 @@ test('homepage broadcaster banner has one clear model CTA and preserves truthful
   const bannerEnd = homepage.indexOf('</section>', bannerStart);
   const banner = bannerStart >= 0 && bannerEnd >= 0 ? homepage.slice(bannerStart, bannerEnd) : '';
   assert.ok(banner.includes('Ready to become a model?'));
-  assert.ok(banner.includes('href="/broadcast" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner"'));
+  assert.ok(banner.includes('href="/earn/" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner"'));
   assert.ok(banner.includes('Become a Model'));
   assert.ok(banner.includes('Compare Chaturbate and BongaCams'));
   assert.ok(banner.includes('Earnings vary and are not guaranteed.'));

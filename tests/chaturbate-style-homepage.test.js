@@ -67,7 +67,7 @@ test("laptop-width layouts keep search in the flex topbar and use the tablet roo
 });
 
 test("homepage exposes separate official model signup paths without misusing viewer affiliate routes", () => {
-  assert.ok(html.includes('href="/broadcast" data-ncf-path="model"'));
+  assert.ok(html.includes('href="/earn/" data-ncf-path="model"'));
   assert.ok(modelPage.includes("Choose your platform. Build your creator business."));
   assert.ok(modelPage.includes("https://chaturbate.com/in/?tour=LQps&amp;campaign=C6yxN&amp;track=broadcast"));
   assert.ok(modelPage.includes("https://bongacash.com/model-ref?c=840974"));
@@ -95,7 +95,7 @@ test("homepage places one clear model-recruitment CTA beside the room directory"
   const directory = html.slice(html.indexOf('<section class="directory-section"'), html.indexOf('<div class="two">'));
   assert.ok(directory.includes('class="broadcaster-sidebar"'));
   assert.ok(directory.includes("Ready to become a model?"));
-  assert.ok(directory.includes('href="/broadcast" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner"'));
+  assert.ok(directory.includes('href="/earn/" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner"'));
   assert.ok(directory.includes("Become a Model"));
   assert.ok(directory.includes("creator-benefits"));
   assert.ok(!directory.includes('href="/broadcast#platform-chaturbate"'));

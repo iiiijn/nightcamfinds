@@ -1265,3 +1265,14 @@ footer span { flex: 1 1 100%; }
 .age-pending .sticky-watch{display:none!important}
 .country-footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-size:13px}
 .operator-details{padding-left:18px}
+
+/* Conversion CTAs and Top countries block */
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px}
+.cta-row .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.directory-section .cta-row .viewer-entry-cta{font-weight:800}
+@media(max-width:640px){.cta-row{flex-direction:column;align-items:stretch}.cta-row .btn{width:100%}}
+.top-countries{margin:26px 0}
+.top-countries-list{list-style:none;padding:0;margin:10px 0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.top-countries-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:700}
+.model-cta-box{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px}
+.model-cta-box h2{margin-top:0}

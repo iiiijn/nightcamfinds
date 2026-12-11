@@ -118,7 +118,7 @@ test("country landing pages create privacy-conscious engagement and preserve lan
 test("related country links include every eligible Tier 1, Tier 2 and Tier 3 market grouped by region", () => {
   const eligible = ["gb", "nl", "pl", "ru", "ro", "lv", "au"];
   const html = getCountryPage("de", "https://nightcamfinds.com", "", true, eligible);
-  assert.match(html, /Explore country markets/);
+  assert.match(html, /Related countries/);
   assert.match(html, /<h3>Europe<\/h3>/);
   assert.match(html, /<h3>Europe &amp; Asia<\/h3>/);
   for (const slug of eligible) {

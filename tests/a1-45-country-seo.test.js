@@ -55,7 +55,7 @@ test("country pages without adequate live-room supply stay out of the index and 
 
 test("country pages link to all configured markets in regional groups", () => {
   const ukHtml = getCountryPage("gb", "https://preview.example.test", "", true);
-  assert.match(ukHtml, /Explore country markets/);
+  assert.match(ukHtml, /Related countries/);
   assert.match(ukHtml, /<h3>Europe<\/h3>/);
   assert.match(ukHtml, /href="\/country\/de\/">Germany live cams/);
   assert.match(ukHtml, /href="\/country\/fr\/">France live cams/);
@@ -66,7 +66,7 @@ test("country pages link to all configured markets in regional groups", () => {
   assert.doesNotMatch(ukHtml, /href="\/country\/gb\/">/);
 
   const usHtml = getCountryPage("us", "https://preview.example.test", "", true);
-  assert.match(usHtml, /Explore country markets/);
+  assert.match(usHtml, /Related countries/);
   assert.match(usHtml, /href="\/country\/ca\/">Canada live cams/);
   assert.doesNotMatch(usHtml, /href="\/country\/us\/">/);
 });

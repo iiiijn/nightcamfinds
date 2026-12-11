@@ -32,7 +32,7 @@ function renderCategorySeoHtml(html, categorySeo, categoryUrl, countryLinks = []
       ${(categorySeo.paragraphs || []).map((paragraph) => `<p>${escape(paragraph)}</p>`).join("")}
       <nav aria-label="Related room categories"><p>Explore more: ${relatedLinks}</p></nav>
       ${countryNav}
-      <p class="category-model-cta">Are you a model? <a href="/broadcast" data-ncf-path="model" data-ncf-placement="category-seo">Start broadcasting</a>. 18+ only; earnings vary and are not guaranteed.</p>
+      <p class="category-model-cta">Are you a model? <a href="/earn/" data-ncf-path="model" data-ncf-placement="category-seo">Start broadcasting</a>. 18+ only; earnings vary and are not guaranteed.</p>
     </section>`;
   // Mobile-only sticky button: reuses the first tracked room link on the page
   // (same /go/ or /bgo/ href and parameters as the card) and falls back to the grid.

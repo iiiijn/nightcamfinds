@@ -14,7 +14,7 @@ test('creator acquisition CTA is placed before the room directory', () => {
   const cta = homepage.indexOf('class="creator-entry-cta"');
   const directory = homepage.indexOf('class="directory-layout"');
   assert.ok(heading >= 0 && cta > heading && directory > cta);
-  assert.match(homepage, /href="\/broadcast" data-ncf-path="model" data-ncf-placement="home-top-cta"/);
+  assert.match(homepage, /href="\/earn\/" data-ncf-path="model" data-ncf-placement="home-top-cta"/);
   assert.match(homepage, />Become a Model/);
 });
 
