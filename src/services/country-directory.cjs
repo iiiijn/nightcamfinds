@@ -152,7 +152,8 @@ function buildHtmlSitemap(origin,rooms,countryEntries){
  const sections=[
   {title:"Live room discovery",links:[["/live/","All live rooms"],["/popular/","Popular live rooms"],["/new/","New live rooms"],["/hd/","HD live rooms"]]},
   {title:"Browse by category",links:[["/female/","Female models"],["/male/","Male models"],["/trans/","Trans models"],["/couples/","Couple models"]]},
-  {title:"For broadcasters",links:[["/broadcast","Become a broadcaster"]]},
+  {title:"For broadcasters",links:[["/broadcast","Become a broadcaster"],["/earn/","Earning opportunities"]]},
+  {title:"Guides",links:[["/guides/","Live cam guides"],["/guides/best-live-cam-sites.html","Best live cam sites"],["/guides/chaturbate-vs-bongacams.html","Chaturbate vs BongaCams"],["/guides/how-live-cam-sites-work.html","How live cam sites work"],["/guides/find-live-cams-by-country.html","Find live cams by country"],["/guides/how-to-choose-a-live-cam-room.html","How to choose a live cam room"],["/guides/live-cam-privacy-and-safety.html","Live cam privacy and safety"]]},
   {title:"About NightCamFinds",links:[["/about","About us"],["/contact","Contact"],["/affiliate-disclosure","Affiliate disclosure"],["/privacy","Privacy policy"],["/terms","Terms and conditions"]]}
  ];
  const byCountry=new Map();

@@ -83,6 +83,10 @@ const CHATURBATE_REGION_MAX_PAGES = resolveRegionalMaxPages(process.env.CHATURBA
 const CHATURBATE_SOUTHAMERICA_MAX_PAGES = process.env.CHATURBATE_SOUTHAMERICA_MAX_PAGES;
 const CONTACT = process.env.CONTACT_EMAIL || "bunnybelle188@gmail.com";
 const PUBLIC = path.join(__dirname, "public");
+// Static guide pages live in /guides (outside /public). Only files present at
+// startup are routable; names are validated so no path traversal is possible.
+const GUIDES_DIR = path.join(__dirname, "guides");
+const GUIDE_PAGES = (() => { try { return fs.readdirSync(GUIDES_DIR).filter((name) => /^[a-z0-9-]+\.html$/.test(name) && name !== "index.html").sort(); } catch { return []; } })();
 
 const MARKET_NAMES = Object.freeze({
   US: "United States", GB: "United Kingdom", NO: "Norway", CH: "Switzerland",
@@ -457,7 +461,7 @@ const pages={
   "/terms":legal("Terms",`<p><strong>Last updated 13 November 2026.</strong></p><p>You must be at least 18 years old, or the age of majority where you live if that is higher, to use NightCamFinds. Do not access or use this site if adult material is unlawful where you are. You are responsible for complying with the laws that apply to you.</p><p>NightCamFinds is a directory. Streams, chat, tips, and accounts belong to partner platforms. Do not scrape the site in a way that overloads it, attempt to access admin tools, or use the directory to find anyone under 18.</p><p>The directory is provided on an as-available basis. Information is offered for discovery and may change without notice. Nothing on this site guarantees a particular outcome, performer availability or partner-platform approval. NightCamFinds is not responsible for performer conduct, partner-platform services or charges.</p>`),
   "/contact":legal("Contact",`<p>For questions about NightCamFinds, email the site operator at <a href="mailto:${CONTACT}">${CONTACT}</a>.</p><p>You can use this address for privacy requests, correction requests, accessibility feedback, takedown notices and questions about affiliate links or directory listings. When reporting a listing problem, include the page address and the room or platform name so we can understand what you are referring to. Do not include passwords, payment-card details or other sensitive account information.</p><p>NightCamFinds is a directory and does not host partner video or control performer accounts. If your request concerns a stream, a partner-platform account, a payment or a moderation decision, contact that platform directly because it controls those services.</p><p>We review messages as we are able, but we do not promise a particular response time. Sending a message does not guarantee that a listing can be changed or removed.</p>`)
 };
-function sitemap(origin, eligibleCountrySlugs = []) { const paths = ["/", "/female/", "/male/", "/trans/", "/couples/", "/hd/", "/new/", "/popular/", "/countries/", "/broadcast", "/earn/", "/sitemap/", "/about", "/affiliate-disclosure", "/privacy", "/terms", "/contact", ...eligibleCountrySlugs.map((slug) => `/country/${slug}/`)]; return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((pathname) => `<url><loc>${origin}${pathname}</loc></url>`).join("")}</urlset>`; }
+function sitemap(origin, eligibleCountrySlugs = []) { const paths = ["/", "/female/", "/male/", "/trans/", "/couples/", "/hd/", "/new/", "/popular/", "/countries/", "/broadcast", "/earn/", "/guides/", ...GUIDE_PAGES.map((name) => `/guides/${name}`), "/sitemap/", "/about", "/affiliate-disclosure", "/privacy", "/terms", "/contact", ...eligibleCountrySlugs.map((slug) => `/country/${slug}/`)]; return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((pathname) => `<url><loc>${origin}${pathname}</loc></url>`).join("")}</urlset>`; }
 function withTrack(url,track){try{const next=new URL(url);next.searchParams.set("track",track);return next.toString();}catch{return `https://chaturbate.com/in/?tour=${encodeURIComponent(TOUR)}&campaign=${encodeURIComponent(CAMPAIGN)}&track=${encodeURIComponent(track)}`;}}
 const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,"http://localhost"); const pathname=url.pathname;
@@ -466,7 +470,7 @@ const server=http.createServer(async(req,res)=>{
     const health = buildFeedHealthSnapshot({ ...latestFeedRefreshState, bonga: latestFeedRefreshState.bonga }, Date.now());
     return send(res, 200, JSON.stringify({ status: health.status, uptimeSeconds: Math.floor(process.uptime()), feed: health }), "application/json; charset=utf-8", { "Cache-Control": "no-store" });
   }
-  if(pathname==="/robots.txt") return send(res,200,`User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /dashboard.html\nDisallow: /dashboard-v2.html\nDisallow: /dashboard-ui.html\nDisallow: /analytics-dashboard.html\nDisallow: /campaign-center.html\nDisallow: /promotools.html\nDisallow: /revenue.html\nDisallow: /go/\nDisallow: /bgo/\nDisallow: /api/\nSitemap: ${pageOrigin(req)}/sitemap.xml\n`,"text/plain");
+  if(pathname==="/robots.txt") return send(res,200,`User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /dashboard.html\nDisallow: /dashboard-hub.html\nDisallow: /dashboard-v2.html\nDisallow: /dashboard-ui.html\nDisallow: /analytics-dashboard.html\nDisallow: /campaign-center.html\nDisallow: /promotools.html\nDisallow: /revenue.html\nDisallow: /go/\nDisallow: /bgo/\nDisallow: /api/\nSitemap: ${pageOrigin(req)}/sitemap.xml\n`,"text/plain");
   if (pathname === "/sitemap.xml") {
     const feed = await rooms(req);
     const routeHealth = summarizeCountryRouteHealth({ providerHealth: feed.providerHealth, rooms: feed.rooms });
@@ -672,6 +676,18 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     res.writeHead(302, redirectHeaders);
     return res.end();
   }
+  // Serve the static guides before the generic trailing-slash SPA route.
+  if (pathname === "/guides") {
+    res.writeHead(301, { Location: "/guides/" + url.search, "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" });
+    return res.end();
+  }
+  const guideRoute = pathname.match(/^\/guides\/(?:([a-z0-9-]+\.html))?$/);
+  if (guideRoute) {
+    const guideName = guideRoute[1] || "index.html";
+    if (guideName !== "index.html" && !GUIDE_PAGES.includes(guideName)) return send(res, 404, "Not found", "text/plain");
+    const guideHtml = fs.readFileSync(path.join(GUIDES_DIR, guideName), "utf8");
+    return send(res, 200, guideHtml, "text/html; charset=utf-8");
+  }
   // Serve standalone earning content before the generic trailing-slash SPA route.
   // Otherwise /earn/ is treated as an unknown category and rendered from index.html.
   if (pathname === "/earn" || pathname === "/earn/") {
@@ -775,6 +791,8 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     ? ["Country directory",`Live cams in ${forced[2]}`,`Browse public rooms associated with ${forced[2]}. Compare categories and current activity before opening a room on its partner platform.`,`Live cams in ${forced[2]} — NightCamFinds`]
     : pageCopy[category];
   html=html.replace('<meta name="robots" content="index,follow">',`<meta name="robots" content="${hasRooms?"index,follow":"noindex,follow"}">`);
+  // Unknown trailing-slash paths fall back to the directory shell; keep them out of the index.
+  if(!forced&&!Object.hasOwn(pageCopy, routeKey)) html=html.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">');
   html=html.replaceAll("__CANONICAL__", `${pageOrigin(req)}${pathname}`).replaceAll("__OG_URL__", `${pageOrigin(req)}${pathname}`);
   html=html.replace('<div id="grid" class="grid" aria-live="polite"></div>',`<div id="grid" class="grid" aria-live="polite">${roomMarkup}</div>`);
   html=html.replace('<p id="result-count" class="result-count" aria-live="polite"></p>',`<p id="result-count" class="result-count" aria-live="polite">${hasRooms?list.length+" live rooms":"No live rooms are available right now."}</p>`);
@@ -795,6 +813,14 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
       .filter(Boolean)
       .sort((a, b) => a.name.localeCompare(b.name));
     html = renderCategorySeoHtml(html, { ...categorySeo, currentPath: pathname, fallbackTitle: copy[3] }, categoryUrl, countryLinks);
+  }
+  // Pages without dedicated category SEO (HD, New, Popular) still get their own server-rendered title and description.
+  if (!categorySeo && !forced && category !== "all" && Object.hasOwn(pageCopy, routeKey)) {
+    const esc = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(copy[3])}</title>`)
+      .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(copy[2])}">`)
+      .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(copy[3])}">`)
+      .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(copy[2])}">`);
   }
   return send(res,200,html,"text/html; charset=utf-8",visitCookieHeaders(req, pathname));
 }

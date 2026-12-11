@@ -291,7 +291,7 @@ test("HTML sitemap lists real discovery pages and countries with one valid live 
  assert.ok(html.includes('href="/country/us/">United States'));
  assert.ok(html.includes('href="/country/gb/">'));
  assert.ok(html.includes("at least one distinct valid live room"));
- assert.ok(!html.includes("/guides/"));
+ assert.ok(html.includes("/guides/"));
 });
 test("country startup patch adds the HTML sitemap and keeps runtime robots exclusions synchronized",()=>{
  const source=fs.readFileSync(path.join(__dirname,"..","server.js"),"utf8");
@@ -302,10 +302,10 @@ test("country startup patch adds the HTML sitemap and keeps runtime robots exclu
  assert.ok(patched.includes("Disallow: /promotools.html"));
  assert.equal(patchServerSource(patched),patched);
 });
-test("checked-in sitemap fallback excludes nonexistent guide URLs and advertises the HTML sitemap",()=>{
+test("checked-in sitemap fallback lists the served guide URLs and advertises the HTML sitemap",()=>{
  const xml=fs.readFileSync(path.join(__dirname,"..","public","sitemap.xml"),"utf8");
  assert.ok(xml.includes("https://nightcamfinds.com/sitemap/"));
- assert.ok(!xml.includes("/guides/"));
+ assert.ok(xml.includes("/guides/"));
 });
 
 test("homepage discovery footer links to the HTML sitemap",()=>{
