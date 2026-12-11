@@ -12,7 +12,7 @@ const languageSelect = document.querySelector("#language");
 let selectedTag = "";
 
 let ageAccepted = false;
-try { ageAccepted = localStorage.getItem("ncf18") === "1"); } catch (_) {}
+try { ageAccepted = localStorage.getItem("ncf18") === "1"; } catch (_) {}
 if (ageAccepted && gate) gate.hidden = true;
 document.querySelector("#enter")?.addEventListener("click", () => {
   try { localStorage.setItem("ncf18", "1"); } catch (_) {}
@@ -56,6 +56,21 @@ const NAMES = {"US":"United States","CA":"Canada","GB":"United Kingdom","IE":"Ir
 
 function countryFlag(country) { const code = String(country || "").trim().toUpperCase(); if (!/^[A-Z]{2}$/.test(code)) return ""; return String.fromCodePoint(...[...code].map(letter => 127397 + letter.charCodeAt(0))); }
 
+function placement() {
+  const country = countrySelect.value ? "country-" + countrySelect.value.toLowerCase() : "";
+  const base = category === "all" ? "home" : category;
+  return country || base + "-card";
+}
+
+function trackingQuery(extra = {}) {
+  const src = extra.src || placement();
+  const params = new URLSearchParams({
+    src,
+    cat: extra.cat || (category === "all" ? "all" : category)
+  });
+  return params.toString();
+}
+
 function card(room) {
   const isBonga = room.platform === "bongacams";
   const a = document.createElement("a");
@@ -83,7 +98,7 @@ function card(room) {
   meta.className = "meta";
   const badges = document.createElement("div");
   badges.className = "badges";
-  const bits = [[isBonga ? "BongaCams" : "Chaturbate", "platform"]].filter(Boolean);
+  const bits = [[isBonga ? "BongaCams" : "Chaturbate", "platform"]];
   for (const [label, extra] of bits) {
     const span = document.createElement("span");
     span.className = extra ? "badge " + extra : "badge";
