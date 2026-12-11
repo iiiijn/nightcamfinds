@@ -329,13 +329,23 @@ function getCountryPage(slug, origin = "https://nightcamfinds.com", roomMarkup =
       "acceptedAnswer": { "@type": "Answer", "text": answer }
     }))
   }).replace(/</g, "\\u003c");
+  const breadcrumbStructuredData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nightcamfinds.com/" },
+      { "@type": "ListItem", "position": 2, "name": country.name, "item": canonical }
+    ]
+  }).replace(/</g, "\u003c");
   return `<!doctype html>
 <html lang="${country.language || (country.code === "DE" ? "de" : country.code === "FR" ? "fr" : country.code === "NL" ? "nl" : "en")}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}">
 <meta name="robots" content="${hasRooms ? "index,follow" : "noindex,follow"}"><link rel="canonical" href="${escapeHtml(canonical)}"><meta property="og:url" content="${escapeHtml(canonical)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NightCamFinds"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}">
 <script type="application/ld+json">${faqStructuredData}</script>
+<script type="application/ld+json">${breadcrumbStructuredData}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
