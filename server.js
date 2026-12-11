@@ -87,6 +87,7 @@ const PUBLIC = path.join(__dirname, "public");
 // Static guide pages live in /guides (outside /public). Only files present at
 // startup are routable; names are validated so no path traversal is possible.
 const GUIDES_DIR = path.join(__dirname, "guides");
+const guideRegistry = require("./src/config/guide-registry.cjs");
 const GUIDE_PAGES = (() => { try { return fs.readdirSync(GUIDES_DIR).filter((name) => /^[a-z0-9-]+\.html$/.test(name) && name !== "index.html").sort(); } catch { return []; } })();
 
 const MARKET_NAMES = Object.freeze({
@@ -478,7 +479,7 @@ const pages={
   "/terms":legal("Terms",`<p><strong>Last updated 13 November 2026.</strong></p><p>You must be at least 18 years old, or the age of majority where you live if that is higher, to use NightCamFinds. Do not access or use this site if adult material is unlawful where you are. You are responsible for complying with the laws that apply to you.</p><p>NightCamFinds is a directory. Streams, chat, tips, and accounts belong to partner platforms. Do not scrape the site in a way that overloads it, attempt to access admin tools, or use the directory to find anyone under 18.</p><p>The directory is provided on an as-available basis. Information is offered for discovery and may change without notice. Nothing on this site guarantees a particular outcome, performer availability or partner-platform approval. NightCamFinds is not responsible for performer conduct, partner-platform services or charges.</p><h2>Who operates NightCamFinds</h2>${operatorDetailsHtml()}<h2 id="report">Report illegal content or make a complaint</h2><p>To report a listing you believe is illegal or harmful (for example, content that may involve a person under 18, non-consensual content, solicitation, or impersonation), or to make a complaint about this directory, email the contact address above with the subject line “Content report” or “Complaint”. Include the page address, the room or platform name and why you are reporting it. We review reports and can remove or hide a listing from this directory; the stream itself is controlled by the partner platform, so please also report it to that platform using its own reporting tools.</p><p>If you believe a child is at risk or you have found child sexual abuse material, do not share or download it. Report it to the partner platform, to your local police, and to a hotline such as the NCMEC CyberTipline (report.cybertip.org) or the Internet Watch Foundation (report.iwf.org.uk).</p><h2>Governing law</h2><p><strong>[OWNER TO FILL: governing law and jurisdiction]</strong>. Nothing in these terms limits rights you have under the consumer or data protection laws of the place where you live.</p>`),
   "/contact":legal("Contact",`<p>For questions about NightCamFinds, email the site operator at <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>${operatorDetailsHtml()}<p>You can use this address for privacy requests, correction requests, accessibility feedback, takedown notices and questions about affiliate links or directory listings. When reporting a listing problem, include the page address and the room or platform name so we can understand what you are referring to. Do not include passwords, payment-card details or other sensitive account information.</p><p>NightCamFinds is a directory and does not host partner video or control performer accounts. If your request concerns a stream, a partner-platform account, a payment or a moderation decision, contact that platform directly because it controls those services.</p><p>We review messages as we are able, but we do not promise a particular response time. Sending a message does not guarantee that a listing can be changed or removed.</p><h2 id="report">Report illegal content or make a complaint</h2><p>To report a listing you believe is illegal or harmful (for example, content that may involve a person under 18, non-consensual content, solicitation, or impersonation), or to make a complaint about this directory, email the contact address above with the subject line “Content report” or “Complaint”. Include the page address, the room or platform name and why you are reporting it. We review reports and can remove or hide a listing from this directory; the stream itself is controlled by the partner platform, so please also report it to that platform using its own reporting tools.</p><p>If you believe a child is at risk or you have found child sexual abuse material, do not share or download it. Report it to the partner platform, to your local police, and to a hotline such as the NCMEC CyberTipline (report.cybertip.org) or the Internet Watch Foundation (report.iwf.org.uk).</p>`)
 };
-function sitemap(origin, eligibleCountrySlugs = []) { const paths = ["/", "/female/", "/male/", "/trans/", "/couples/", "/hd/", "/new/", "/popular/", "/countries/", "/broadcast", "/earn/", "/guides/", ...GUIDE_PAGES.map((name) => `/guides/${name}`), "/sitemap/", "/about", "/affiliate-disclosure", "/privacy", "/terms", "/contact", ...eligibleCountrySlugs.map((slug) => `/country/$${slug}/`)]; return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((pathname) => `<url><loc>${origin}${pathname}</loc></url>`).join("")}</urlset>`; }
+function sitemap(origin, eligibleCountrySlugs = []) { const paths = ["/", "/female/", "/male/", "/trans/", "/couples/", "/hd/", "/new/", "/popular/", "/countries/", "/broadcast", "/earn/", "/guides/", ...guideRegistry.publishedGuides().map((guide) => `/guides/${guide.slug}/`), ...GUIDE_PAGES.map((name) => `/guides/${name}`), "/sitemap/", "/about", "/affiliate-disclosure", "/privacy", "/terms", "/contact", ...eligibleCountrySlugs.map((slug) => `/country/$${slug}/`)]; return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((pathname) => `<url><loc>${origin}${pathname}</loc></url>`).join("")}</urlset>`; }
 function withTrack(url,track){try{const next=new URL(url);next.searchParams.set("track",track);return next.toString();}catch{return `https://chaturbate.com/in/?tour=${encodeURIComponent(TOUR)}&campaign=${encodeURIComponent(CAMPAIGN)}&track=${encodeURIComponent(track)}`;}}
 const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,"http://localhost"); const pathname=url.pathname;
@@ -703,8 +704,21 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
   if (guideRoute) {
     const guideName = guideRoute[1] || "index.html";
     if (guideName !== "index.html" && !GUIDE_PAGES.includes(guideName)) return send(res, 404, "Not found", "text/plain");
-    const guideHtml = fs.readFileSync(path.join(GUIDES_DIR, guideName), "utf8");
+    let guideHtml = fs.readFileSync(path.join(GUIDES_DIR, guideName), "utf8");
+    // Registry guides (src/config/guide-registry.cjs) are listed only when published.
+    if (guideName === "index.html") guideHtml = guideRegistry.injectGuidesIndex(guideHtml);
     return send(res, 200, guideHtml, "text/html; charset=utf-8");
+  }
+  // Published guides from the registry are served at /guides/<slug>/ (drafts 404).
+  const registryGuideRoute = pathname.match(/^\/guides\/([a-z0-9-]+)(\/?)$/);
+  if (registryGuideRoute) {
+    const registryGuide = guideRegistry.findPublishedGuide(registryGuideRoute[1]);
+    if (!registryGuide) return send(res, 404, "Not found", "text/plain");
+    if (!registryGuideRoute[2]) {
+      res.writeHead(301, { Location: pathname + "/" + url.search, "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" });
+      return res.end();
+    }
+    return send(res, 200, guideRegistry.renderGuidePage(registryGuide, "https://nightcamfinds.com"), "text/html; charset=utf-8");
   }
   // Serve standalone earning content before the generic trailing-slash SPA route.
   // Otherwise /earn/ is treated as an unknown category and rendered from index.html.
