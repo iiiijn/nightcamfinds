@@ -23,12 +23,16 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/homepage-refinement.css">
   <style>
-    .category-nav a{position:relative}
-    .category-nav a.active{font-weight:800}
-    .result-count{font-size:13px;margin:2px 0 8px;color:var(--muted)}
-    #page-title{font-size:clamp(26px,3.2vw,36px)!important;margin:0 0 4px;line-height:1.1}
-    .lead{font-size:14px!important;margin:0 0 8px!important}
-    .directory-section{padding-top:8px!important}
+    .heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .heading-row h1 { margin: 0; flex: 1; }
+    .region-inline { display: flex; align-items: center; gap: 8px; }
+    .region-inline select { max-width: 180px; }
+    .directory-layout { display: block; }
+    .directory-main { width: 100%; }
+    .bonga-promo-sidebar { display: none; }
+    @media (min-width: 900px) {
+      .directory-main .grid, .home-group .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
   </style>
   <script>
     try {
@@ -38,7 +42,6 @@
   </script>
 </head>
 <body class="home-shell">
-  <!-- Self-declaration age gate only (choice stored in localStorage "ncf18"). This is NOT legal age verification and NOT "highly effective age assurance" under the UK Online Safety Act (Ofcom Part 5 guidance); meeting that standard would require integrating a real age-assurance provider. See README "Age gate". -->
   <div class="age-gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="panel">
       <p class="eyebrow">Adults only &middot; 18+</p>
@@ -68,34 +71,24 @@
 
   <main id="top" class="w">
     <section class="directory-section" aria-label="Live room directory">
-      <p id="kicker" class="sr-only">Independent discovery</p>
-      <h1 id="page-title">Free Live Cams Directory</h1>
-      <p class="lead">Explore live webcam rooms from around the world. Free to browse; rooms open on Chaturbate or BongaCams.</p>
-
-      <div class="cta-row" aria-label="Quick actions"><a class="btn viewer-entry-cta" href="#category-rows" data-ncf-path="viewer" data-ncf-placement="home-top-viewer">Browse Live Rooms</a><a class="btn ghost creator-entry-cta" href="/earn/" data-ncf-path="model" data-ncf-placement="home-top-cta">Are you a model? Start broadcasting <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="heading-row">
+        <h1 id="page-title">Who's live in your country, tonight.</h1>
+        <a class="btn ghost creator-entry-cta" href="/earn/" data-ncf-path="model" data-ncf-placement="home-top-cta">Are you a model? Start broadcasting <span aria-hidden="true">&rarr;</span></a>
+        <div class="region-inline">
+          <label for="region" style="font-size:13px;white-space:nowrap;">Browse by region</label>
+          <select id="region" aria-label="Region"><option value="">All regions</option></select>
+        </div>
+      </div>
+      <p class="lead">Explore live rooms, compare viewer counts, and open a room on Chaturbate or BongaCams. NightCamFinds does not stream video itself.</p>
 
       <div class="directory-layout">
         <div class="directory-main">
           <div id="notice" class="notice" hidden>Live rooms are temporarily unavailable. Please check again shortly.</div>
           <p id="result-count" class="result-count" aria-live="polite"></p>
           <div id="category-rows"></div>
-          
           <div id="grid" class="grid" aria-live="polite"></div>
           <button id="load-more" class="btn ghost" type="button" hidden>Load more rooms</button>
         </div>
-        <aside class="bonga-promo-sidebar" aria-label="Broadcaster signup and filters">
-          <p class="sidebar-model-link"><a class="btn ghost broadcaster-choice creator-primary-cta" href="/earn/" data-ncf-path="model" data-ncf-placement="home-broadcaster-banner">Become a Model</a></p>
-          <section class="sidebar-filter-group" aria-labelledby="regions-title"><h3 id="regions-title">Browse by region</h3><select id="region" aria-label="Region"><option value="">All regions</option></select></section>
-          <section class="sidebar-filter-group" aria-labelledby="room-size-title"><h3 id="room-size-title">Room size</h3><select id="room-size" aria-label="Room size"><option value="">All room sizes</option><option value="intimate">Intimate · 0–50 viewers</option><option value="mid-sized">Mid-sized · 51–500 viewers</option><option value="high-traffic">High-traffic · 501+ viewers</option></select></section>
-          <section id="popular-tags" class="popular-tags sidebar-filter-group" aria-label="Popular room tags" hidden><div class="popular-tags-heading"><h3>Popular tags</h3><button id="clear-tag" class="btn ghost" type="button" hidden>Clear tag</button></div><div id="popular-tags-list" class="popular-tags-list"></div></section>
-          <section id="chaturbate-live-promo" class="cb-live-promo" hidden aria-label="Chaturbate live rooms"></section>
-          <section id="chaturbate-category-promo" class="cb-category-promo" hidden aria-label="Chaturbate categories"></section>
-          <section id="bonga-live-promo" class="promo-strip" hidden aria-label="BongaCams live rooms"></section>
-          <div id="cb-banner-promo" class="cb-banner-promo" hidden aria-label="Chaturbate banner promotion"></div>
-          <div id="bonga-dynamic-banner" class="bonga-dynamic-banner" hidden aria-label="BongaCams live model promotion"></div>
-          <section id="bonga-static-banners" class="bonga-static-banners" hidden aria-label="BongaCams banner promotions"></section>
-          <section id="bonga-category-widget" class="bonga-category-widget" hidden aria-label="BongaCams category widget"></section>
-        </aside>
       </div>
     </section>
 
@@ -124,7 +117,6 @@
       <details><summary>Where does the video play?</summary><p>On the partner platform’s own player after you choose a room. NightCamFinds does not host or stream video.</p></details>
       <details><summary>How does NightCamFinds earn revenue?</summary><p>Some room links are affiliate links. We may earn a commission if you register or make a purchase on a partner platform, at no additional cost to you.</p></details>
     </section>
-
 
     <footer><span><strong>18+ only.</strong> Independent directory. Video plays on partner sites, not here. Some links are affiliate links.</span><a href="/about">About</a><a href="/earn/" data-ncf-path="model" data-ncf-placement="footer">Become a Model</a><a href="/earn/">Earn with Chaturbate</a><a href="/earn/#bongacams">Earn with BongaCams</a><a href="/affiliate-disclosure">Affiliate disclosure</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/sitemap/">Site map</a></footer>
   </main>
