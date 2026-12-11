@@ -2,11 +2,21 @@ const notice = document.querySelector("#notice");
 const gate = document.querySelector("#gate");
 const countEl = document.querySelector("#result-count");
 const countrySelect = document.querySelector("#country");
+const enterBtn = document.querySelector("#enter");
+const ageConfirm = document.querySelector("#age-confirm");
 
 let ageAccepted = false;
 try { ageAccepted = localStorage.getItem("ncf18") === "1"; } catch (_) {}
 if (ageAccepted && gate) gate.hidden = true;
-document.querySelector("#enter")?.addEventListener("click", () => {
+
+if (ageConfirm && enterBtn) {
+  ageConfirm.addEventListener("change", () => {
+    enterBtn.disabled = !ageConfirm.checked;
+  });
+}
+
+enterBtn?.addEventListener("click", () => {
+  if (ageConfirm && !ageConfirm.checked) return;
   try { localStorage.setItem("ncf18", "1"); } catch (_) {}
   document.documentElement.classList.add("ok");
   document.documentElement.classList.remove("age-pending");
