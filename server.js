@@ -644,13 +644,12 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     }));
     let target;
     if (isBonga) {
-      // Exact account-generated BongaCash Direct Link pattern: type, version,
-      // campaign code, and models[] username. No unsupported click-ID macros.
-      const destination = new URL("https://bngprm.com/promo.php");
-      destination.searchParams.set("type", "direct_link");
-      destination.searchParams.set("v", "2");
+      // Use the track link for room clicks (member traffic).
+      // Model recruitment continues to use the separate model-ref link.
+      const destination = new URL("https://bongacams4.com/track");
       destination.searchParams.set("c", BONGA_CAMPAIGN);
-      destination.searchParams.set("models[]", username);
+      // Optional: append username if the track endpoint supports it
+      if (username) destination.searchParams.set("u", username);
       target = destination.toString();
     } else {
       const built = buildChaturbateUrl({
