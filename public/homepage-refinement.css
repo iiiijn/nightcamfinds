@@ -1,45 +1,58 @@
-body.home-shell .w,
-body.home-shell main.w,
-body.home-shell .directory-section,
-body.home-shell .directory-main,
-body.home-shell .home-group {
-  width: 100% !important;
-  max-width: none !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding-left: 16px !important;
-  padding-right: 16px !important;
-  box-sizing: border-box;
+/* Nuclear full-width override for homepage */
+html body.home-shell .w,
+html body.home-shell main.w,
+html body.home-shell .directory-section,
+html body.home-shell .directory-main,
+html body.home-shell .home-group {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  box-sizing: border-box !important;
 }
-body.home-shell .home-group .grid,
-body.home-shell .directory-main .grid {
+html body.home-shell .home-group .grid,
+html body.home-shell .directory-main .grid,
+html body.home-shell #category-rows .grid {
   display: grid !important;
   width: 100% !important;
-  gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+  gap: 8px !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
 }
-@media (min-width: 1600px) {
-  body.home-shell .home-group .grid,
-  body.home-shell .directory-main .grid {
-    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
-  }
-}
-@media (min-width: 1300px) and (max-width: 1599px) {
-  body.home-shell .home-group .grid,
-  body.home-shell .directory-main .grid {
-    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
-  }
-}
-@media (min-width: 1000px) and (max-width: 1299px) {
-  body.home-shell .home-group .grid,
-  body.home-shell .directory-main .grid {
+@media (max-width: 1400px) {
+  html body.home-shell .home-group .grid,
+  html body.home-shell .directory-main .grid {
     grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
   }
 }
-@media (min-width: 800px) and (max-width: 999px) {
-  body.home-shell .home-group .grid,
-  body.home-shell .directory-main .grid {
+@media (max-width: 1200px) {
+  html body.home-shell .home-group .grid,
+  html body.home-shell .directory-main .grid {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 1000px) {
+  html body.home-shell .home-group .grid,
+  html body.home-shell .directory-main .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 800px) {
+  html body.home-shell .home-group .grid,
+  html body.home-shell .directory-main .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  html body.home-shell .home-group .grid,
+  html body.home-shell .directory-main .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 450px) {
+  html body.home-shell .home-group .grid,
+  html body.home-shell .directory-main .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 body.home-shell .directory-section{padding-top:4px!important}
