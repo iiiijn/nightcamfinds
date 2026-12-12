@@ -299,7 +299,136 @@ const COUNTRIES = {
       ["Can I find Chaturbate Singapore rooms here?", "Rooms appear on this page when a partner feed supplies a Singapore country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
       ["Is it free to browse rooms associated with Singapore?", "Browsing NightCamFinds is free. Partner platforms set their own prices for optional paid features, and a Singapore label from a feed is not independently verified."]
     ]
-  }
+  },
+  es: {
+    code: "ES", name: "Spain", adjective: "Spanish", region: "Spain", language: "es-ES",
+    seoTitle: "Best Cam Sites Spain | Chaturbate Spain Live Cams",
+    metaDescription: "Browse live cam rooms associated with Spain. Compare Chaturbate Spain rooms by category and viewer count on NightCamFinds, then continue to the partner platform.",
+    intro: "Looking for cam sites Spain or Chaturbate Spain rooms? NightCamFinds lists public live rooms associated with Spain from partner feeds. Compare female, male, trans and couples categories and current viewer activity before continuing to a partner platform.",
+    paragraphs: [
+      "Use the category links to browse female, male, trans or couples rooms. A Spain label comes from partner-feed data and is not independent verification of a broadcaster's location or identity. Some rooms have no country information.",
+      "NightCamFinds is a discovery directory. Streams, chat, accounts and payments happen on the partner platform (Chaturbate or BongaCams). Review their age rules, privacy policy and pricing before registering or spending.",
+      "Activity varies by time of day. Viewer counts are feed snapshots, not rankings. Check the room description on the partner platform and use its reporting tools if needed."
+    ],
+    faqs: [
+      ["What are the best cam sites Spain?", "NightCamFinds does not rank performers. It lists public rooms associated with Spain from Chaturbate and BongaCams so you can compare activity yourself."],
+      ["Can I find Chaturbate Spain rooms here?", "Rooms appear when a partner feed supplies a Spain country label. You continue to the partner platform to watch."],
+      ["Does NightCamFinds host the video?", "No. Video and accounts are provided by the partner platform after you follow a room link."]
+    ]
+  },
+  it: {
+    code: "IT", name: "Italy", adjective: "Italian", region: "Italy", language: "it-IT",
+    seoTitle: "Best Cam Sites Italy | Chaturbate Italy Live Cams",
+    metaDescription: "Find live cam rooms associated with Italy. Compare Chaturbate Italy rooms by category and viewers on NightCamFinds before opening a partner site.",
+    intro: "Discover cam sites Italy and Chaturbate Italy listings on NightCamFinds. Compare public live rooms associated with Italy by category and viewer activity before continuing to a partner platform.",
+    paragraphs: [
+      "Browse female, male, trans or couples rooms. An Italy label is partner-feed data only and does not verify a broadcaster's residence or identity.",
+      "This directory does not host streams or process payments. Selecting a room takes you to Chaturbate or BongaCams, where their own rules and prices apply.",
+      "Viewer counts change quickly. Treat them as a discovery snapshot and check the partner platform for the latest room status."
+    ],
+    faqs: [
+      ["What are the best cam sites Italy?", "NightCamFinds lists public rooms associated with Italy from partner platforms so you can compare current activity."],
+      ["Can I find Chaturbate Italy rooms here?", "Rooms appear when a feed supplies an Italy label. Watching happens on the partner platform."],
+      ["Is browsing free?", "Yes. Partner platforms set their own prices for optional paid features."]
+    ]
+  },
+  pl: {
+    code: "PL", name: "Poland", adjective: "Polish", region: "Poland", language: "pl-PL",
+    seoTitle: "Best Cam Sites Poland | Chaturbate Poland Live Cams",
+    metaDescription: "Discover live cam rooms associated with Poland. Browse Chaturbate Poland rooms by category and viewer activity on NightCamFinds, then continue to the partner platform.",
+    intro: "Explore cam sites Poland and Chaturbate Poland rooms on NightCamFinds. Compare public live rooms associated with Poland by category and current viewers before continuing to a partner platform.",
+    paragraphs: [
+      "Use category filters for female, male, trans or couples rooms. A Poland label comes from the partner feed and is not independent verification.",
+      "NightCamFinds is an independent directory. Streams and accounts are controlled by Chaturbate or BongaCams.",
+      "Activity varies. Viewer counts are snapshots from the feed."
+    ],
+    faqs: [
+      ["What are the best cam sites Poland?", "NightCamFinds lists public rooms associated with Poland so you can compare activity yourself."],
+      ["Can I find Chaturbate Poland rooms here?", "Rooms appear when a feed supplies a Poland label. You continue to the partner platform to watch."],
+      ["Does NightCamFinds host video?", "No. Video plays on the partner platform."]
+    ]
+  },
+  br: {
+    code: "BR", name: "Brazil", adjective: "Brazilian", region: "Brazil", language: "pt-BR",
+    seoTitle: "Best Cam Sites Brazil | Chaturbate Brazil Live Cams",
+    metaDescription: "Explore live cam rooms associated with Brazil. Compare Chaturbate Brazil rooms by category and viewers on NightCamFinds before visiting a partner site.",
+    intro: "Find cam sites Brazil and Chaturbate Brazil listings on NightCamFinds. Compare public live rooms associated with Brazil by category and viewer activity before continuing to a partner platform.",
+    paragraphs: [
+      "Browse female, male, trans or couples rooms. A Brazil label is partner-feed data only.",
+      "This is a discovery directory. Streams, chat and payments happen on Chaturbate or BongaCams.",
+      "Viewer counts change quickly and are not a ranking."
+    ],
+    faqs: [
+      ["What are the best cam sites Brazil?", "NightCamFinds lists public rooms associated with Brazil from partner platforms."],
+      ["Can I find Chaturbate Brazil rooms here?", "Rooms appear when a feed supplies a Brazil label. Watching continues on the partner platform."],
+      ["Is it free to browse?", "Yes. Optional paid features are priced by the partner platform."]
+    ]
+  },
+  mx: {
+    code: "MX", name: "Mexico", adjective: "Mexican", region: "Mexico", language: "es-MX",
+    seoTitle: "Best Cam Sites Mexico | Chaturbate Mexico Live Cams",
+    metaDescription: "Browse live cam rooms associated with Mexico. Compare Chaturbate Mexico rooms by category and viewer count on NightCamFinds, then continue to the partner platform.",
+    intro: "Discover cam sites Mexico and Chaturbate Mexico rooms on NightCamFinds. Compare public live rooms associated with Mexico by category and current viewers before continuing to a partner platform.",
+    paragraphs: [
+      "Use category links for female, male, trans or couples rooms. A Mexico label comes from the partner feed.",
+      "NightCamFinds does not host streams. Selecting a room takes you to Chaturbate or BongaCams.",
+      "Activity varies by time of day. Treat viewer counts as a snapshot."
+    ],
+    faqs: [
+      ["What are the best cam sites Mexico?", "NightCamFinds lists public rooms associated with Mexico so you can compare activity."],
+      ["Can I find Chaturbate Mexico rooms here?", "Rooms appear when a feed supplies a Mexico label. You continue to the partner platform."],
+      ["Does NightCamFinds host the video?", "No. Video is provided by the partner platform."]
+    ]
+  },
+  co: {
+    code: "CO", name: "Colombia", adjective: "Colombian", region: "Colombia", language: "es-CO",
+    seoTitle: "Best Cam Sites Colombia | Chaturbate Colombia Live Cams",
+    metaDescription: "Find live cam rooms associated with Colombia. Browse Chaturbate Colombia rooms by category and viewers on NightCamFinds before opening a partner site.",
+    intro: "Explore cam sites Colombia and Chaturbate Colombia listings on NightCamFinds. Compare public live rooms associated with Colombia by category and viewer activity before continuing to a partner platform.",
+    paragraphs: [
+      "Browse female, male, trans or couples rooms. A Colombia label is partner-feed data only.",
+      "This directory does not host video or process payments. Partner platforms control streams and accounts.",
+      "Viewer counts are feed snapshots and can change quickly."
+    ],
+    faqs: [
+      ["What are the best cam sites Colombia?", "NightCamFinds lists public rooms associated with Colombia from Chaturbate and BongaCams."],
+      ["Can I find Chaturbate Colombia rooms here?", "Rooms appear when a feed supplies a Colombia label. Watching happens on the partner platform."],
+      ["Is browsing free?", "Yes. Optional paid features are set by the partner platform."]
+    ]
+  },
+  ar: {
+    code: "AR", name: "Argentina", adjective: "Argentine", region: "Argentina", language: "es-AR",
+    seoTitle: "Best Cam Sites Argentina | Chaturbate Argentina Live Cams",
+    metaDescription: "Discover live cam rooms associated with Argentina. Compare Chaturbate Argentina rooms by category and current viewers on NightCamFinds, then continue to the partner platform.",
+    intro: "Find cam sites Argentina and Chaturbate Argentina rooms on NightCamFinds. Compare public live rooms associated with Argentina by category and viewer activity before continuing to a partner platform.",
+    paragraphs: [
+      "Use category filters. An Argentina label comes from partner-feed data and is not independent verification.",
+      "NightCamFinds is a discovery directory. Streams and accounts are on Chaturbate or BongaCams.",
+      "Viewer counts change quickly."
+    ],
+    faqs: [
+      ["What are the best cam sites Argentina?", "NightCamFinds lists public rooms associated with Argentina so you can compare activity."],
+      ["Can I find Chaturbate Argentina rooms here?", "Rooms appear when a feed supplies an Argentina label. You continue to the partner platform."],
+      ["Does NightCamFinds host video?", "No."]
+    ]
+  },
+  ph: {
+    code: "PH", name: "Philippines", adjective: "Filipino", region: "the Philippines", language: "en-PH",
+    seoTitle: "Best Cam Sites Philippines | Chaturbate Philippines Live Cams",
+    metaDescription: "Explore live cam rooms associated with the Philippines. Browse Chaturbate Philippines rooms by category and viewer activity on NightCamFinds before visiting a partner site.",
+    intro: "Discover cam sites Philippines and Chaturbate Philippines listings on NightCamFinds. Compare public live rooms associated with the Philippines by category and viewers before continuing to a partner platform.",
+    paragraphs: [
+      "Browse female, male, trans or couples rooms. A Philippines label is partner-feed data only.",
+      "This is a discovery directory. Partner platforms host the streams and control accounts.",
+      "Viewer counts are snapshots from the feed."
+    ],
+    faqs: [
+      ["What are the best cam sites Philippines?", "NightCamFinds lists public rooms associated with the Philippines from partner platforms."],
+      ["Can I find Chaturbate Philippines rooms here?", "Rooms appear when a feed supplies a Philippines label. Watching continues on the partner platform."],
+      ["Is it free to browse?", "Yes."]
+    ]
+  },
+
 };
 
 // NIGHTCAMFINDS_WORLDWIDE_MARKETS_V1
@@ -509,133 +638,4 @@ document.getElementById("enter")?.addEventListener("click", () => {
 </body></html>`;
 }
 
-module.exports = { COUNTRIES, getCountryPage 
-  es: {
-    code: "ES", name: "Spain", adjective: "Spanish", region: "Spain", language: "es-ES",
-    seoTitle: "Best Cam Sites Spain | Chaturbate Spain Live Cams",
-    metaDescription: "Browse live cam rooms associated with Spain. Compare Chaturbate Spain rooms by category and viewer count on NightCamFinds, then continue to the partner platform.",
-    intro: "Looking for cam sites Spain or Chaturbate Spain rooms? NightCamFinds lists public live rooms associated with Spain from partner feeds. Compare female, male, trans and couples categories and current viewer activity before continuing to a partner platform.",
-    paragraphs: [
-      "Use the category links to browse female, male, trans or couples rooms. A Spain label comes from partner-feed data and is not independent verification of a broadcaster's location or identity. Some rooms have no country information.",
-      "NightCamFinds is a discovery directory. Streams, chat, accounts and payments happen on the partner platform (Chaturbate or BongaCams). Review their age rules, privacy policy and pricing before registering or spending.",
-      "Activity varies by time of day. Viewer counts are feed snapshots, not rankings. Check the room description on the partner platform and use its reporting tools if needed."
-    ],
-    faqs: [
-      ["What are the best cam sites Spain?", "NightCamFinds does not rank performers. It lists public rooms associated with Spain from Chaturbate and BongaCams so you can compare activity yourself."],
-      ["Can I find Chaturbate Spain rooms here?", "Rooms appear when a partner feed supplies a Spain country label. You continue to the partner platform to watch."],
-      ["Does NightCamFinds host the video?", "No. Video and accounts are provided by the partner platform after you follow a room link."]
-    ]
-  },
-  it: {
-    code: "IT", name: "Italy", adjective: "Italian", region: "Italy", language: "it-IT",
-    seoTitle: "Best Cam Sites Italy | Chaturbate Italy Live Cams",
-    metaDescription: "Find live cam rooms associated with Italy. Compare Chaturbate Italy rooms by category and viewers on NightCamFinds before opening a partner site.",
-    intro: "Discover cam sites Italy and Chaturbate Italy listings on NightCamFinds. Compare public live rooms associated with Italy by category and viewer activity before continuing to a partner platform.",
-    paragraphs: [
-      "Browse female, male, trans or couples rooms. An Italy label is partner-feed data only and does not verify a broadcaster's residence or identity.",
-      "This directory does not host streams or process payments. Selecting a room takes you to Chaturbate or BongaCams, where their own rules and prices apply.",
-      "Viewer counts change quickly. Treat them as a discovery snapshot and check the partner platform for the latest room status."
-    ],
-    faqs: [
-      ["What are the best cam sites Italy?", "NightCamFinds lists public rooms associated with Italy from partner platforms so you can compare current activity."],
-      ["Can I find Chaturbate Italy rooms here?", "Rooms appear when a feed supplies an Italy label. Watching happens on the partner platform."],
-      ["Is browsing free?", "Yes. Partner platforms set their own prices for optional paid features."]
-    ]
-  },
-  pl: {
-    code: "PL", name: "Poland", adjective: "Polish", region: "Poland", language: "pl-PL",
-    seoTitle: "Best Cam Sites Poland | Chaturbate Poland Live Cams",
-    metaDescription: "Discover live cam rooms associated with Poland. Browse Chaturbate Poland rooms by category and viewer activity on NightCamFinds, then continue to the partner platform.",
-    intro: "Explore cam sites Poland and Chaturbate Poland rooms on NightCamFinds. Compare public live rooms associated with Poland by category and current viewers before continuing to a partner platform.",
-    paragraphs: [
-      "Use category filters for female, male, trans or couples rooms. A Poland label comes from the partner feed and is not independent verification.",
-      "NightCamFinds is an independent directory. Streams and accounts are controlled by Chaturbate or BongaCams.",
-      "Activity varies. Viewer counts are snapshots from the feed."
-    ],
-    faqs: [
-      ["What are the best cam sites Poland?", "NightCamFinds lists public rooms associated with Poland so you can compare activity yourself."],
-      ["Can I find Chaturbate Poland rooms here?", "Rooms appear when a feed supplies a Poland label. You continue to the partner platform to watch."],
-      ["Does NightCamFinds host video?", "No. Video plays on the partner platform."]
-    ]
-  },
-  br: {
-    code: "BR", name: "Brazil", adjective: "Brazilian", region: "Brazil", language: "pt-BR",
-    seoTitle: "Best Cam Sites Brazil | Chaturbate Brazil Live Cams",
-    metaDescription: "Explore live cam rooms associated with Brazil. Compare Chaturbate Brazil rooms by category and viewers on NightCamFinds before visiting a partner site.",
-    intro: "Find cam sites Brazil and Chaturbate Brazil listings on NightCamFinds. Compare public live rooms associated with Brazil by category and viewer activity before continuing to a partner platform.",
-    paragraphs: [
-      "Browse female, male, trans or couples rooms. A Brazil label is partner-feed data only.",
-      "This is a discovery directory. Streams, chat and payments happen on Chaturbate or BongaCams.",
-      "Viewer counts change quickly and are not a ranking."
-    ],
-    faqs: [
-      ["What are the best cam sites Brazil?", "NightCamFinds lists public rooms associated with Brazil from partner platforms."],
-      ["Can I find Chaturbate Brazil rooms here?", "Rooms appear when a feed supplies a Brazil label. Watching continues on the partner platform."],
-      ["Is it free to browse?", "Yes. Optional paid features are priced by the partner platform."]
-    ]
-  },
-  mx: {
-    code: "MX", name: "Mexico", adjective: "Mexican", region: "Mexico", language: "es-MX",
-    seoTitle: "Best Cam Sites Mexico | Chaturbate Mexico Live Cams",
-    metaDescription: "Browse live cam rooms associated with Mexico. Compare Chaturbate Mexico rooms by category and viewer count on NightCamFinds, then continue to the partner platform.",
-    intro: "Discover cam sites Mexico and Chaturbate Mexico rooms on NightCamFinds. Compare public live rooms associated with Mexico by category and current viewers before continuing to a partner platform.",
-    paragraphs: [
-      "Use category links for female, male, trans or couples rooms. A Mexico label comes from the partner feed.",
-      "NightCamFinds does not host streams. Selecting a room takes you to Chaturbate or BongaCams.",
-      "Activity varies by time of day. Treat viewer counts as a snapshot."
-    ],
-    faqs: [
-      ["What are the best cam sites Mexico?", "NightCamFinds lists public rooms associated with Mexico so you can compare activity."],
-      ["Can I find Chaturbate Mexico rooms here?", "Rooms appear when a feed supplies a Mexico label. You continue to the partner platform."],
-      ["Does NightCamFinds host the video?", "No. Video is provided by the partner platform."]
-    ]
-  },
-  co: {
-    code: "CO", name: "Colombia", adjective: "Colombian", region: "Colombia", language: "es-CO",
-    seoTitle: "Best Cam Sites Colombia | Chaturbate Colombia Live Cams",
-    metaDescription: "Find live cam rooms associated with Colombia. Browse Chaturbate Colombia rooms by category and viewers on NightCamFinds before opening a partner site.",
-    intro: "Explore cam sites Colombia and Chaturbate Colombia listings on NightCamFinds. Compare public live rooms associated with Colombia by category and viewer activity before continuing to a partner platform.",
-    paragraphs: [
-      "Browse female, male, trans or couples rooms. A Colombia label is partner-feed data only.",
-      "This directory does not host video or process payments. Partner platforms control streams and accounts.",
-      "Viewer counts are feed snapshots and can change quickly."
-    ],
-    faqs: [
-      ["What are the best cam sites Colombia?", "NightCamFinds lists public rooms associated with Colombia from Chaturbate and BongaCams."],
-      ["Can I find Chaturbate Colombia rooms here?", "Rooms appear when a feed supplies a Colombia label. Watching happens on the partner platform."],
-      ["Is browsing free?", "Yes. Optional paid features are set by the partner platform."]
-    ]
-  },
-  ar: {
-    code: "AR", name: "Argentina", adjective: "Argentine", region: "Argentina", language: "es-AR",
-    seoTitle: "Best Cam Sites Argentina | Chaturbate Argentina Live Cams",
-    metaDescription: "Discover live cam rooms associated with Argentina. Compare Chaturbate Argentina rooms by category and current viewers on NightCamFinds, then continue to the partner platform.",
-    intro: "Find cam sites Argentina and Chaturbate Argentina rooms on NightCamFinds. Compare public live rooms associated with Argentina by category and viewer activity before continuing to a partner platform.",
-    paragraphs: [
-      "Use category filters. An Argentina label comes from partner-feed data and is not independent verification.",
-      "NightCamFinds is a discovery directory. Streams and accounts are on Chaturbate or BongaCams.",
-      "Viewer counts change quickly."
-    ],
-    faqs: [
-      ["What are the best cam sites Argentina?", "NightCamFinds lists public rooms associated with Argentina so you can compare activity."],
-      ["Can I find Chaturbate Argentina rooms here?", "Rooms appear when a feed supplies an Argentina label. You continue to the partner platform."],
-      ["Does NightCamFinds host video?", "No."]
-    ]
-  },
-  ph: {
-    code: "PH", name: "Philippines", adjective: "Filipino", region: "the Philippines", language: "en-PH",
-    seoTitle: "Best Cam Sites Philippines | Chaturbate Philippines Live Cams",
-    metaDescription: "Explore live cam rooms associated with the Philippines. Browse Chaturbate Philippines rooms by category and viewer activity on NightCamFinds before visiting a partner site.",
-    intro: "Discover cam sites Philippines and Chaturbate Philippines listings on NightCamFinds. Compare public live rooms associated with the Philippines by category and viewers before continuing to a partner platform.",
-    paragraphs: [
-      "Browse female, male, trans or couples rooms. A Philippines label is partner-feed data only.",
-      "This is a discovery directory. Partner platforms host the streams and control accounts.",
-      "Viewer counts are snapshots from the feed."
-    ],
-    faqs: [
-      ["What are the best cam sites Philippines?", "NightCamFinds lists public rooms associated with the Philippines from partner platforms."],
-      ["Can I find Chaturbate Philippines rooms here?", "Rooms appear when a feed supplies a Philippines label. Watching continues on the partner platform."],
-      ["Is it free to browse?", "Yes."]
-    ]
-  }
-};
+module.exports = { COUNTRIES, getCountryPage };
