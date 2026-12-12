@@ -837,9 +837,9 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
   // Homepage "Top countries": list only countries that are currently eligible for
   // indexing (sitemap-eligible, never the noindexed thin/high-risk markets).
   if (pathname === "/" && html.includes("<!-- TOP_COUNTRIES_START -->")) {
-    const topOrder = ["gb", "us", "ca", "au", "de", "ie", "nz", "fr", "nl", "se", "no", "ch", "dk", "fi", "at", "be"];
+    const topOrder = ["us", "gb", "ca", "au", "de", "nl", "fr", "ie", "nz", "se", "no", "dk", "fi", "ch", "at", "be", "es", "it", "pl", "br", "mx", "co"];
     const eligibleTop = new Set(getEligibleCountrySitemapSlugs({ marketMeta: MARKET_META, countryContent: COUNTRY_PAGE_CONTENT, rooms: feed.rooms }));
-    const topItems = topOrder.filter((slug) => eligibleTop.has(slug) && COUNTRY_PAGE_CONTENT[slug]).slice(0, 12)
+    const topItems = topOrder.filter((slug) => eligibleTop.has(slug) && COUNTRY_PAGE_CONTENT[slug]).slice(0, 18)
       .map((slug) => `<li><a href="/country/${slug}/">${String(COUNTRY_PAGE_CONTENT[slug].name).replace(/[&<>"]/g, "")}</a></li>`).join("");
     html = html.replace(/<!-- TOP_COUNTRIES_START -->[\s\S]*?<!-- TOP_COUNTRIES_END -->/, topItems ? `<!-- TOP_COUNTRIES_START --><ul class="top-countries-list">${topItems}</ul><!-- TOP_COUNTRIES_END -->` : "");
   }
