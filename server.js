@@ -751,10 +751,10 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
   const pageCopy = {
     all:["Independent discovery","Free Live Cams Directory","Explore live webcam rooms from around the world. Free to browse; rooms open on Chaturbate or BongaCams.","NightCamFinds — Live cam directory"],
     live:["Live now","Rooms that are live now","Currently online rooms from partner platforms. Counts and subjects come from the feed and can change every minute.","Live cams now — NightCamFinds"],
-    female:["Female live rooms","Browse female live cam rooms online","Explore female live cam rooms currently listed on Chaturbate and BongaCams. Filter by country, compare viewer activity and room details, then follow a tracked link to the partner platform.","Female Live Cam Rooms Online | NightCamFinds"],
-    male:["Male live rooms","Find male live webcam rooms online","Browse male live webcam rooms currently listed by Chaturbate and BongaCams. Compare live viewer activity, country information and room details before opening a room on its partner platform.","Male Live Webcam Rooms | NightCamFinds"],
-    trans:["Trans live rooms","Discover trans live webcam rooms","Explore public trans live cam rooms on NightCamFinds. Compare room activity and available details, then continue to the partner platform hosting the stream.","Trans Live Webcam Rooms | NightCamFinds"],
-    couples:["Couples live rooms","Find couples live cam rooms online","Discover couples cams currently listed on Chaturbate and BongaCams. Compare viewer activity, room details and available country information, then continue to the partner platform to watch and chat.","Couples Live Webcam Rooms | NightCamFinds"],
+    female:["Female live rooms","Browse female live cam rooms online","Explore female live cam rooms currently listed on Chaturbate and BongaCams. Filter by country, compare viewer activity and room details, then follow a tracked link to the partner platform.","Female Live Cams Online | Chaturbate & BongaCams | NightCamFinds"],
+    male:["Male live rooms","Find male live webcam rooms online","Browse male live webcam rooms currently listed by Chaturbate and BongaCams. Compare live viewer activity, country information and room details before opening a room on its partner platform.","Male Live Cams Online | Chaturbate & BongaCams | NightCamFinds"],
+    trans:["Trans live rooms","Discover trans live webcam rooms","Explore public trans live cam rooms on NightCamFinds. Compare room activity and available details, then continue to the partner platform hosting the stream.","Trans Live Cams Online | Chaturbate & BongaCams | NightCamFinds"],
+    couples:["Couples live rooms","Find couples live cam rooms online","Discover couples cams currently listed on Chaturbate and BongaCams. Compare viewer activity, room details and available country information, then continue to the partner platform to watch and chat.","Couples Live Cams Online | Chaturbate & BongaCams | NightCamFinds"],
     hd:["HD","Find HD live cams","Browse rooms the feed marks as HD. Quality can change with the broadcaster's connection.","HD live cams — NightCamFinds"],
     new:["New","Find new live broadcasters","Browse rooms marked new in the live feed. Availability changes as broadcasters come online and offline.","New live cams — NightCamFinds"],
     popular:["Popular","Find the most watched live rooms","Browse rooms sorted by current viewer count and continue to the broadcaster's room on its partner platform.","Popular live cams — NightCamFinds"],
@@ -772,7 +772,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     },
     female: {
       name: "Female live cam rooms online",
-      title: "Female Live Cams Online | NightCamFinds",
+      title: "Female Live Cams Online | Chaturbate & BongaCams | NightCamFinds",
       description: "Browse female live cam rooms from Chaturbate and BongaCams. Compare viewer activity, country details and current listings.",
       paragraphs: [
         "Discover female live cam rooms online from the public listings supplied by Chaturbate and BongaCams. Compare current viewer activity, room subjects, country information and platform before choosing a listing. Rooms can go offline or change while you browse.",
@@ -782,7 +782,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     },
     male: {
       name: "Male live webcam rooms",
-      title: "Male Live Cams Online | NightCamFinds",
+      title: "Male Live Cams Online | Chaturbate & BongaCams | NightCamFinds",
       description: "Find male live webcam rooms from Chaturbate and BongaCams. Compare viewer activity, country details and current listings.",
       paragraphs: [
         "Use the male live webcam directory to compare public rooms categorized as male by Chaturbate and BongaCams feeds. Viewer counts and room details are live-feed snapshots, so availability can change quickly.",
@@ -793,6 +793,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     },
     trans: {
       name: "Trans live webcam rooms",
+      title: "Trans Live Cams Online | Chaturbate & BongaCams | NightCamFinds",
       description: "Discover public trans live webcam rooms and compare current room activity and available details across partner platforms.",
       paragraphs: [
         "Explore public rooms categorized as trans by partner feeds. Room availability and viewer activity are temporary feed details and may change throughout the day.",
