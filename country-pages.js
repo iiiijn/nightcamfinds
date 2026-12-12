@@ -265,6 +265,8 @@ const COUNTRIES = {
     ]
   },
   jp: {
+    seoTitle: "Best Cam Sites Japan | Chaturbate Japan Live Cams",
+    metaDescription: "Discover live cam rooms associated with Japan. Compare Chaturbate Japan rooms by category and viewers on NightCamFinds, then continue to the partner platform.",
     code: "JP", name: "Japan", adjective: "Japanese", region: "Japan", language: "ja-JP",
     seoTitle: "Best Cam Sites Japan | Chaturbate & Live Cams",
     metaDescription: "Discover cam sites Japan and Chaturbate Japan rooms by category and viewer activity before continuing to an external partner platform.",
@@ -281,6 +283,8 @@ const COUNTRIES = {
     ]
   },
   sg: {
+    seoTitle: "Best Cam Sites Singapore | Chaturbate Singapore Live Cams",
+    metaDescription: "Explore live cam rooms associated with Singapore. Browse Chaturbate Singapore rooms by category and viewer activity on NightCamFinds before visiting a partner site.",
     code: "SG", name: "Singapore", adjective: "Singaporean", region: "Singapore", language: "en-SG",
     seoTitle: "Best Cam Sites Singapore | Chaturbate & Live Cams",
     metaDescription: "Explore cam sites Singapore and Chaturbate Singapore rooms by category and viewer activity before choosing an external platform.",

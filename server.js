@@ -749,7 +749,7 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
   const feed = await rooms(req);
   const routeKey = pathname.replace(/^\/+|\/+$/g, "") || "all";
   const pageCopy = {
-    all:["Independent discovery","Free Live Cams Directory","Explore live webcam rooms from around the world. Free to browse; rooms open on Chaturbate or BongaCams.","NightCamFinds — Live cam directory"],
+    all:["Independent discovery","Free Live Cams Directory","Explore live webcam rooms from around the world. Free to browse; rooms open on Chaturbate or BongaCams.","Free Live Cams Directory | Chaturbate & BongaCams | NightCamFinds"],
     live:["Live now","Rooms that are live now","Currently online rooms from partner platforms. Counts and subjects come from the feed and can change every minute.","Live cams now — NightCamFinds"],
     female:["Female live rooms","Browse female live cam rooms online","Explore female live cam rooms currently listed on Chaturbate and BongaCams. Filter by country, compare viewer activity and room details, then follow a tracked link to the partner platform.","Female Live Cams Online | Chaturbate & BongaCams | NightCamFinds"],
     male:["Male live rooms","Find male live webcam rooms online","Browse male live webcam rooms currently listed by Chaturbate and BongaCams. Compare live viewer activity, country information and room details before opening a room on its partner platform.","Male Live Cams Online | Chaturbate & BongaCams | NightCamFinds"],
