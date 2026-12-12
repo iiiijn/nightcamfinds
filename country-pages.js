@@ -4,6 +4,8 @@ const { MARKET_META, NOINDEX_COUNTRY_SLUGS } = require("./src/config/market-coun
 
 const COUNTRIES = {
   us: {
+    seoTitle: "Best Cam Sites USA | Chaturbate United States Live Cams",
+    metaDescription: "Browse live cam rooms associated with the United States. Compare Chaturbate USA rooms by category and viewer count on NightCamFinds, then continue to the partner platform.",
     code: "US", name: "United States", adjective: "United States", region: "the United States",
     intro: "Looking for cam sites USA? NightCamFinds is an independent directory of public live rooms associated with the United States, including Chaturbate USA listings and rooms from other partner platforms. Compare female, male, trans and couples categories and feed-reported viewer activity before you continue. Listings come from partner feeds, so a room shown as live may be offline when you open it.",
     paragraphs: [
@@ -19,6 +21,8 @@ const COUNTRIES = {
     ]
   },
   gb: {
+    seoTitle: "Best Cam Sites UK | Chaturbate United Kingdom Live Cams",
+    metaDescription: "Find live cam rooms associated with the United Kingdom. Compare Chaturbate UK rooms by category and current viewers on NightCamFinds before opening a partner site.",
     code: "GB", name: "United Kingdom", adjective: "UK", region: "the United Kingdom",
     intro: "Find the best cam sites UK with NightCamFinds, an independent directory of public live rooms associated with the United Kingdom. Compare Chaturbate United Kingdom rooms, free public cams and rooms from other partner platforms by category, and check feed-reported viewer counts before you visit a partner site. Listings update often, so a room may be offline by the time you open it.",
     paragraphs: [
@@ -34,6 +38,8 @@ const COUNTRIES = {
     ]
   },
   ca: {
+    seoTitle: "Best Cam Sites Canada | Chaturbate Canada Live Cams",
+    metaDescription: "Discover live cam rooms associated with Canada. Browse Chaturbate Canada rooms by category and viewer activity on NightCamFinds, then continue to the partner platform.",
     code: "CA", name: "Canada", adjective: "Canadian", region: "Canada",
     intro: "Compare cam sites Canada and Chaturbate Canada listings in one independent directory. NightCamFinds collects public live rooms associated with Canada, so you can check categories and feed-reported viewer activity before choosing a partner platform. Feeds change throughout the day, and a room shown here may no longer be online when you open it.",
     paragraphs: [
@@ -49,6 +55,8 @@ const COUNTRIES = {
     ]
   },
   au: {
+    seoTitle: "Best Cam Sites Australia | Chaturbate Australia Live Cams",
+    metaDescription: "Explore live cam rooms associated with Australia. Compare Chaturbate Australia rooms by category and viewers on NightCamFinds before visiting a partner site.",
     code: "AU", name: "Australia", adjective: "Australian", region: "Australia",
     intro: "Browse cam sites Australia and Chaturbate Australia listings on NightCamFinds, an independent directory of public live rooms associated with Australia. Compare categories, room details and current viewer activity before you continue to a partner platform. Because listings come from live external feeds, availability can change quickly.",
     paragraphs: [
@@ -64,6 +72,8 @@ const COUNTRIES = {
     ]
   },
   de: {
+    seoTitle: "Best Cam Sites Germany | Chaturbate Deutschland Live Cams",
+    metaDescription: "Browse live cam rooms associated with Germany. Compare Chaturbate Deutschland rooms by category and viewer count on NightCamFinds, then continue to the partner platform.",
     code: "DE", name: "Germany", adjective: "German", region: "Germany",
     intro: "Looking for the best cam sites in Germany (often searched as “Cam Seiten Deutschland” or “Chaturbate Deutschland”)? The NightCamFinds directory lists public live rooms associated with Germany. Compare categories, room details and current viewer counts before you continue to a partner platform. Listings come from external feeds, so a room may be offline by the time you open it.",
     paragraphs: [
@@ -79,6 +89,8 @@ const COUNTRIES = {
     ]
   },
   fr: {
+    seoTitle: "Best Cam Sites France | Chaturbate France Live Cams",
+    metaDescription: "Discover live cam rooms associated with France. Compare Chaturbate France rooms by category and current viewers on NightCamFinds, then continue to the partner platform.",
     code: "FR", name: "France", adjective: "French", region: "France",
     intro: "Looking for the best cam sites in France (often searched as “sites de cam France” or “Chaturbate France”)? The independent NightCamFinds directory brings together public live rooms associated with France. Compare categories, available details and viewer counts before you continue to a partner platform. Listings come from external feeds, so a room shown as live may be offline when you open it.",
     paragraphs: [
@@ -93,6 +105,8 @@ const COUNTRIES = {
     ]
   },
   nl: {
+    seoTitle: "Best Cam Sites Netherlands | Chaturbate Netherlands Live Cams",
+    metaDescription: "Find live cam rooms associated with the Netherlands. Browse Chaturbate Netherlands rooms by category and viewers on NightCamFinds before opening a partner site.",
     code: "NL", name: "Netherlands", adjective: "Dutch", region: "Netherlands",
     intro: "Looking for the best cam sites in the Netherlands (often searched as “camsites Nederland” or “Chaturbate Nederland”)? The independent NightCamFinds directory shows public live rooms that partner feeds associate with the Netherlands. Compare categories, room details and current viewer counts before you go to a partner platform. Data comes from external feeds, so a room may be offline when you open it.",
     paragraphs: [
@@ -108,6 +122,8 @@ const COUNTRIES = {
   },
   ie: {
     code: "IE", name: "Ireland", adjective: "Irish", region: "Ireland", language: "en-IE",
+    seoTitle: "Best Cam Sites Ireland | Chaturbate Ireland Live Cams",
+    metaDescription: "Browse live cam rooms associated with Ireland. Compare Chaturbate Ireland rooms by category and viewer activity on NightCamFinds before visiting a partner site.",
     intro: "Explore cam sites Ireland and Chaturbate Ireland listings in the NightCamFinds country directory. The page gathers public live rooms associated with Ireland so adult visitors can compare categories and viewer activity before choosing an external platform. Feed details change often, and a room shown as live may be offline by the time you open it.",
     paragraphs: [
       "Choose a category to explore female, male, trans or couples rooms. Where a Ireland label appears, it reflects partner-feed data and is not independent proof of a person's location, citizenship or identity. Some rooms have no country information.",
@@ -122,6 +138,8 @@ const COUNTRIES = {
   },
   nz: {
     code: "NZ", name: "New Zealand", adjective: "New Zealand", region: "New Zealand", language: "en-NZ",
+    seoTitle: "Best Cam Sites New Zealand | Chaturbate New Zealand Live Cams",
+    metaDescription: "Explore live cam rooms associated with New Zealand. Browse Chaturbate New Zealand rooms by category and viewers on NightCamFinds, then continue to the partner platform.",
     intro: "Discover cam sites New Zealand and Chaturbate New Zealand listings through the NightCamFinds directory. Compare the categories, descriptions and viewer activity that partner feeds supply for public live rooms associated with New Zealand before you continue to an external platform. Live listings are snapshots, so availability can change between visits.",
     paragraphs: [
       "Narrow the listings with the female, male, trans and couples category links. A New Zealand label is only as reliable as the partner feed behind it and never confirms where a broadcaster lives or who they are.",
@@ -136,6 +154,8 @@ const COUNTRIES = {
   },
   se: {
     code: "SE", name: "Sweden", adjective: "Swedish", region: "Sweden", language: "sv-SE",
+    seoTitle: "Best Cam Sites Sweden | Chaturbate Sweden Live Cams",
+    metaDescription: "Find live cam rooms associated with Sweden. Compare Chaturbate Sweden rooms by category and viewer count on NightCamFinds before opening a partner site.",
     intro: "Find cam sites Sweden and Chaturbate Sweden listings in the NightCamFinds country directory. We bring together public live rooms associated with Sweden so adult visitors can compare categories, room descriptions and current viewer activity before visiting a partner platform. Listings come from live feeds, and a room may be offline when you open it.",
     paragraphs: [
       "Use the category links to browse female, male, trans or couples rooms. A Sweden label comes from country information supplied by a partner feed. It is a discovery signal, not verification of a broadcaster's residence, nationality or identity, and some listings carry no country at all.",
