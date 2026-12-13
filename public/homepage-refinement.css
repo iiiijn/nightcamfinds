@@ -123,3 +123,28 @@ body.home-shell .card .subject,body.home-shell .card .meta>.btn,body.home-shell 
     text-align: center !important;
   }
 }
+
+/* Center the room grid on mobile */
+@media (max-width: 640px) {
+  body.home-shell .home-group .grid,
+  body.home-shell .directory-main .grid,
+  body.home-shell #category-rows .grid,
+  body.home-shell #grid {
+    justify-content: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body.home-shell .directory-section,
+  body.home-shell .directory-main,
+  body.home-shell .home-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  body.home-shell .home-group .grid,
+  body.home-shell #grid {
+    align-self: center;
+  }
+}
