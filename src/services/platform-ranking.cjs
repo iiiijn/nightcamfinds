@@ -34,8 +34,8 @@ function rankRoomsByPreferredPlatform(rooms, preferredPlatform, sort = "recommen
       return Number(b.viewerCount || 0) - Number(a.viewerCount || 0)
         || left.index - right.index;
     }
-    const scoreA = roomQualityScore(a) + (preferred && a.platform === preferred ? 2 : 0);
-    const scoreB = roomQualityScore(b) + (preferred && b.platform === preferred ? 2 : 0);
+    const scoreA = roomQualityScore(a) + (preferred && a.platform === preferred ? 15 : 0);
+    const scoreB = roomQualityScore(b) + (preferred && b.platform === preferred ? 15 : 0);
     return scoreB - scoreA || left.index - right.index;
   });
   return list.map(({ room }) => room);

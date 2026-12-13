@@ -1276,3 +1276,6 @@ footer span { flex: 1 1 100%; }
 .top-countries-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:700}
 .model-cta-box{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:14px}
 .model-cta-box h2{margin-top:0}
+
+/* Stripchat platform badge (ready for when feed is added) */
+.badge.platform.stripchat { background: #ff4d6d; border-color: #ff4d6d; color: #fff; }
