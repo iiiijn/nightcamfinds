@@ -82,7 +82,7 @@ const CHATURBATE_PAGE_SIZE = 500;
 const CHATURBATE_MAX_PAGES = Math.max(1, Math.min(20, Number(process.env.CHATURBATE_MAX_PAGES || 10)));
 const CHATURBATE_REGION_MAX_PAGES = resolveRegionalMaxPages(process.env.CHATURBATE_REGION_MAX_PAGES, CHATURBATE_MAX_PAGES);
 const CHATURBATE_SOUTHAMERICA_MAX_PAGES = process.env.CHATURBATE_SOUTHAMERICA_MAX_PAGES;
-const CONTACT = process.env.CONTACT_EMAIL || "contactnightcamfinds.com@gmail.com";
+const CONTACT = process.env.CONTACT_EMAIL || "contactnightcamfinds@gmail.com";
 const PUBLIC = path.join(__dirname, "public");
 // Static guide pages live in /guides (outside /public). Only files present at
 // startup are routable; names are validated so no path traversal is possible.
@@ -451,7 +451,7 @@ const LEGAL_PAGE_META = {
 };
 // Operator details for the legal pages. Set OPERATOR_NAME, OPERATOR_ADDRESS and
 // CONTACT_EMAIL in the environment; until then the pages show clearly marked
-// Operator details. Defaults to NightCamFinds and contactnightcamfinds.com@gmail.com
+// Operator details. Defaults to NightCamFinds and contactnightcamfinds@gmail.com
 // is preferable to a personal Gmail for legal and privacy contact.
 const OPERATOR_NAME = String(process.env.OPERATOR_NAME || "NightCamFinds").trim();
 const OPERATOR_ADDRESS = String(process.env.OPERATOR_ADDRESS || "00100 Kangundo Road, Nairobi, Kenya").trim();
