@@ -21,10 +21,10 @@ const COUNTRIES = {
     ]
   },
   gb: {
-    seoTitle: "Best Cam Sites UK | Chaturbate United Kingdom Live Cams",
-    metaDescription: "Find live cam rooms associated with the United Kingdom. Compare Chaturbate UK rooms by category and current viewers on NightCamFinds before opening a partner site.",
+    seoTitle: "Live Cams UK | Chaturbate United Kingdom Rooms | NightCamFinds",
+    metaDescription: "Browse free live cams UK. Watch Chaturbate United Kingdom rooms, filter by category and see current viewers on NightCamFinds. Open rooms instantly on Chaturbate or BongaCams.",
     code: "GB", name: "United Kingdom", adjective: "UK", region: "the United Kingdom",
-    intro: "Find the best cam sites UK with NightCamFinds, an independent directory of public live rooms associated with the United Kingdom. Compare Chaturbate United Kingdom rooms, free public cams and rooms from other partner platforms by category, and check feed-reported viewer counts before you visit a partner site. Listings update often, so a room may be offline by the time you open it.",
+    intro: "Find live cams UK on NightCamFinds. Browse public Chaturbate United Kingdom rooms and other partner cams by category, check current viewer counts, and open a room instantly. Free to browse; rooms open on Chaturbate or BongaCams. Listings update often.",
     paragraphs: [
       "Looking for cam sites UK or Chaturbate United Kingdom rooms? This page collects rooms associated with the UK from partner feeds. Browse female, male, trans and couples categories, then open a room to continue on the partner platform. UK labels come from the feeds and are not independently verified, and some rooms have no country label.",
       "NightCamFinds is a free discovery directory. It does not host streams or process payments. When you select a room you go to the partner site, such as Chaturbate, where its age rules, privacy policy and pricing apply. Review those terms, and check the service is available where you are, before registering or spending.",
