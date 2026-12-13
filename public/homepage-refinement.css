@@ -107,3 +107,19 @@ body.home-shell .card .subject,body.home-shell .card .meta>.btn,body.home-shell 
     padding: 5px 3px !important;
   }
 }
+
+/* Center mobile layout */
+@media (max-width: 640px) {
+  body.home-shell .w,
+  body.home-shell main.w {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  body.home-shell .home-group h2,
+  body.home-shell .directory-section h2 {
+    text-align: center !important;
+  }
+  body.home-shell .result-count {
+    text-align: center !important;
+  }
+}
