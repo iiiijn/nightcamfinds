@@ -69,3 +69,41 @@ body.home-shell .card .badges{gap:3px}
 body.home-shell .card .badge{font-size:9px;padding:1px 5px}
 body.home-shell .card .badge:not(.platform){display:none}
 body.home-shell .card .subject,body.home-shell .card .meta>.btn,body.home-shell .card .model-stats{display:none!important}
+
+/* Stronger mobile fixes */
+@media (max-width: 640px) {
+  html body.home-shell .home-group .grid,
+  html body.home-shell .directory-main .grid,
+  html body.home-shell #category-rows .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  body.home-shell .card .meta strong {
+    font-size: 11px !important;
+  }
+  body.home-shell .card .btn,
+  body.home-shell .card a.btn {
+    font-size: 11px !important;
+    padding: 6px 4px !important;
+    min-height: 32px !important;
+    line-height: 1.1 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    text-align: center !important;
+  }
+  body.home-shell .card .badge.platform {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  html body.home-shell .home-group .grid,
+  html body.home-shell .directory-main .grid {
+    gap: 6px !important;
+  }
+  body.home-shell .card .btn {
+    font-size: 10px !important;
+    padding: 5px 3px !important;
+  }
+}
