@@ -71,8 +71,15 @@
       }
     }
     @media (max-width: 600px) {
-      .heading-row { flex-direction: column; align-items: flex-start; }
-      .model-cta { width: 100%; justify-content: center; }
+      .heading-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .model-cta { 
+        width: 100%; 
+        justify-content: center; 
+        display: inline-flex !important;
+        font-size: 15px;
+        padding: 12px 16px;
+        margin: 8px 0;
+      }
     }
     .age-confirm { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; font-size: 15px; }
     .age-confirm input { margin-top: 3px; }
