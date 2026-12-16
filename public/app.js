@@ -48,9 +48,10 @@ function trackingQuery(extra = {}) {
 
 function card(room) {
   const isBonga = room.platform === "bongacams";
+  const isStrip = room.platform === "stripchat";
   const a = document.createElement("a");
   a.className = "card";
-  a.href = (isBonga ? "/bgo/" : "/go/") + encodeURIComponent(room.id) + "?" + trackingQuery({ cat: room.gender || "all", campaign: "homepage-" + (room.gender || "all") });
+  a.href = room.href || ((isBonga ? "/bgo/" : "/go/") + encodeURIComponent(room.id || room.username) + "?" + trackingQuery({ cat: room.gender || "all", campaign: "homepage-" + (room.gender || "all") }));
   a.rel = "sponsored nofollow noopener";
   const img = document.createElement(room.image ? "img" : "div");
   img.className = "thumb";
