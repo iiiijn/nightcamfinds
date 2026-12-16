@@ -26,7 +26,7 @@ async function fetchStripchatRooms(limit = 80) {
         username: m.username,
         displayName: m.username,
         platform: "stripchat",
-        gender: normalizeGender(m.broadcastGender || m.gender),
+        gender: normalizeGender(m.broadcastGender || m.gender, m.tags),
         viewerCount: Number(m.viewersCount) || 0,
         image: m.snapshotUrl || m.popularSnapshotUrl || m.previewUrlThumbSmall || m.avatarUrl || "",
         isLive: true,
@@ -56,7 +56,7 @@ async function fetchStripchatBasic(limit) {
         username: m.username,
         displayName: m.username,
       platform: "stripchat",
-      gender: normalizeGender(m.broadcastGender || m.gender),
+      gender: normalizeGender(m.broadcastGender || m.gender, m.tags),
       viewerCount: Number(m.viewersCount) || 0,
       image: m.snapshotUrl || m.previewUrlThumbBig || m.avatarUrl || "",
       isLive: m.status === "public",
@@ -71,11 +71,14 @@ async function fetchStripchatBasic(limit) {
   }
 }
 
-function normalizeGender(g) {
+function normalizeGender(g, tags = []) {
   const v = String(g || "").toLowerCase();
+  const tagStr = (Array.isArray(tags) ? tags : []).join(" ").toLowerCase();
+  if (v.includes("trans") || v.includes("shemale") || tagStr.includes("trans")) return "trans";
   if (v.includes("male") && v.includes("female")) return "couples";
-  if (v.includes("trans") || v.includes("shemale")) return "trans";
-  if (v === "male" || v === "men") return "male";
+  if (v === "male" || v === "men" || tagStr.includes("/men") || tagStr.includes("guys")) return "male";
+  if (v === "female" || v === "girls" || tagStr.includes("girls")) return "female";
+  if (v.includes("couple") || tagStr.includes("couple")) return "couples";
   return "female";
 }
 
