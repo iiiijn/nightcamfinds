@@ -540,10 +540,10 @@ const server=http.createServer(async(req,res)=>{
   if(roomSize==="high-traffic")list=list.filter(r=>Number(r.viewerCount||0)>500);
   if(language)list=list.filter(r=>languagesFor(r).some(value=>value.toLowerCase()===language));
   if(tag)list=list.filter(r=>(Array.isArray(r.tags)?r.tags:[]).some(value=>String(value).toLowerCase()===tag));
-  if(["chaturbate","bongacams"].includes(platform))list=list.filter(r=>r.platform===platform);
+  if(["chaturbate","bongacams","stripchat"].includes(platform))list=list.filter(r=>r.platform===platform);
   if(q)list=list.filter(r=>`${r.displayName} ${r.roomSubject} ${r.country} ${r.location} ${r.platformName} ${r.languages}`.toLowerCase().includes(q));
   list=rankRoomsByPreferredPlatform(list,preferredPlatform,sort);
-  if(sort==="recommended"&&!preferredPlatform&&!["chaturbate","bongacams"].includes(platform))list=interleavePlatforms(list);
+  if(sort==="recommended"&&!preferredPlatform)list=interleavePlatforms(list);
   const countries=[...new Set(feed.rooms.map(r=>r.country).filter(Boolean))].sort();
   const platforms=[...new Set(feed.rooms.map(r=>r.platform).filter(Boolean))].sort();
   const regions=[...new Set(feed.rooms.map(r=>r.region||regionFor(r)))].sort((a,b)=>{const ai=REGION_ORDER.indexOf(a),bi=REGION_ORDER.indexOf(b);return (ai<0?REGION_ORDER.length:ai)-(bi<0?REGION_ORDER.length:bi)||a.localeCompare(b);});
