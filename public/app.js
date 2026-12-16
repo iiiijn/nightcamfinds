@@ -100,7 +100,7 @@ function pickHomeRooms(rooms, gender) {
   const strip = matches.filter(r => r.platform === "stripchat");
   const out = [];
   const max = Math.max(cb.length, strip.length);
-  for (let i = 0; i < max && out.length < 24; i++) {
+  for (let i = 0; i < max && out.length < 20; i++) {
     if (cb[i]) out.push(cb[i]);
     if (strip[i]) out.push(strip[i]);
   }
