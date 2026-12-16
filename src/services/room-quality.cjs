@@ -48,7 +48,9 @@ function getRoomRejectionReason(room, rawText = "") {
   try { destination = new URL(String(room.href || "")); } catch { return "invalid_destination"; }
   if (destination.protocol !== "https:") return "invalid_destination";
   const host = destination.hostname.toLowerCase();
-  const validHost = platform === "chaturbate" ? /(^|\.)chaturbate\.com$/.test(host) : /(^|\.)bongacams4?\.com$/.test(host);
+  const validHost = platform === "chaturbate" ? /(^|\.)chaturbate\.com$/.test(host)
+    : platform === "stripchat" ? /(^|\.)whitetrafsa\.com$/.test(host) || /(^|\.)stripchat\.com$/.test(host)
+    : /(^|\.)bongacams4?\.com$/.test(host);
   if (!validHost) return "invalid_destination";
   const title = cleanRoomTitle(room.roomSubject);
   if (hasSpamTitle(title) || hasSpamTitle(room.displayName)) return "promotional_spam";
