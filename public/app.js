@@ -99,11 +99,10 @@ function pickHomeRooms(rooms, gender) {
   const strip = matches.filter(r => r.platform === "stripchat");
   const cb = matches.filter(r => r.platform === "chaturbate");
   const out = [];
-  const maxLen = Math.max(cb.length, strip.length);
-  for (let i = 0; i < maxLen; i++) {
-    if (cb[i]) out.push(cb[i]);
-    if (strip[i]) out.push(strip[i]);
-    if (out.length >= 30) break;
+  let i = 0, j = 0;
+  while ((i < cb.length || j < strip.length) && out.length < 24) {
+    if (i < cb.length) out.push(cb[i++]);
+    if (j < strip.length && out.length < 24) out.push(strip[j++]);
   }
   return out;
 }
