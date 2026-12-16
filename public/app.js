@@ -96,15 +96,15 @@ function matchesGender(room, gender) {
 
 function pickHomeRooms(rooms, gender) {
   const matches = rooms.filter(r => isLive(r) && isSafe(r) && matchesGender(r, gender));
-  const strip = matches.filter(r => r.platform === "stripchat").slice(0, 24);
-  const cb = matches.filter(r => r.platform === "chaturbate").slice(0, 24);
+  const strip = matches.filter(r => r.platform === "stripchat");
+  const cb = matches.filter(r => r.platform === "chaturbate");
   const out = [];
   const max = Math.max(cb.length, strip.length);
   for (let i = 0; i < max; i++) {
     if (cb[i]) out.push(cb[i]);
     if (strip[i]) out.push(strip[i]);
   }
-  return out;
+  return out.slice(0, 48);
 }
 
 async function loadHome() {
