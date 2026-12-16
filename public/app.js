@@ -65,8 +65,8 @@ function card(room) {
   const badges = document.createElement("div");
   badges.className = "badges";
   const span = document.createElement("span");
-  span.className = "badge platform " + (isBonga ? "bongacams" : "chaturbate");
-  span.textContent = isBonga ? "BongaCams" : "Chaturbate";
+  span.className = "badge platform " + (isStrip ? "stripchat" : isBonga ? "bongacams" : "chaturbate");
+  span.textContent = isStrip ? "Stripchat" : isBonga ? "BongaCams" : "Chaturbate";
   badges.append(span);
   const strong = document.createElement("strong");
   strong.textContent = room.displayName || "Live";
@@ -95,7 +95,8 @@ function matchesGender(room, gender) {
 
 function pickHomeRooms(rooms, gender) {
   const matches = rooms.filter(r => isLive(r) && isSafe(r) && matchesGender(r, gender));
-  const bonga = matches.filter(r => r.platform === "bongacams").slice(0, 24);
+  const bonga = matches.filter(r => r.platform === "bongacams").slice(0, 16);
+  const strip = matches.filter(r => r.platform === "stripchat").slice(0, 24);
   const cb = matches.filter(r => r.platform === "chaturbate").slice(0, 24);
   const out = [];
   const max = Math.max(bonga.length, cb.length);
