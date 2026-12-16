@@ -4,9 +4,9 @@ const STRIPCHAT_USER_ID = "b1c1840c31389972a7e99d13ae71c1ec54e374f247fccab3864af
 const STRIPCHAT_API_KEY = "4d81f829e5d2b5b75582";
 const STRIPCHAT_AGG_API = "https://go.whitetrafsa.com/app/models-ext/models";
 
-async function fetchStripchatRooms(limit = 80) {
+async function fetchStripchatRooms(limit = 100) {
   try {
-    const url = `${STRIPCHAT_AGG_API}?userId=${STRIPCHAT_USER_ID}&tag=girls&limit=${Math.min(limit, 150)}`;
+    const url = `${STRIPCHAT_AGG_API}?userId=${STRIPCHAT_USER_ID}&tag=girls&limit=${Math.min(limit, 200)}`;
     const res = await fetch(url, {
       headers: {
         "Authorization": `Bearer ${STRIPCHAT_API_KEY}`,
@@ -74,11 +74,10 @@ async function fetchStripchatBasic(limit) {
 function normalizeGender(g, tags = []) {
   const v = String(g || "").toLowerCase();
   const tagStr = (Array.isArray(tags) ? tags : []).join(" ").toLowerCase();
-  if (v.includes("trans") || v.includes("shemale") || tagStr.includes("trans")) return "trans";
-  if (v.includes("male") && v.includes("female")) return "couples";
-  if (v === "male" || v === "men" || tagStr.includes("/men") || tagStr.includes("guys")) return "male";
-  if (v === "female" || v === "girls" || tagStr.includes("girls")) return "female";
-  if (v.includes("couple") || tagStr.includes("couple")) return "couples";
+  if (tagStr.includes("trans") || v.includes("trans") || v.includes("shemale")) return "trans";
+  if (tagStr.includes("couple") || (v.includes("male") && v.includes("female"))) return "couples";
+  if (tagStr.includes("/men") || tagStr.includes("guys") || v === "male" || v === "men") return "male";
+  // Default to female for girls tag and most rooms
   return "female";
 }
 
