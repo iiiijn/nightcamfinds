@@ -154,9 +154,9 @@ const COUNTRIES = {
   },
   se: {
     code: "SE", name: "Sweden", adjective: "Swedish", region: "Sweden", language: "sv-SE",
-    seoTitle: "Best Cam Sites Sweden | Chaturbate Sweden Live Cams",
-    metaDescription: "Find live cam rooms associated with Sweden. Compare Chaturbate Sweden rooms by category and viewer count on NightCamFinds before opening a partner site.",
-    intro: "Find cam sites Sweden and Chaturbate Sweden listings in the NightCamFinds country directory. We bring together public live rooms associated with Sweden so adult visitors can compare categories, room descriptions and current viewer activity before visiting a partner platform. Listings come from live feeds, and a room may be offline when you open it.",
+    seoTitle: "Live Cams Sweden | Chaturbate & Stripchat Sweden Rooms | NightCamFinds",
+    metaDescription: "Browse free live cams Sweden. Watch Chaturbate and Stripchat Sweden rooms, filter by category and see current viewers on NightCamFinds. Open rooms instantly.",
+    intro: "Find live cams Sweden on NightCamFinds. Browse public Chaturbate and Stripchat Sweden rooms by category, check current viewer counts, and open a room instantly. Free to browse. Listings update often.",
     paragraphs: [
       "Use the category links to browse female, male, trans or couples rooms. A Sweden label comes from country information supplied by a partner feed. It is a discovery signal, not verification of a broadcaster's residence, nationality or identity, and some listings carry no country at all.",
       "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or BongaCams, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
