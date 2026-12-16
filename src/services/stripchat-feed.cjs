@@ -4,9 +4,9 @@ const STRIPCHAT_USER_ID = "b1c1840c31389972a7e99d13ae71c1ec54e374f247fccab3864af
 const STRIPCHAT_API_KEY = "4d81f829e5d2b5b75582";
 const STRIPCHAT_AGG_API = "https://go.whitetrafsa.com/app/models-ext/models";
 
-async function fetchStripchatRooms(limit = 40) {
+async function fetchStripchatRooms(limit = 80) {
   try {
-    const url = `${STRIPCHAT_AGG_API}?userId=${STRIPCHAT_USER_ID}&tag=girls&limit=${Math.min(limit, 100)}`;
+    const url = `${STRIPCHAT_AGG_API}?userId=${STRIPCHAT_USER_ID}&tag=girls&limit=${Math.min(limit, 150)}`;
     const res = await fetch(url, {
       headers: {
         "Authorization": `Bearer ${STRIPCHAT_API_KEY}`,
