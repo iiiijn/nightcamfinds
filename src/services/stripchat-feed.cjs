@@ -38,9 +38,9 @@ async function fetchOne(tag, gender, limit) {
 
 async function fetchStripchatRooms() {
   const [female, male, couples, trans] = await Promise.all([
-    fetchOne("girls", "female", 40),
-    fetchOne("men", "male", 30),
-    fetchOne("couples", "couples", 30),
+    fetchOne("girls", "female", 35),
+    fetchOne("men", "male", 40),
+    fetchOne("couples", "couples", 35),
     fetchOne("trans", "trans", 30)
   ]);
   return [...female, ...male, ...couples, ...trans];
