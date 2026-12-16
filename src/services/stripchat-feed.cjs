@@ -22,7 +22,9 @@ async function fetchStripchatRooms(limit = 40) {
     return models
       .filter(m => m.status === "public" || m.status === "groupShow")
       .map(m => ({
+        id: "stripchat:" + m.username,
         username: m.username,
+        displayName: m.username,
         platform: "stripchat",
         gender: normalizeGender(m.broadcastGender || m.gender),
         viewerCount: Number(m.viewersCount) || 0,
@@ -50,7 +52,9 @@ async function fetchStripchatBasic(limit) {
     const data = await res.json();
     if (!Array.isArray(data.models)) return [];
     return data.models.map(m => ({
-      username: m.username,
+      id: "stripchat:" + m.username,
+        username: m.username,
+        displayName: m.username,
       platform: "stripchat",
       gender: normalizeGender(m.broadcastGender || m.gender),
       viewerCount: Number(m.viewersCount) || 0,
