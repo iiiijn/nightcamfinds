@@ -16,6 +16,7 @@ const { renderRoomCards, renderHeroCopy, plainText } = require("./src/services/r
 const { classifyUserAgent } = require("./src/services/traffic-quality.cjs");
 const { createPostgresRedirectRateLimiter, createInMemoryRedirectRateLimiter, normalizeClientIp } = require("./src/services/redirect-rate-limiter.cjs");
 const { buildChaturbateUrl } = require("./src/services/chaturbate-revshare.cjs");
+const { fetchStripchatRooms } = require("./src/services/stripchat-feed.cjs");
 const { resolveVisitIdentity, buildVisitCookieHeaders } = require("./src/services/visit-id-attribution.cjs");
 const { COOKIE_NAME: OWNER_COOKIE_NAME, verifyOwnerCookie } = require("./src/services/owner-traffic-cookie.cjs");
 const { normalizeClickAttribution, resolvePageType } = require("./src/services/attribution-metadata.cjs");
@@ -379,17 +380,18 @@ async function rooms(req) {
   const startedAt=Date.now();
   latestFeedRefreshState.lastAttemptAt = new Date(startedAt).toISOString();
   const diagnosticsCollector={chaturbateRegions:[],bongacams:null,bongaRawFieldSchema:null};
-  const results=await Promise.allSettled([fetchChaturbateRooms(req,diagnosticsCollector),fetchBongaRooms(req,diagnosticsCollector)]);
+  const results=await Promise.allSettled([fetchChaturbateRooms(req,diagnosticsCollector),fetchBongaRooms(req,diagnosticsCollector),fetchStripchatRooms(40)]);
   latestProviderDiagnosticsSnapshot=createProviderDiagnosticsSnapshot({refreshId:require("crypto").randomUUID(),refreshedAt:new Date().toISOString(),bongaRawFieldSchema:results[1].status==="fulfilled"?diagnosticsCollector.bongaRawFieldSchema:null,providerIngestion:{chaturbateRegions:results[0].status==="fulfilled"?diagnosticsCollector.chaturbateRegions:[],bongacams:results[1].status==="fulfilled"?diagnosticsCollector.bongacams:null}});
   const ch=results[0].status==="fulfilled"?results[0].value.rooms:[];
   const bc=results[1].status==="fulfilled"?results[1].value:[];
+  const sc=results[2].status==="fulfilled"?results[2].value:[];
   const notices=[];
   if(results[0].status==="rejected")notices.push("Chaturbate regional feeds unavailable");
   else if(results[0].value.notice)notices.push(results[0].value.notice);
   if(results[1].status==="rejected"&&BONGA_ENABLED){console.warn("[bongacams-feed-unavailable]",results[1].reason&&results[1].reason.message?results[1].reason.message:"unknown feed error");notices.push("BongaCams feed unavailable");}
-  const combined=filterDisplayableRooms([...ch,...bc].map(normalized=>({normalized,rawText:""})));
+  const combined=filterDisplayableRooms([...ch,...sc,...bc].map(normalized=>({normalized,rawText:""})));
   const completedAt = Date.now();
-  const providerHealth = { chaturbate: results[0].status === "fulfilled" ? "available" : "unavailable", bongacams: !BONGA_ENABLED ? "disabled" : results[1].status === "fulfilled" ? "available" : "unavailable" };
+  const providerHealth = { chaturbate: results[0].status === "fulfilled" ? "available" : "unavailable", stripchat: results[2].status === "fulfilled" ? "available" : "unavailable", bongacams: !BONGA_ENABLED ? "disabled" : results[1].status === "fulfilled" ? "available" : "unavailable" };
   const cacheable = results[0].status !== "rejected" && (!BONGA_ENABLED || results[1].status !== "rejected") && !notices.length;
   latestFeedRefreshState = { ...latestFeedRefreshState, lastCompletedAt: new Date(completedAt).toISOString(), lastSuccessfulAt: cacheable ? new Date(completedAt).toISOString() : latestFeedRefreshState.lastSuccessfulAt, providerHealth, regions: diagnosticsCollector.chaturbateRegions.map(({ apiRegion, pagination }) => ({ apiRegion, truncated: Boolean(pagination && pagination.truncated), stopReason: pagination && pagination.stopReason || "unknown", pagesFetched: pagination && pagination.pagesFetched || 0, receivedCount: pagination && pagination.receivedCount || 0 })) };
   const entry={at:completedAt,rooms:combined,notice:notices.length?notices.join(" · "):(combined.length?"":"Live rooms are temporarily unavailable."),providerHealth,cacheable:results[0].status!=="rejected"&&(!BONGA_ENABLED||results[1].status!=="rejected")&&!notices.length};
