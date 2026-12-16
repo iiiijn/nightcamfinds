@@ -471,7 +471,50 @@ http.createServer = function wrappedCreateServer(handler) {
     if(incoming.pathname === "/api/dashboard-stats") {
       try{return json(res,200,await dashboardStats(incoming))}catch(err){console.error("Dashboard stats failed:",err.message);return json(res,500,{error:"Could not load dashboard analytics."})}
     }
-    if (incoming.pathname === "/api/chaturbate/postback" || incoming.pathname === "/cb/postback") {
+    
+    if (incoming.pathname === "/api/stripchat/postback") {
+      try {
+        if (req.method !== "GET" && req.method !== "POST") {
+          return json(res, 405, { error: "Method not allowed." }, { Allow: "GET, POST" });
+        }
+        const params = Object.fromEntries(incoming.searchParams.entries());
+        if (req.method === "POST") {
+          const rawBody = await readBody(req);
+          const contentType = String(req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+          if (contentType === "application/x-www-form-urlencoded") {
+            Object.assign(params, Object.fromEntries(new URLSearchParams(rawBody).entries()));
+          } else if (contentType === "application/json") {
+            try {
+              const bodyParams = JSON.parse(rawBody || "{}");
+              if (bodyParams && typeof bodyParams === "object") Object.assign(params, bodyParams);
+            } catch {}
+          }
+        }
+        const configuredSecret = String(process.env.STRIPCHAT_POSTBACK_SECRET || process.env.CB_POSTBACK_SECRET || "").trim();
+        if (!configuredSecret) {
+          console.warn("Stripchat postback rejected: secret not configured");
+          return json(res, 503, { error: "Postback authentication is not configured." });
+        }
+        const suppliedSecret = String(params.secret || "");
+        if (!suppliedSecret || suppliedSecret !== configuredSecret) {
+          console.warn("Stripchat postback rejected: invalid secret");
+          return json(res, 403, { error: "Invalid postback authentication." });
+        }
+        console.info("Stripchat postback received", JSON.stringify({
+          click_id: params.click_id || params.memberId,
+          amount: params.amount,
+          type: params.type || params.p1,
+          user_id: params.user_id
+        }));
+        // Acknowledge success
+        res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+        return res.end("OK");
+      } catch (err) {
+        console.error("Stripchat postback error:", err.message);
+        return json(res, 500, { error: "Postback processing failed." });
+      }
+    }
+if (incoming.pathname === "/api/chaturbate/postback" || incoming.pathname === "/cb/postback") {
       try {
         if (req.method !== "GET" && req.method !== "POST") {
           return json(res, 405, { error: "Method not allowed." }, { Allow: "GET, POST" });
