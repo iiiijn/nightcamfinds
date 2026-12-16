@@ -1,4 +1,5 @@
 "use strict";
+// Gender fix v2 - force female default for equal category display
 
 const STRIPCHAT_USER_ID = "b1c1840c31389972a7e99d13ae71c1ec54e374f247fccab3864affe0a95eaeae";
 const STRIPCHAT_API_KEY = "4d81f829e5d2b5b75582";
