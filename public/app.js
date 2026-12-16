@@ -104,7 +104,7 @@ function pickHomeRooms(rooms, gender) {
     if (cb[i]) out.push(cb[i]);
     if (strip[i]) out.push(strip[i]);
   }
-  return out.slice(0, 80);
+  return out.slice(0, 150);
 }
 
 async function loadHome() {

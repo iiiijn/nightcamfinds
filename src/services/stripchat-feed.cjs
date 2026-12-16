@@ -5,19 +5,13 @@ const STRIPCHAT_USER_ID = "b1c1840c31389972a7e99d13ae71c1ec54e374f247fccab3864af
 const STRIPCHAT_API_KEY = "4d81f829e5d2b5b75582";
 const STRIPCHAT_AGG_API = "https://go.whitetrafsa.com/app/models-ext/models";
 
-async function fetchStripchatRooms(limit = 100) {
+async function fetchStripchatCategory(tag, gender, limit) {
   try {
-    const url = `${STRIPCHAT_AGG_API}?userId=${STRIPCHAT_USER_ID}&tag=girls&limit=${Math.min(limit, 200)}`;
+    const url = `${STRIPCHAT_AGG_API}?userId=${STRIPCHAT_USER_ID}&tag=${tag}&limit=${limit}`;
     const res = await fetch(url, {
-      headers: {
-        "Authorization": `Bearer ${STRIPCHAT_API_KEY}`,
-        "Accept": "application/json"
-      }
+      headers: { "Authorization": `Bearer ${STRIPCHAT_API_KEY}`, "Accept": "application/json" }
     });
-    if (!res.ok) {
-      // Fallback to basic API if Aggregators API fails
-      return fetchStripchatBasic(limit);
-    }
+    if (!res.ok) return [];
     const data = await res.json();
     const models = Array.isArray(data.models) ? data.models : [];
     return models
@@ -27,7 +21,7 @@ async function fetchStripchatRooms(limit = 100) {
         username: m.username,
         displayName: m.username,
         platform: "stripchat",
-        gender: "female",
+        gender: gender,
         viewerCount: Number(m.viewersCount) || 0,
         image: m.snapshotUrl || m.popularSnapshotUrl || m.previewUrlThumbSmall || m.avatarUrl || "",
         isLive: true,
@@ -39,8 +33,21 @@ async function fetchStripchatRooms(limit = 100) {
         tags: Array.isArray(m.tags) ? m.tags.slice(0, 5) : []
       }))
       .filter(r => r.image);
+  } catch { return []; }
+}
+
+async function fetchStripchatRooms(limit = 150) {
+  try {
+    const perCat = Math.ceil(limit / 4);
+    const [girls, men, couples, trans] = await Promise.all([
+      fetchStripchatCategory("girls", "female", perCat),
+      fetchStripchatCategory("men", "male", perCat),
+      fetchStripchatCategory("couples", "couples", perCat),
+      fetchStripchatCategory("trans", "trans", perCat)
+    ]);
+    return [...girls, ...men, ...couples, ...trans];
   } catch (err) {
-    console.warn("Stripchat Aggregators API error:", err.message);
+    console.warn("Stripchat multi-category error:", err.message);
     return fetchStripchatBasic(limit);
   }
 }
