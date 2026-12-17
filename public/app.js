@@ -66,8 +66,8 @@ function card(room) {
   const badges = document.createElement("div");
   badges.className = "badges";
   const span = document.createElement("span");
-  span.className = "badge platform " + (isStrip ? "stripchat" : isBonga ? "bongacams" : "chaturbate");
-  span.textContent = isStrip ? "Stripchat" : isBonga ? "BongaCams" : "Chaturbate";
+  span.className = "badge platform " + (isStrip ? "stripchat" : "chaturbate");
+  span.textContent = isStrip ? "Stripchat" : "Chaturbate";
   badges.append(span);
   const strong = document.createElement("strong");
   strong.textContent = room.displayName || "Live";

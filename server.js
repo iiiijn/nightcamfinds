@@ -380,7 +380,7 @@ async function rooms(req) {
   const startedAt=Date.now();
   latestFeedRefreshState.lastAttemptAt = new Date(startedAt).toISOString();
   const diagnosticsCollector={chaturbateRegions:[],bongacams:null,bongaRawFieldSchema:null};
-  const results=await Promise.allSettled([fetchChaturbateRooms(req,diagnosticsCollector),fetchBongaRooms(req,diagnosticsCollector),fetchStripchatRooms()]);
+  const results=await Promise.allSettled([fetchChaturbateRooms(req,diagnosticsCollector),Promise.resolve([]),fetchStripchatRooms()]);
   latestProviderDiagnosticsSnapshot=createProviderDiagnosticsSnapshot({refreshId:require("crypto").randomUUID(),refreshedAt:new Date().toISOString(),bongaRawFieldSchema:results[1].status==="fulfilled"?diagnosticsCollector.bongaRawFieldSchema:null,providerIngestion:{chaturbateRegions:results[0].status==="fulfilled"?diagnosticsCollector.chaturbateRegions:[],bongacams:results[1].status==="fulfilled"?diagnosticsCollector.bongacams:null}});
   const ch=results[0].status==="fulfilled"?results[0].value.rooms:[];
   const bc=results[1].status==="fulfilled"?results[1].value:[];
@@ -390,7 +390,7 @@ async function rooms(req) {
   if(results[0].status==="rejected")notices.push("Chaturbate regional feeds unavailable");
   else if(results[0].value.notice)notices.push(results[0].value.notice);
   if(results[1].status==="rejected"&&BONGA_ENABLED){console.warn("[bongacams-feed-unavailable]",results[1].reason&&results[1].reason.message?results[1].reason.message:"unknown feed error");notices.push("BongaCams feed unavailable");}
-  const combined=filterDisplayableRooms([...ch,...sc,...bc].map(normalized=>({normalized,rawText:""})));
+  const combined=filterDisplayableRooms([...ch,...sc].map(normalized=>({normalized,rawText:""})));
   const completedAt = Date.now();
   const providerHealth = { chaturbate: results[0].status === "fulfilled" ? "available" : "unavailable", stripchat: results[2].status === "fulfilled" ? "available" : "unavailable", bongacams: !BONGA_ENABLED ? "disabled" : results[1].status === "fulfilled" ? "available" : "unavailable" };
   const cacheable = results[0].status !== "rejected" && (!BONGA_ENABLED || results[1].status !== "rejected") && !notices.length;

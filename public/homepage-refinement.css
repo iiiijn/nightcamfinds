@@ -148,3 +148,12 @@ body.home-shell .card .subject,body.home-shell .card .meta>.btn,body.home-shell 
     align-self: center;
   }
 }
+
+.badge.platform.stripchat {
+  background: #3b82f6;
+  color: #fff;
+}
+.badge.platform.chaturbate {
+  background: #f59e0b;
+  color: #fff;
+}
