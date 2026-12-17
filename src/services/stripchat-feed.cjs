@@ -4,38 +4,44 @@ const KEY = "4d81f829e5d2b5b75582";
 const API = "https://go.whitetrafsa.com/app/models-ext/models";
 
 async function pull(tag, gender, limit) {
-  const url = `${API}?userId=${USER}&tag=${tag}&limit=${limit}`;
-  const res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` } });
-  if (!res.ok) return [];
-  const data = await res.json();
-  const models = Array.isArray(data.models) ? data.models : [];
-  return models
-    .filter(m => m.username && (m.status === "public" || m.status === "groupShow"))
-    .map(m => ({
-      id: "stripchat:" + m.username,
-      username: m.username,
-      displayName: m.username,
-      platform: "stripchat",
-      gender: gender,
-      viewerCount: Number(m.viewersCount) || 0,
-      image: m.snapshotUrl || m.popularSnapshotUrl || m.avatarUrl || "",
-      isLive: true,
-      isHd: !!m.broadcastHD,
-      country: (m.modelsCountry || "").toLowerCase(),
-      href: m.clickUrl || `https://go.whitetrafsa.com?userId=${USER}&path=/${m.username}`,
-      roomSubject: m.goalMessage || ""
-    }))
-    .filter(r => r.image);
+  try {
+    const url = `${API}?userId=${USER}&tag=${tag}&limit=${limit}`;
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` } });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const models = Array.isArray(data.models) ? data.models : [];
+    return models
+      .filter(m => m && m.username && (m.status === "public" || m.status === "groupShow"))
+      .slice(0, limit)
+      .map(m => ({
+        id: "stripchat:" + m.username,
+        username: m.username,
+        displayName: m.username,
+        platform: "stripchat",
+        gender,
+        viewerCount: Number(m.viewersCount) || 0,
+        image: m.snapshotUrl || m.popularSnapshotUrl || m.avatarUrl || "",
+        isLive: true,
+        isHd: !!m.broadcastHD,
+        country: String(m.modelsCountry || "").toLowerCase(),
+        href: m.clickUrl || `https://go.whitetrafsa.com?userId=${USER}&path=/${m.username}`,
+        roomSubject: m.goalMessage || ""
+      }))
+      .filter(r => r.image);
+  } catch {
+    return [];
+  }
 }
 
 async function fetchStripchatRooms() {
-  const results = await Promise.all([
-    pull("girls", "female", 50),
-    pull("men", "male", 30),
-    pull("couples", "couples", 30),
-    pull("trans", "trans", 30)
+  const [female, male, couples, trans] = await Promise.all([
+    pull("girls", "female", 40),
+    pull("men", "male", 25),
+    pull("couples", "couples", 25),
+    pull("trans", "trans", 25)
   ]);
-  return results.flat();
+  const all = [...female, ...male, ...couples, ...trans];
+  return all;
 }
 
 module.exports = { fetchStripchatRooms };

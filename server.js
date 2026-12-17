@@ -380,7 +380,7 @@ async function rooms(req) {
   const startedAt=Date.now();
   latestFeedRefreshState.lastAttemptAt = new Date(startedAt).toISOString();
   const diagnosticsCollector={chaturbateRegions:[],bongacams:null,bongaRawFieldSchema:null};
-  const results=await Promise.allSettled([fetchChaturbateRooms(req,diagnosticsCollector),fetchBongaRooms(req,diagnosticsCollector),fetchStripchatRooms(40)]);
+  const results=await Promise.allSettled([fetchChaturbateRooms(req,diagnosticsCollector),fetchBongaRooms(req,diagnosticsCollector),fetchStripchatRooms()]);
   latestProviderDiagnosticsSnapshot=createProviderDiagnosticsSnapshot({refreshId:require("crypto").randomUUID(),refreshedAt:new Date().toISOString(),bongaRawFieldSchema:results[1].status==="fulfilled"?diagnosticsCollector.bongaRawFieldSchema:null,providerIngestion:{chaturbateRegions:results[0].status==="fulfilled"?diagnosticsCollector.chaturbateRegions:[],bongacams:results[1].status==="fulfilled"?diagnosticsCollector.bongacams:null}});
   const ch=results[0].status==="fulfilled"?results[0].value.rooms:[];
   const bc=results[1].status==="fulfilled"?results[1].value:[];
