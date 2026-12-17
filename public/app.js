@@ -99,7 +99,7 @@ function pickHomeRooms(rooms, gender) {
   const cb = matches.filter(r => r.platform === "chaturbate");
   const strip = matches.filter(r => r.platform === "stripchat");
   const out = [];
-  const pairs = Math.min(cb.length, strip.length, 10);
+  const pairs = Math.min(cb.length, strip.length, 18);
   for (let i = 0; i < pairs; i++) {
     out.push(cb[i]);
     out.push(strip[i]);
