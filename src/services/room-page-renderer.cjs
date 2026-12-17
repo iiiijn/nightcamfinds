@@ -38,6 +38,7 @@ function safeImage(value) {
 
 function card(room, category = "all", pagePath = "/") {
   const isBonga = room.platform === "bongacams";
+  const isStrip = room.platform === "stripchat";
   const redirect = isBonga ? "/bgo/" : "/go/";
   const placement = pagePath === "/" ? "home" : category === "all" ? "live" : category;
   const params = new URLSearchParams({
@@ -54,7 +55,7 @@ function card(room, category = "all", pagePath = "/") {
   const href = redirect + encodeURIComponent(room.id) + "?" + params.toString();
   const image = safeImage(room.image);
   const badges = [
-    [isBonga ? "BongaCams" : "Chaturbate", isBonga ? "platform bongacams" : "platform chaturbate"],
+    [isStrip ? "Stripchat" : isBonga ? "BongaCams" : "Chaturbate", isStrip ? "platform stripchat" : isBonga ? "platform bongacams" : "platform chaturbate"],
     ["Live", "live"],
     room.isHd ? ["HD", ""] : null,
     room.isNew ? ["New", ""] : null,
@@ -64,7 +65,7 @@ function card(room, category = "all", pagePath = "/") {
   const tag = "a";
   const linkAttrs = ` href="${escapeHtml(href)}" aria-label="${escapeHtml(`Open ${room.displayName || room.username} live room on ${isBonga ? "BongaCams" : "Chaturbate"}`)}" rel="sponsored nofollow noopener"`;
   const cardClass = "card";
-  const platformLabel = isBonga ? "BongaCams" : "Chaturbate";
+  const platformLabel = isStrip ? "Stripchat" : isBonga ? "BongaCams" : "Chaturbate";
   const action = `Open live room on ${platformLabel}`;
   return `<${tag} class="${cardClass}"${linkAttrs}>${image ? `<img class="thumb" src="${escapeHtml(image)}" alt="${escapeHtml(room.displayName || room.username)} live room preview" loading="lazy" decoding="async">` : '<div class="thumb" aria-hidden="true"></div>'}<div class="meta"><div class="badges">${badges}</div><strong>${escapeHtml(room.displayName || room.username)}</strong><p class="muted subject">${escapeHtml(room.roomSubject || "Live room")}</p><span class="btn">${action}</span></div></${tag}>`;
 }

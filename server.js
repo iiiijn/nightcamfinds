@@ -819,7 +819,10 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
   };
   const category = Object.hasOwn(pageCopy, routeKey) ? routeKey : "all";
   let list = feed.rooms.slice();
-  if(["female","male","trans","couples"].includes(category)) list=list.filter(room=>room.gender===category);
+  if(["female","male","trans","couples"].includes(category)) {
+    list=list.filter(room=>room.gender===category);
+    list=list.filter(room=>room.platform==="chaturbate"||room.platform==="stripchat");
+  }
   if(category==="hd") list=list.filter(room=>room.isHd);
   if(category==="new") list=list.filter(room=>room.isNew);
   if(forced) list=list.filter(room=>room.country===forced[1]);
