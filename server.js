@@ -384,7 +384,8 @@ async function rooms(req) {
   latestProviderDiagnosticsSnapshot=createProviderDiagnosticsSnapshot({refreshId:require("crypto").randomUUID(),refreshedAt:new Date().toISOString(),bongaRawFieldSchema:results[1].status==="fulfilled"?diagnosticsCollector.bongaRawFieldSchema:null,providerIngestion:{chaturbateRegions:results[0].status==="fulfilled"?diagnosticsCollector.chaturbateRegions:[],bongacams:results[1].status==="fulfilled"?diagnosticsCollector.bongacams:null}});
   const ch=results[0].status==="fulfilled"?results[0].value.rooms:[];
   const bc=results[1].status==="fulfilled"?results[1].value:[];
-  const sc=results[2].status==="fulfilled"?results[2].value:[];
+  const scRaw=results[2].status==="fulfilled"?results[2].value:[];
+  const sc=scRaw.map(r=>({...r, gender: r.gender||"female"}));
   const notices=[];
   if(results[0].status==="rejected")notices.push("Chaturbate regional feeds unavailable");
   else if(results[0].value.notice)notices.push(results[0].value.notice);
