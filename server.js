@@ -530,7 +530,10 @@ const server=http.createServer(async(req,res)=>{
   const regionFor=room=>getDiscoveryRegion({country:room.country,partnerRegion:room.partnerRegion,apiRegion:room.apiRegion});
   const languagesFor=room=>String(room.languages||"").split(/[,;|]/).map(value=>value.trim()).filter(Boolean);
   let list=feed.rooms.slice();
-  if(["female","male","trans","couples"].includes(category))list=list.filter(r=>r.gender===category);
+  if(["female","male","trans","couples"].includes(category)){
+    list=list.filter(r=>r.gender===category);
+    list=list.filter(r=>r.platform==="chaturbate"||r.platform==="stripchat");
+  }
   if(category==="hd")list=list.filter(r=>r.isHd);
   if(category==="new")list=list.filter(r=>r.isNew);
   if(country)list=list.filter(r=>r.country===country);
