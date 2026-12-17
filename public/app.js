@@ -155,3 +155,26 @@ async function loadHome() {
 }
 
 if (location.pathname === "/" || location.pathname === "") loadHome();
+const catMatch = location.pathname.match(/^\/(female|male|couples|trans)\/?$/);
+if (catMatch) {
+  const gender = catMatch[1];
+  const grid = document.querySelector("#grid");
+  if (grid) {
+    fetch("/api/rooms?limit=100&live=1&category=" + gender)
+      .then(r => r.json())
+      .then(data => {
+        const rooms = (data.rooms || []).filter(r => r.platform === "chaturbate" || r.platform === "stripchat");
+        const cb = rooms.filter(r => r.platform === "chaturbate");
+        const strip = rooms.filter(r => r.platform === "stripchat");
+        const out = [];
+        const max = Math.max(cb.length, strip.length);
+        for (let i = 0; i < max && out.length < 40; i++) {
+          if (cb[i]) out.push(cb[i]);
+          if (strip[i]) out.push(strip[i]);
+        }
+        grid.innerHTML = "";
+        out.forEach(r => grid.append(card(r)));
+      })
+      .catch(() => {});
+  }
+}
