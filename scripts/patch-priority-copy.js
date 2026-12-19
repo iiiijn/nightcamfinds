@@ -16,7 +16,11 @@ const replacements = [
   ["Couples Live Cams Online | Chaturbate & BongaCams | NightCamFinds", "Couples Live Cams Online | Chaturbate & Stripchat | NightCamFinds"],
   ["Trans Live Cams Online | Chaturbate & BongaCams | NightCamFinds", "Trans Live Cams Online | Chaturbate & Stripchat | NightCamFinds"],
   ["Browse Chaturbate and BongaCams rooms by country.", "Browse Chaturbate and Stripchat rooms by country (mixed evenly)."],
-  ["Live Cams by Country | Chaturbate & BongaCams | NightCamFinds", "Live Cams by Country | Chaturbate & Stripchat | NightCamFinds"]
+  ["Live Cams by Country | Chaturbate & BongaCams | NightCamFinds", "Live Cams by Country | Chaturbate & Stripchat | NightCamFinds"],
+  ["Female rooms on this page are mixed from Chaturbate and BongaCams so neither platform crowds out the other.", "Female rooms on this page are mixed evenly from Chaturbate and Stripchat so both platforms are equally represented."],
+  ["Browse female live cam rooms from Chaturbate and BongaCams.", "Browse female live cam rooms from Chaturbate and Stripchat (mixed evenly)."],
+  ["Find male live webcam rooms from Chaturbate and BongaCams.", "Find male live webcam rooms from Chaturbate and Stripchat (mixed evenly)."],
+  ["Browse couples live cam rooms from Chaturbate and BongaCams.", "Browse couples live cam rooms from Chaturbate and Stripchat (mixed evenly)."]
 ];
 
 let changed = false;
