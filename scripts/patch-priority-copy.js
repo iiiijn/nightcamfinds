@@ -20,7 +20,10 @@ const replacements = [
   ["Female rooms on this page are mixed from Chaturbate and BongaCams so neither platform crowds out the other.", "Female rooms on this page are mixed evenly from Chaturbate and Stripchat so both platforms are equally represented."],
   ["Browse female live cam rooms from Chaturbate and BongaCams.", "Browse female live cam rooms from Chaturbate and Stripchat (mixed evenly)."],
   ["Find male live webcam rooms from Chaturbate and BongaCams.", "Find male live webcam rooms from Chaturbate and Stripchat (mixed evenly)."],
-  ["Browse couples live cam rooms from Chaturbate and BongaCams.", "Browse couples live cam rooms from Chaturbate and Stripchat (mixed evenly)."]
+  ["Browse couples live cam rooms from Chaturbate and BongaCams.", "Browse couples live cam rooms from Chaturbate and Stripchat (mixed evenly)."],
+  ["Use the male live webcam directory to compare public rooms categorized as male by Chaturbate and BongaCams feeds.", "Use the male live webcam directory to compare public rooms from Chaturbate and Stripchat (mixed evenly)."],
+  ["Explore public rooms categorized as trans by partner feeds.", "Explore public trans rooms from Chaturbate and Stripchat (mixed evenly)."],
+  ["Trans rooms include trans women, trans men and non-binary performers as categorised by each platform.", "Trans rooms are mixed evenly from Chaturbate and Stripchat and include trans women, trans men and non-binary performers as categorised by each platform."]
 ];
 
 let changed = false;
