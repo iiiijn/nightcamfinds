@@ -8,6 +8,7 @@ const enterBtn = document.querySelector("#enter");
 const ageConfirm = document.querySelector("#age-confirm");
 
 const TIER1 = new Set(["US", "GB", "CA", "AU", "DE", "NL", "FR", "IE", "NZ", "CH", "SE", "NO"]);
+const TIER1_ORDER = ["US", "GB", "CA", "AU", "DE", "NL", "FR", "IE", "NZ", "CH", "SE", "NO"];
 
 let ageAccepted = false;
 try { ageAccepted = localStorage.getItem("ncf18") === "1"; } catch (_) {}
@@ -119,7 +120,6 @@ function pickHomeRooms(rooms, gender) {
     if (cb[i]) out.push(cb[i]);
     if (strip[i]) out.push(strip[i]);
   }
-  // If one platform is thin, still show the other
   if (out.length < 8) {
     for (const r of prioritized) {
       if (!out.includes(r)) out.push(r);
@@ -175,12 +175,18 @@ function applyPlatformMix(rooms, platform) {
   return out;
 }
 
-function populateSelect(select, items, emptyLabel) {
+function populateSelect(select, items, emptyLabel, prioritizeTier1 = false) {
   if (!select || !Array.isArray(items)) return;
   const current = select.value;
   select.innerHTML = `<option value="">${emptyLabel}</option>`;
-  for (const item of items) {
-    if (!item) continue;
+  let list = items.filter(Boolean);
+  if (prioritizeTier1) {
+    const codes = list.map(i => String(typeof i === "string" ? i : (i.code || i)).toUpperCase());
+    const tier1 = TIER1_ORDER.filter(c => codes.includes(c));
+    const rest = list.filter(i => !TIER1.has(String(typeof i === "string" ? i : (i.code || i)).toUpperCase()));
+    list = [...tier1, ...rest];
+  }
+  for (const item of list) {
     const opt = document.createElement("option");
     const value = typeof item === "string" ? item : (item.code || item);
     const label = typeof item === "string" ? item : (item.name || item.code || item);
@@ -220,7 +226,7 @@ async function loadHome() {
     const res = await fetch("/api/rooms?limit=500&sort=recommended&live=1");
     const data = await res.json();
     if (data.regions) populateSelect(regionSelect, data.regions, "All regions");
-    if (data.countries) populateSelect(countrySelect, data.countries, "All countries");
+    if (data.countries) populateSelect(countrySelect, data.countries, "All countries", true);
     if (data.languages) populateSelect(languageSelect, data.languages, "All languages");
     applyQueryFilter();
     let rooms = Array.isArray(data.rooms) ? data.rooms : [];
@@ -231,7 +237,7 @@ async function loadHome() {
         const res2 = await fetch("/api/rooms?limit=500&sort=viewers&live=1");
         const data2 = await res2.json();
         if (data2.regions) populateSelect(regionSelect, data2.regions, "All regions");
-        if (data2.countries) populateSelect(countrySelect, data2.countries, "All countries");
+        if (data2.countries) populateSelect(countrySelect, data2.countries, "All countries", true);
         if (data2.languages) populateSelect(languageSelect, data2.languages, "All languages");
         const more = Array.isArray(data2.rooms) ? data2.rooms : [];
         const seen = new Set(rooms.map(r => r.id));
@@ -303,7 +309,7 @@ if (catMatch || countryMatch) {
       .then(r => r.json())
       .then(data => {
         if (data.regions) populateSelect(regionSelect, data.regions, "All regions");
-        if (data.countries) populateSelect(countrySelect, data.countries, "All countries");
+        if (data.countries) populateSelect(countrySelect, data.countries, "All countries", true);
         if (data.languages) populateSelect(languageSelect, data.languages, "All languages");
         applyQueryFilter();
         let rooms = (data.rooms || []).filter(r => r.platform === "chaturbate" || r.platform === "stripchat");
