@@ -2,6 +2,7 @@ const notice = document.querySelector("#notice");
 const gate = document.querySelector("#gate");
 const countEl = document.querySelector("#result-count");
 const countrySelect = document.querySelector("#country");
+const languageSelect = document.querySelector("#language");
 const regionSelect = document.querySelector("#region");
 const enterBtn = document.querySelector("#enter");
 const ageConfirm = document.querySelector("#age-confirm");
@@ -148,18 +149,30 @@ function applyPlatformMix(rooms, platform) {
   return out;
 }
 
-function populateRegions(regions) {
-  if (!regionSelect || !Array.isArray(regions)) return;
-  const current = regionSelect.value;
-  regionSelect.innerHTML = "<option value=\"\">All regions</option>";
-  for (const r of regions) {
-    if (!r) continue;
+function populateSelect(select, items, emptyLabel) {
+  if (!select || !Array.isArray(items)) return;
+  const current = select.value;
+  select.innerHTML = `<option value="">${emptyLabel}</option>`;
+  for (const item of items) {
+    if (!item) continue;
     const opt = document.createElement("option");
-    opt.value = r;
-    opt.textContent = r;
-    regionSelect.append(opt);
+    const value = typeof item === "string" ? item : (item.code || item);
+    const label = typeof item === "string" ? item : (item.name || item.code || item);
+    opt.value = value;
+    opt.textContent = label;
+    select.append(opt);
   }
-  if (current && regions.includes(current)) regionSelect.value = current;
+  if (current) select.value = current;
+}
+
+function applyQueryFilter() {
+  const params = new URLSearchParams(location.search);
+  const country = params.get("country");
+  const language = params.get("language");
+  const region = params.get("region");
+  if (countrySelect && country) countrySelect.value = country;
+  if (languageSelect && language) languageSelect.value = language;
+  if (regionSelect && region) regionSelect.value = region;
 }
 
 async function loadHome() {
@@ -170,7 +183,10 @@ async function loadHome() {
   try {
     const res = await fetch("/api/rooms?limit=500&sort=recommended&live=1");
     const data = await res.json();
-    if (data.regions) populateRegions(data.regions);
+    if (data.regions) populateSelect(regionSelect, data.regions, "All regions");
+    if (data.countries) populateSelect(countrySelect, data.countries, "All countries");
+    if (data.languages) populateSelect(languageSelect, data.languages, "All languages");
+    applyQueryFilter();
     let rooms = Array.isArray(data.rooms) ? data.rooms : [];
     const hasMale = rooms.some(r => matchesGender(r, "male"));
     const hasTrans = rooms.some(r => matchesGender(r, "trans"));
@@ -178,13 +194,22 @@ async function loadHome() {
       try {
         const res2 = await fetch("/api/rooms?limit=500&sort=viewers&live=1");
         const data2 = await res2.json();
-        if (data2.regions) populateRegions(data2.regions);
+        if (data2.regions) populateSelect(regionSelect, data2.regions, "All regions");
+        if (data2.countries) populateSelect(countrySelect, data2.countries, "All countries");
+        if (data2.languages) populateSelect(languageSelect, data2.languages, "All languages");
         const more = Array.isArray(data2.rooms) ? data2.rooms : [];
         const seen = new Set(rooms.map(r => r.id));
         for (const r of more) if (!seen.has(r.id)) rooms.push(r);
       } catch (_) {}
     }
-    const liveRooms = rooms.filter(r => isLive(r) && isSafe(r));
+    const params = new URLSearchParams(location.search);
+    const country = params.get("country");
+    const language = params.get("language");
+    const region = params.get("region");
+    let liveRooms = rooms.filter(r => isLive(r) && isSafe(r));
+    if (country) liveRooms = liveRooms.filter(r => (r.country || "").toUpperCase() === country.toUpperCase());
+    if (language) liveRooms = liveRooms.filter(r => Array.isArray(r.languages) && r.languages.includes(language));
+    if (region) liveRooms = liveRooms.filter(r => (r.region || "") === region);
     const cats = [
       { key: "female", title: "Top female" },
       { key: "male", title: "Top male" },
@@ -210,15 +235,16 @@ async function loadHome() {
   }
 }
 
-if (regionSelect) {
-  regionSelect.addEventListener("change", () => {
-    const val = regionSelect.value;
-    const url = new URL(location.href);
-    if (val) url.searchParams.set("region", val);
-    else url.searchParams.delete("region");
-    location.href = url.toString();
-  });
+function setFilter(key, value) {
+  const url = new URL(location.href);
+  if (value) url.searchParams.set(key, value);
+  else url.searchParams.delete(key);
+  location.href = url.toString();
 }
+
+if (countrySelect) countrySelect.addEventListener("change", () => setFilter("country", countrySelect.value));
+if (languageSelect) languageSelect.addEventListener("change", () => setFilter("language", languageSelect.value));
+if (regionSelect) regionSelect.addEventListener("change", () => setFilter("region", regionSelect.value));
 
 if (location.pathname === "/" || location.pathname === "") loadHome();
 
@@ -235,13 +261,21 @@ if (catMatch || countryMatch) {
     fetch(url)
       .then(r => r.json())
       .then(data => {
-        if (data.regions) populateRegions(data.regions);
+        if (data.regions) populateSelect(regionSelect, data.regions, "All regions");
+        if (data.countries) populateSelect(countrySelect, data.countries, "All countries");
+        if (data.languages) populateSelect(languageSelect, data.languages, "All languages");
+        applyQueryFilter();
         let rooms = (data.rooms || []).filter(r => r.platform === "chaturbate" || r.platform === "stripchat");
         if (countryMatch) {
           const iso = location.pathname.split("/")[2].toUpperCase();
           rooms = rooms.filter(r => (r.country || "").toUpperCase() === iso);
         }
-        const region = new URLSearchParams(location.search).get("region");
+        const params = new URLSearchParams(location.search);
+        const country = params.get("country");
+        const language = params.get("language");
+        const region = params.get("region");
+        if (country) rooms = rooms.filter(r => (r.country || "").toUpperCase() === country.toUpperCase());
+        if (language) rooms = rooms.filter(r => Array.isArray(r.languages) && r.languages.includes(language));
         if (region) rooms = rooms.filter(r => (r.region || "") === region);
         const out = applyPlatformMix(rooms, platform);
         grid.innerHTML = "";
