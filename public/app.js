@@ -98,20 +98,35 @@ function matchesGender(room, gender) {
   return g === gender;
 }
 
+function roomCountry(room) {
+  return String(room.country || "").toUpperCase();
+}
+
+function roomRegion(room) {
+  return String(room.region || "").trim();
+}
+
 function pickHomeRooms(rooms, gender) {
   const matches = rooms.filter(r => isLive(r) && isSafe(r) && matchesGender(r, gender));
-  const tier1 = matches.filter(r => TIER1.has((r.country || "").toUpperCase()));
-  const rest = matches.filter(r => !TIER1.has((r.country || "").toUpperCase()));
+  const tier1 = matches.filter(r => TIER1.has(roomCountry(r)));
+  const rest = matches.filter(r => !TIER1.has(roomCountry(r)));
   const prioritized = [...tier1, ...rest];
   const cb = prioritized.filter(r => r.platform === "chaturbate");
   const strip = prioritized.filter(r => r.platform === "stripchat");
   const out = [];
   const pairs = Math.min(cb.length, strip.length, 18);
   for (let i = 0; i < pairs; i++) {
-    out.push(cb[i]);
-    out.push(strip[i]);
+    if (cb[i]) out.push(cb[i]);
+    if (strip[i]) out.push(strip[i]);
   }
-  return out;
+  // If one platform is thin, still show the other
+  if (out.length < 8) {
+    for (const r of prioritized) {
+      if (!out.includes(r)) out.push(r);
+      if (out.length >= 16) break;
+    }
+  }
+  return out.slice(0, 24);
 }
 
 function getPlatformFilter() {
@@ -151,6 +166,12 @@ function applyPlatformMix(rooms, platform) {
     if (cb[i]) out.push(cb[i]);
     if (strip[i]) out.push(strip[i]);
   }
+  if (out.length < 12) {
+    for (const r of rooms) {
+      if (!out.includes(r)) out.push(r);
+      if (out.length >= 24) break;
+    }
+  }
   return out;
 }
 
@@ -178,6 +199,16 @@ function applyQueryFilter() {
   if (countrySelect && country) countrySelect.value = country;
   if (languageSelect && language) languageSelect.value = language;
   if (regionSelect && region) regionSelect.value = region;
+}
+
+function matchesFilters(room, country, language, region) {
+  if (country && roomCountry(room) !== country.toUpperCase()) return false;
+  if (language) {
+    const langs = Array.isArray(room.languages) ? room.languages.map(l => String(l).toLowerCase()) : [];
+    if (!langs.includes(String(language).toLowerCase())) return false;
+  }
+  if (region && roomRegion(room) && roomRegion(room) !== region) return false;
+  return true;
 }
 
 async function loadHome() {
@@ -211,19 +242,18 @@ async function loadHome() {
     const country = params.get("country");
     const language = params.get("language");
     const region = params.get("region");
-    let liveRooms = rooms.filter(r => isLive(r) && isSafe(r));
-    if (country) liveRooms = liveRooms.filter(r => (r.country || "").toUpperCase() === country.toUpperCase());
-    if (language) liveRooms = liveRooms.filter(r => Array.isArray(r.languages) && r.languages.includes(language));
-    if (region) liveRooms = liveRooms.filter(r => (r.region || "") === region);
+    let liveRooms = rooms.filter(r => isLive(r) && isSafe(r) && matchesFilters(r, country, language, region));
     const cats = [
       { key: "female", title: "Top female" },
       { key: "male", title: "Top male" },
       { key: "couples", title: "Top couples" },
       { key: "trans", title: "Top trans" }
     ];
+    let shown = 0;
     for (const c of cats) {
       const selected = pickHomeRooms(liveRooms, c.key);
       if (!selected.length) continue;
+      shown += selected.length;
       const section = document.createElement("div");
       section.className = "home-group";
       const h2 = document.createElement("h2");
@@ -234,7 +264,13 @@ async function loadHome() {
       section.append(h2, g);
       if (rows) rows.append(section);
     }
-    if (countEl) countEl.textContent = liveRooms.length + " live rooms";
+    if (countEl) countEl.textContent = (shown || liveRooms.length) + " live rooms";
+    if (!shown && liveRooms.length) {
+      const g = document.createElement("div");
+      g.className = "grid";
+      liveRooms.slice(0, 24).forEach(r => g.append(card(r)));
+      if (grid) grid.append(g);
+    }
   } catch (e) {
     if (notice) { notice.hidden = false; notice.textContent = "Live rooms are temporarily unavailable."; }
   }
@@ -273,15 +309,13 @@ if (catMatch || countryMatch) {
         let rooms = (data.rooms || []).filter(r => r.platform === "chaturbate" || r.platform === "stripchat");
         if (countryMatch) {
           const iso = location.pathname.split("/")[2].toUpperCase();
-          rooms = rooms.filter(r => (r.country || "").toUpperCase() === iso);
+          rooms = rooms.filter(r => roomCountry(r) === iso);
         }
         const params = new URLSearchParams(location.search);
         const country = params.get("country");
         const language = params.get("language");
         const region = params.get("region");
-        if (country) rooms = rooms.filter(r => (r.country || "").toUpperCase() === country.toUpperCase());
-        if (language) rooms = rooms.filter(r => Array.isArray(r.languages) && r.languages.includes(language));
-        if (region) rooms = rooms.filter(r => (r.region || "") === region);
+        rooms = rooms.filter(r => matchesFilters(r, country, language, region));
         const out = applyPlatformMix(rooms, platform);
         grid.innerHTML = "";
         out.forEach(r => grid.append(card(r)));
