@@ -34,11 +34,12 @@ async function pull(tag, gender, limit) {
 }
 
 async function fetchStripchatRooms() {
+  // High limits so Stripchat volume matches Chaturbate and both can dominate with 50/50 interleave
   const [female, male, couples, trans] = await Promise.all([
-    pull("girls", "female", 35),
-    pull("men", "male", 40),
-    pull("couples", "couples", 25),
-    pull("trans", "trans", 40)
+    pull("girls", "female", 250),
+    pull("men", "male", 150),
+    pull("couples", "couples", 100),
+    pull("trans", "trans", 120)
   ]);
   const all = [...female, ...male, ...couples, ...trans];
   return all;
