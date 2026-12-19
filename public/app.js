@@ -107,6 +107,33 @@ function pickHomeRooms(rooms, gender) {
   return out;
 }
 
+function getPlatformFilter() {
+  const params = new URLSearchParams(location.search);
+  const p = (params.get("platform") || "all").toLowerCase();
+  return ["all", "chaturbate", "stripchat"].includes(p) ? p : "all";
+}
+
+function addPlatformFilters(container) {
+  const current = getPlatformFilter();
+  const wrap = document.createElement("div");
+  wrap.className = "platform-filters";
+  wrap.style.cssText = "display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap;justify-content:center;";
+  const filters = [
+    { id: "all", label: "All" },
+    { id: "chaturbate", label: "Chaturbate" },
+    { id: "stripchat", label: "Stripchat" }
+  ];
+  for (const f of filters) {
+    const a = document.createElement("a");
+    a.href = location.pathname + (f.id === "all" ? "" : "?platform=" + f.id);
+    a.textContent = f.label;
+    a.style.cssText = "padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid #e5e7eb;" +
+      (current === f.id ? "background:#ff5c8a;color:#fff;border-color:#ff5c8a;" : "background:#fff;color:#374151;");
+    wrap.append(a);
+  }
+  container.parentNode.insertBefore(wrap, container);
+}
+
 async function loadHome() {
   const rows = document.querySelector("#category-rows");
   const grid = document.querySelector("#grid");
@@ -116,7 +143,6 @@ async function loadHome() {
     const res = await fetch("/api/rooms?limit=500&sort=recommended&live=1");
     const data = await res.json();
     let rooms = Array.isArray(data.rooms) ? data.rooms : [];
-    // If male or trans are missing, try a second fetch with different sorting
     const hasMale = rooms.some(r => matchesGender(r, "male"));
     const hasTrans = rooms.some(r => matchesGender(r, "trans"));
     if (!hasMale || !hasTrans) {
@@ -160,20 +186,27 @@ if (catMatch) {
   const gender = catMatch[1];
   const grid = document.querySelector("#grid");
   if (grid) {
-    fetch("/api/rooms?limit=100&live=1&category=" + gender)
+    addPlatformFilters(grid);
+    const platform = getPlatformFilter();
+    fetch("/api/rooms?limit=200&live=1&category=" + gender)
       .then(r => r.json())
       .then(data => {
-        const rooms = (data.rooms || []).filter(r => r.platform === "chaturbate" || r.platform === "stripchat");
-        const cb = rooms.filter(r => r.platform === "chaturbate");
-        const strip = rooms.filter(r => r.platform === "stripchat");
-        const out = [];
-        const max = Math.max(cb.length, strip.length);
-        for (let i = 0; i < max && out.length < 40; i++) {
-          if (cb[i]) out.push(cb[i]);
-          if (strip[i]) out.push(strip[i]);
+        let rooms = (data.rooms || []).filter(r => r.platform === "chaturbate" || r.platform === "stripchat");
+        if (platform !== "all") rooms = rooms.filter(r => r.platform === platform);
+        let out = rooms;
+        if (platform === "all") {
+          const cb = rooms.filter(r => r.platform === "chaturbate");
+          const strip = rooms.filter(r => r.platform === "stripchat");
+          out = [];
+          const max = Math.max(cb.length, strip.length);
+          for (let i = 0; i < max && out.length < 60; i++) {
+            if (cb[i]) out.push(cb[i]);
+            if (strip[i]) out.push(strip[i]);
+          }
         }
         grid.innerHTML = "";
         out.forEach(r => grid.append(card(r)));
+        if (countEl) countEl.textContent = out.length + " live rooms";
       })
       .catch(() => {});
   }
