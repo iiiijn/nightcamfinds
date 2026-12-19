@@ -2,6 +2,7 @@ const notice = document.querySelector("#notice");
 const gate = document.querySelector("#gate");
 const countEl = document.querySelector("#result-count");
 const countrySelect = document.querySelector("#country");
+const regionSelect = document.querySelector("#region");
 const enterBtn = document.querySelector("#enter");
 const ageConfirm = document.querySelector("#age-confirm");
 
@@ -147,6 +148,20 @@ function applyPlatformMix(rooms, platform) {
   return out;
 }
 
+function populateRegions(regions) {
+  if (!regionSelect || !Array.isArray(regions)) return;
+  const current = regionSelect.value;
+  regionSelect.innerHTML = "<option value=\"\">All regions</option>";
+  for (const r of regions) {
+    if (!r) continue;
+    const opt = document.createElement("option");
+    opt.value = r;
+    opt.textContent = r;
+    regionSelect.append(opt);
+  }
+  if (current && regions.includes(current)) regionSelect.value = current;
+}
+
 async function loadHome() {
   const rows = document.querySelector("#category-rows");
   const grid = document.querySelector("#grid");
@@ -155,6 +170,7 @@ async function loadHome() {
   try {
     const res = await fetch("/api/rooms?limit=500&sort=recommended&live=1");
     const data = await res.json();
+    if (data.regions) populateRegions(data.regions);
     let rooms = Array.isArray(data.rooms) ? data.rooms : [];
     const hasMale = rooms.some(r => matchesGender(r, "male"));
     const hasTrans = rooms.some(r => matchesGender(r, "trans"));
@@ -162,6 +178,7 @@ async function loadHome() {
       try {
         const res2 = await fetch("/api/rooms?limit=500&sort=viewers&live=1");
         const data2 = await res2.json();
+        if (data2.regions) populateRegions(data2.regions);
         const more = Array.isArray(data2.rooms) ? data2.rooms : [];
         const seen = new Set(rooms.map(r => r.id));
         for (const r of more) if (!seen.has(r.id)) rooms.push(r);
@@ -193,6 +210,16 @@ async function loadHome() {
   }
 }
 
+if (regionSelect) {
+  regionSelect.addEventListener("change", () => {
+    const val = regionSelect.value;
+    const url = new URL(location.href);
+    if (val) url.searchParams.set("region", val);
+    else url.searchParams.delete("region");
+    location.href = url.toString();
+  });
+}
+
 if (location.pathname === "/" || location.pathname === "") loadHome();
 
 const catMatch = location.pathname.match(/^\/(female|male|couples|trans)\/?$/);
@@ -208,11 +235,14 @@ if (catMatch || countryMatch) {
     fetch(url)
       .then(r => r.json())
       .then(data => {
+        if (data.regions) populateRegions(data.regions);
         let rooms = (data.rooms || []).filter(r => r.platform === "chaturbate" || r.platform === "stripchat");
         if (countryMatch) {
           const iso = location.pathname.split("/")[2].toUpperCase();
           rooms = rooms.filter(r => (r.country || "").toUpperCase() === iso);
         }
+        const region = new URLSearchParams(location.search).get("region");
+        if (region) rooms = rooms.filter(r => (r.region || "") === region);
         const out = applyPlatformMix(rooms, platform);
         grid.innerHTML = "";
         out.forEach(r => grid.append(card(r)));
