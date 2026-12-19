@@ -7,6 +7,8 @@ const regionSelect = document.querySelector("#region");
 const enterBtn = document.querySelector("#enter");
 const ageConfirm = document.querySelector("#age-confirm");
 
+const TIER1 = new Set(["US", "GB", "CA", "AU", "DE", "NL", "FR", "IE", "NZ", "CH", "SE", "NO"]);
+
 let ageAccepted = false;
 try { ageAccepted = localStorage.getItem("ncf18") === "1"; } catch (_) {}
 if (ageAccepted && gate) gate.hidden = true;
@@ -98,8 +100,11 @@ function matchesGender(room, gender) {
 
 function pickHomeRooms(rooms, gender) {
   const matches = rooms.filter(r => isLive(r) && isSafe(r) && matchesGender(r, gender));
-  const cb = matches.filter(r => r.platform === "chaturbate");
-  const strip = matches.filter(r => r.platform === "stripchat");
+  const tier1 = matches.filter(r => TIER1.has((r.country || "").toUpperCase()));
+  const rest = matches.filter(r => !TIER1.has((r.country || "").toUpperCase()));
+  const prioritized = [...tier1, ...rest];
+  const cb = prioritized.filter(r => r.platform === "chaturbate");
+  const strip = prioritized.filter(r => r.platform === "stripchat");
   const out = [];
   const pairs = Math.min(cb.length, strip.length, 18);
   for (let i = 0; i < pairs; i++) {
