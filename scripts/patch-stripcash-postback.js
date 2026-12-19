@@ -17,7 +17,7 @@ if (source.includes("/postback/stripcash")) {
 const postbackHandler = `
   // Stripcash / WhiteTraff postback
   if (pathname === "/postback/stripcash" || pathname === "/postback/stripchat") {
-    const clickId = url.searchParams.get("click_id") || url.searchParams.get("clickid") || url.searchParams.get("subid") || url.searchParams.get("sid") || "";
+    const clickId = url.searchParams.get("click_id") || url.searchParams.get("clickid") || url.searchParams.get("subid") || url.searchParams.get("sid") || url.searchParams.get("memberId") || url.searchParams.get("member_id") || "";
     const payout = url.searchParams.get("payout") || url.searchParams.get("amount") || "";
     const type = url.searchParams.get("type") || url.searchParams.get("event") || "conversion";
     const country = url.searchParams.get("country") || "";
@@ -34,7 +34,6 @@ const postbackHandler = `
   }
 `;
 
-// Try several possible insertion points
 const markers = [
   "const server=http.createServer(async(req,res)=>{",
   "const server = http.createServer(async (req, res) => {",
@@ -52,7 +51,6 @@ for (const marker of markers) {
 }
 
 if (!inserted) {
-  // Fallback: append a note and exit cleanly so deploy does not fail
   console.log("Could not find server creation marker — postback not inserted, but continuing");
   process.exit(0);
 }
