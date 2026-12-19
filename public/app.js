@@ -134,6 +134,19 @@ function addPlatformFilters(container) {
   container.parentNode.insertBefore(wrap, container);
 }
 
+function applyPlatformMix(rooms, platform) {
+  if (platform !== "all") return rooms.filter(r => r.platform === platform);
+  const cb = rooms.filter(r => r.platform === "chaturbate");
+  const strip = rooms.filter(r => r.platform === "stripchat");
+  const out = [];
+  const max = Math.max(cb.length, strip.length);
+  for (let i = 0; i < max && out.length < 60; i++) {
+    if (cb[i]) out.push(cb[i]);
+    if (strip[i]) out.push(strip[i]);
+  }
+  return out;
+}
+
 async function loadHome() {
   const rows = document.querySelector("#category-rows");
   const grid = document.querySelector("#grid");
@@ -181,29 +194,26 @@ async function loadHome() {
 }
 
 if (location.pathname === "/" || location.pathname === "") loadHome();
+
 const catMatch = location.pathname.match(/^\/(female|male|couples|trans)\/?$/);
-if (catMatch) {
-  const gender = catMatch[1];
+const countryMatch = location.pathname.match(/^\/country\/[a-z]{2}\/?$/);
+if (catMatch || countryMatch) {
   const grid = document.querySelector("#grid");
   if (grid) {
     addPlatformFilters(grid);
     const platform = getPlatformFilter();
-    fetch("/api/rooms?limit=200&live=1&category=" + gender)
+    const url = catMatch
+      ? "/api/rooms?limit=200&live=1&category=" + catMatch[1]
+      : "/api/rooms?limit=200&live=1";
+    fetch(url)
       .then(r => r.json())
       .then(data => {
         let rooms = (data.rooms || []).filter(r => r.platform === "chaturbate" || r.platform === "stripchat");
-        if (platform !== "all") rooms = rooms.filter(r => r.platform === platform);
-        let out = rooms;
-        if (platform === "all") {
-          const cb = rooms.filter(r => r.platform === "chaturbate");
-          const strip = rooms.filter(r => r.platform === "stripchat");
-          out = [];
-          const max = Math.max(cb.length, strip.length);
-          for (let i = 0; i < max && out.length < 60; i++) {
-            if (cb[i]) out.push(cb[i]);
-            if (strip[i]) out.push(strip[i]);
-          }
+        if (countryMatch) {
+          const iso = location.pathname.split("/")[2].toUpperCase();
+          rooms = rooms.filter(r => (r.country || "").toUpperCase() === iso);
         }
+        const out = applyPlatformMix(rooms, platform);
         grid.innerHTML = "";
         out.forEach(r => grid.append(card(r)));
         if (countEl) countEl.textContent = out.length + " live rooms";
