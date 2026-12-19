@@ -56,7 +56,10 @@ function card(room) {
   const isStrip = room.platform === "stripchat";
   const a = document.createElement("a");
   a.className = "card";
-  a.href = room.href || ((isBonga ? "/bgo/" : "/go/") + encodeURIComponent(room.id || room.username) + "?" + trackingQuery({ cat: room.gender || "all", campaign: "homepage-" + (room.gender || "all") }));
+  // Always route through /go/ so both platforms are tracked internally.
+  // Stripchat rooms use the stripchat: prefix so the server redirects to WhiteTraff.
+  const roomId = isStrip ? ("stripchat:" + (room.username || room.id || "")) : (room.id || room.username);
+  a.href = (isBonga ? "/bgo/" : "/go/") + encodeURIComponent(roomId) + "?" + trackingQuery({ cat: room.gender || "all", campaign: "homepage-" + (room.gender || "all") });
   a.rel = "sponsored nofollow noopener";
   const img = document.createElement(room.image ? "img" : "div");
   img.className = "thumb";
