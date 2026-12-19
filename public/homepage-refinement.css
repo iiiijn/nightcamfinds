@@ -173,3 +173,9 @@ body.home-shell .card .subject,body.home-shell .card .meta>.btn,body.home-shell 
     display: none !important;
   }
 }
+
+/* Hide language dropdown (feed language data is incomplete and returns zero rooms) */
+#language,
+label[for="language"] {
+  display: none !important;
+}
