@@ -1,6 +1,6 @@
 "use strict";
 
-const SUPPORTED_PLATFORMS = new Set(["chaturbate", "bongacams"]);
+const PRIORITY_PLATFORMS = new Set(["chaturbate", "stripchat"]);
 const CATEGORIES = new Set(["female", "male", "trans", "couples"]);
 
 function roomQualityScore(room) {
@@ -14,12 +14,14 @@ function roomQualityScore(room) {
   if (room.isHd === true) score += 3;
   if (room.freshness === "FRESH") score += 6;
   if (room.isNew === true) score += 2;
+  // Small boost so priority platforms stay ahead of any residual third-party rooms
+  if (PRIORITY_PLATFORMS.has(String(room.platform || "").toLowerCase())) score += 10;
   return score;
 }
 
 function rankRoomsByPreferredPlatform(rooms, preferredPlatform, sort = "recommended") {
   const list = Array.isArray(rooms) ? rooms.map((room, index) => ({ room, index })) : [];
-  const preferred = SUPPORTED_PLATFORMS.has(String(preferredPlatform || "").toLowerCase())
+  const preferred = PRIORITY_PLATFORMS.has(String(preferredPlatform || "").toLowerCase())
     ? String(preferredPlatform).toLowerCase()
     : null;
   list.sort((left, right) => {
@@ -41,29 +43,43 @@ function rankRoomsByPreferredPlatform(rooms, preferredPlatform, sort = "recommen
   return list.map(({ room }) => room);
 }
 
-// Round-robin the already-ranked list across providers so a much larger feed
-// (Chaturbate) cannot push every BongaCams room past the first page. Order within
-// each provider is preserved; when one provider runs out the other fills in.
+// Strict 50/50 round-robin between Chaturbate and Stripchat (the two priority platforms).
+// Other platforms (if any remain) are appended after the priority mix so they cannot crowd the top.
 function interleavePlatforms(rooms) {
   const list = Array.isArray(rooms) ? rooms : [];
+  const priority = ["chaturbate", "stripchat"];
   const queues = new Map();
+  const other = [];
+
   for (const room of list) {
-    const key = String(room && room.platform || "");
-    if (!queues.has(key)) queues.set(key, []);
-    queues.get(key).push(room);
-  }
-  if (queues.size < 2) return list.slice();
-  const order = [...queues.keys()].sort();
-  const out = [];
-  const cursors = new Map(order.map((key) => [key, 0]));
-  while (out.length < list.length) {
-    for (const key of order) {
-      const queue = queues.get(key);
-      const index = cursors.get(key);
-      if (index < queue.length) { out.push(queue[index]); cursors.set(key, index + 1); }
+    const key = String(room && room.platform || "").toLowerCase();
+    if (priority.includes(key)) {
+      if (!queues.has(key)) queues.set(key, []);
+      queues.get(key).push(room);
+    } else {
+      other.push(room);
     }
   }
-  return out;
+
+  if (queues.size === 0) return list.slice();
+
+  const out = [];
+  const cursors = new Map(priority.map(k => [k, 0]));
+  let progressed = true;
+  while (progressed) {
+    progressed = false;
+    for (const key of priority) {
+      const queue = queues.get(key);
+      if (!queue) continue;
+      const index = cursors.get(key);
+      if (index < queue.length) {
+        out.push(queue[index]);
+        cursors.set(key, index + 1);
+        progressed = true;
+      }
+    }
+  }
+  return out.concat(other);
 }
 
 module.exports = { roomQualityScore, rankRoomsByPreferredPlatform, interleavePlatforms };
