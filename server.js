@@ -490,7 +490,33 @@ const server=http.createServer(async(req,res)=>{
     const payout = url.searchParams.get("payout") || url.searchParams.get("amount") || "";
     const type = url.searchParams.get("type") || url.searchParams.get("event") || "conversion";
     const country = url.searchParams.get("country") || "";
-    console.info(JSON.stringify({ event: "stripcash_postback", clickId, payout, type, country, query: Object.fromEntries(url.searchParams.entries()) }));
+    const query = Object.fromEntries(url.searchParams.entries());
+    console.info(JSON.stringify({ event: "stripcash_postback", clickId, payout, type, country, query }));
+    // Store the conversion if the database is available
+    if (pgPool && clickId) {
+      try {
+        await pgPool.query(
+          `CREATE TABLE IF NOT EXISTS stripcash_conversions (
+            id BIGSERIAL PRIMARY KEY,
+            received_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            click_id VARCHAR(128),
+            member_id VARCHAR(128),
+            payout NUMERIC,
+            type VARCHAR(40),
+            country VARCHAR(16),
+            raw_query JSONB
+          )`
+        );
+        const amount = Number(String(payout).replace(/[^0-9.-]/g, "")) || 0;
+        await pgPool.query(
+          `INSERT INTO stripcash_conversions (click_id, member_id, payout, type, country, raw_query)
+           VALUES ($1, $2, $3, $4, $5, $6::jsonb)`,
+          [clickId, url.searchParams.get("memberId") || url.searchParams.get("member_id") || clickId, amount, type, country, JSON.stringify(query)]
+        );
+      } catch (err) {
+        console.warn("stripcash_postback_store_failed", err.message);
+      }
+    }
     res.writeHead(200, { "Content-Type": "text/plain", "Cache-Control": "no-store" });
     return res.end("ok");
   }
