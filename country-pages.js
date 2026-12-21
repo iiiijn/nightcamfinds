@@ -10,27 +10,27 @@ const COUNTRIES = {
     intro: "Looking for cam sites USA? NightCamFinds is an independent directory of public live rooms associated with the United States, including Chaturbate USA listings and rooms from other partner platforms. Compare female, male, trans and couples categories and feed-reported viewer activity before you continue. Listings come from partner feeds, so a room shown as live may be offline when you open it.",
     paragraphs: [
       "Use the category links to browse female, male, trans or couples rooms. A US label comes from country information supplied by a partner feed. It is a discovery signal, not verification of a broadcaster's residence, nationality or identity, and some listings carry no country at all.",
-      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or BongaCams, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
+      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or Stripchat, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
       "Visitors across the Eastern, Central, Mountain and Pacific time zones will see different activity through the day, and broadcasters may be streaming from anywhere. Viewer numbers can rise or fall quickly and are not a measure of quality. Read the room details on the partner platform and use its safety and reporting tools if you decide to take part.",
     
       "Many visitors in the United States also search for free public Chaturbate rooms by time zone. Activity is often higher in the evening hours on the East and West Coasts, and you can compare female, male, couples and trans rooms that partner feeds currently label as United States before continuing to the platform.",],
     faqs: [
-      ["What are the best cam sites USA?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with the United States from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate USA rooms here?", "Rooms appear on this page when a partner feed supplies a US country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites USA?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with the United States from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate USA rooms here?", "Rooms appear on this page when a partner feed supplies a US country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does a US label prove where a broadcaster lives?", "No. Country labels come from partner-feed data and are not independently verified. Browsing NightCamFinds is free; any paid features are charged by the partner platform under its own terms."]
     ]
   },
   gb: {
     seoTitle: "Live Cams UK | Chaturbate United Kingdom Rooms | NightCamFinds",
-    metaDescription: "Browse free live cams UK. Watch Chaturbate United Kingdom rooms, filter by category and see current viewers on NightCamFinds. Open rooms instantly on Chaturbate or BongaCams.",
+    metaDescription: "Browse free live cams UK. Watch Chaturbate United Kingdom rooms, filter by category and see current viewers on NightCamFinds. Open rooms instantly on Chaturbate or Stripchat.",
     code: "GB", name: "United Kingdom", adjective: "UK", region: "the United Kingdom",
-    intro: "Find live cams UK on NightCamFinds. Browse public Chaturbate United Kingdom rooms and other partner cams by category, check current viewer counts, and open a room instantly. Free to browse; rooms open on Chaturbate or BongaCams. Listings update often.",
+    intro: "Find live cams UK on NightCamFinds. Browse public Chaturbate United Kingdom rooms and other partner cams by category, check current viewer counts, and open a room instantly. Free to browse; rooms open on Chaturbate or Stripchat. Listings update often.",
     paragraphs: [
       "Looking for cam sites UK or Chaturbate United Kingdom rooms? This page collects rooms associated with the UK from partner feeds. Browse female, male, trans and couples categories, then open a room to continue on the partner platform. UK labels come from the feeds and are not independently verified, and some rooms have no country label.",
       "NightCamFinds is a free discovery directory. It does not host streams or process payments. When you select a room you go to the partner site, such as Chaturbate, where its age rules, privacy policy and pricing apply. Review those terms, and check the service is available where you are, before registering or spending.",
       "Activity varies by time of day and by broadcaster schedules, in the UK and elsewhere. Treat viewer counts as a snapshot for discovery, not a ranking or a guarantee. Read the room description on the partner platform and use its safety and reporting tools if you choose to interact.",
     
-      "UK visitors frequently look for Chaturbate United Kingdom rooms in the evening. This page gathers rooms that partner feeds associate with the United Kingdom so you can compare categories and current viewer numbers, then open a room on Chaturbate or BongaCams. Availability depends on the partner platform and your location.",],
+      "UK visitors frequently look for Chaturbate United Kingdom rooms in the evening. This page gathers rooms that partner feeds associate with the United Kingdom so you can compare categories and current viewer numbers, then open a room on Chaturbate or Stripchat. Availability depends on the partner platform and your location.",],
     faqs: [
       ["What are the best cam sites UK?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with the United Kingdom from partner platforms including Chaturbate, so you can compare categories and current activity yourself."],
       ["Can I find Chaturbate United Kingdom rooms here?", "Rooms appear on this page when a partner feed supplies a UK country label. You continue to Chaturbate itself to watch or interact, and availability of that service depends on your location."],
@@ -44,13 +44,13 @@ const COUNTRIES = {
     intro: "Compare cam sites Canada and Chaturbate Canada listings in one independent directory. NightCamFinds collects public live rooms associated with Canada, so you can check categories and feed-reported viewer activity before choosing a partner platform. Feeds change throughout the day, and a room shown here may no longer be online when you open it.",
     paragraphs: [
       "Narrow the listings with the female, male, trans and couples category links. A Canada label is only as reliable as the partner feed behind it and never confirms where a broadcaster lives or who they are.",
-      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or BongaCams, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
+      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or Stripchat, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
       "Activity varies across Canadian time zones, from Vancouver to Halifax, and listings may include broadcasters based elsewhere. Treat viewer counts as a momentary feed value rather than a ranking or guarantee. Check the room description on the partner site and use its own privacy and reporting controls before you interact.",
     
-      "Canadian visitors can use this page to see rooms that partner feeds associate with Canada. Activity varies across time zones from the Pacific to the Atlantic. Check female, male, couples or trans categories and open a room on Chaturbate or BongaCams when you find one you want to watch.",],
+      "Canadian visitors can use this page to see rooms that partner feeds associate with Canada. Activity varies across time zones from the Pacific to the Atlantic. Check female, male, couples or trans categories and open a room on Chaturbate or Stripchat when you find one you want to watch.",],
     faqs: [
-      ["What are the best cam sites Canada?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Canada from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Canada rooms here?", "Rooms appear on this page when a partner feed supplies a Canada country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Canada?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Canada from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Canada rooms here?", "Rooms appear on this page when a partner feed supplies a Canada country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Is it free to browse rooms associated with Canada?", "Browsing NightCamFinds is free. Partner platforms set their own prices for optional paid features, and a Canada label from a feed is not independently verified."]
     ]
   },
@@ -61,13 +61,13 @@ const COUNTRIES = {
     intro: "Browse cam sites Australia and Chaturbate Australia listings on NightCamFinds, an independent directory of public live rooms associated with Australia. Compare categories, room details and current viewer activity before you continue to a partner platform. Because listings come from live external feeds, availability can change quickly.",
     paragraphs: [
       "Use the category links to browse female, male, trans or couples rooms. A Australia label comes from country information supplied by a partner feed. It is a discovery signal, not verification of a broadcaster's residence, nationality or identity, and some listings carry no country at all.",
-      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or BongaCams, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
+      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or Stripchat, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
       "Visitors in Sydney, Melbourne, Brisbane, Perth and elsewhere in Australia may see activity shift with local time and with broadcaster schedules in other parts of the world. Viewer numbers can rise or fall quickly and are not a measure of quality. Read the room details on the partner platform and use its safety and reporting tools if you decide to take part.",
     
       "Australia-related searches often include Chaturbate Australia rooms. This directory shows rooms that partner feeds currently label as Australia. Viewer numbers change throughout the day, and a room shown as live may go offline by the time you open it on the partner platform.",],
     faqs: [
-      ["What are the best cam sites Australia?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Australia from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Australia rooms here?", "Rooms appear on this page when a partner feed supplies a Australia country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Australia?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Australia from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Australia rooms here?", "Rooms appear on this page when a partner feed supplies a Australia country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does a Australia label prove where a broadcaster lives?", "No. Country labels come from partner-feed data and are not independently verified. Browsing NightCamFinds is free; any paid features are charged by the partner platform under its own terms."]
     ]
   },
@@ -78,13 +78,13 @@ const COUNTRIES = {
     intro: "Looking for the best cam sites in Germany (often searched as “Cam Seiten Deutschland” or “Chaturbate Deutschland”)? The NightCamFinds directory lists public live rooms associated with Germany. Compare categories, room details and current viewer counts before you continue to a partner platform. Listings come from external feeds, so a room may be offline by the time you open it.",
     paragraphs: [
       "Use the category links to reach female, male, trans and couples rooms. A Germany label only appears when the partner feed supplies one, and it does not confirm anyone's residence, nationality or identity.",
-      "NightCamFinds is an independent directory and does not host video. Opening a room takes you to a partner platform such as Chaturbate or BongaCams. Check its age rules, privacy information and prices, and whether the service is available where you are, before you create an account or pay.",
+      "NightCamFinds is an independent directory and does not host video. Opening a room takes you to a partner platform such as Chaturbate or Stripchat. Check its age rules, privacy information and prices, and whether the service is available where you are, before you create an account or pay.",
       "Activity changes with the time of day and broadcasters' schedules, including for visitors in Berlin, Hamburg, Munich and elsewhere. Viewer counts are snapshots, not a ranking or a guarantee. Read the room description on the partner site and use its reporting and blocking tools if you interact.",
     
       "In Germany, searches for Cam Seiten Deutschland and Chaturbate Deutschland are common. The rooms listed here are those that partner feeds currently mark with a Germany label. Compare categories and viewer activity, then continue to the partner site for the live stream. Listings update often.",],
     faqs: [
-      ["Which cam sites are best for Germany?", "NightCamFinds does not rank people or platforms. The directory shows public rooms associated with Germany from partner platforms such as Chaturbate and BongaCams so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Germany rooms here?", "Rooms appear on this page when the partner feed supplies a Germany label. To watch, you continue to Chaturbate or BongaCams; whether the service is available depends on your location."],
+      ["Which cam sites are best for Germany?", "NightCamFinds does not rank people or platforms. The directory shows public rooms associated with Germany from partner platforms such as Chaturbate and Stripchat so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Germany rooms here?", "Rooms appear on this page when the partner feed supplies a Germany label. To watch, you continue to Chaturbate or Stripchat; whether the service is available depends on your location."],
       ["Does the Germany label confirm where someone lives?", "No. It is based on partner-feed information and is not independently verified. Browsing NightCamFinds is free; paid features are charged by the partner platform under its own terms."]
     ]
   },
@@ -95,12 +95,12 @@ const COUNTRIES = {
     intro: "Looking for the best cam sites in France (often searched as “sites de cam France” or “Chaturbate France”)? The independent NightCamFinds directory brings together public live rooms associated with France. Compare categories, available details and viewer counts before you continue to a partner platform. Listings come from external feeds, so a room shown as live may be offline when you open it.",
     paragraphs: [
       "Category links let you browse female, male, trans and couples rooms. The country shown depends on partner-feed data; it is not an independent check of anyone's residence, nationality or identity.",
-      "NightCamFinds does not host video or process payments. Opening a room takes you to a partner platform such as Chaturbate or BongaCams. Review its age requirements, privacy policy and prices, and check that the service is available where you are, before you register or spend anything.",
+      "NightCamFinds does not host video or process payments. Opening a room takes you to a partner platform such as Chaturbate or Stripchat. Review its age requirements, privacy policy and prices, and check that the service is available where you are, before you register or spend anything.",
       "Activity varies with the time of day and broadcasters' schedules, for visitors in Paris, Lyon, Marseille or elsewhere. Viewer counts are a snapshot, not a ranking or a guarantee of availability. Read the room description on the partner platform and use its blocking and reporting tools if you take part.",
     ],
     faqs: [
-      ["What are the best cam sites in France?", "NightCamFinds does not rank people or platforms. The directory lists public rooms associated with France on partner platforms such as Chaturbate and BongaCams so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate France rooms here?", "Rooms appear on this page when the partner feed supplies a France label. You then continue to Chaturbate or BongaCams; whether those services are available depends on your location."],
+      ["What are the best cam sites in France?", "NightCamFinds does not rank people or platforms. The directory lists public rooms associated with France on partner platforms such as Chaturbate and Stripchat so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate France rooms here?", "Rooms appear on this page when the partner feed supplies a France label. You then continue to Chaturbate or Stripchat; whether those services are available depends on your location."],
       ["Does the France label confirm where someone lives?", "No. It comes from partner-feed data and is not independently verified. Browsing NightCamFinds is free; paid features are charged by the partner platform under its own terms."]
     ]
   },
@@ -111,12 +111,12 @@ const COUNTRIES = {
     intro: "Looking for the best cam sites in the Netherlands (often searched as “camsites Nederland” or “Chaturbate Nederland”)? The independent NightCamFinds directory shows public live rooms that partner feeds associate with the Netherlands. Compare categories, room details and current viewer counts before you go to a partner platform. Data comes from external feeds, so a room may be offline when you open it.",
     paragraphs: [
       "Use the category links for female, male, trans and couples rooms. A country label only appears when the partner feed supplies country data, and it does not confirm where someone lives, their nationality or who they are.",
-      "NightCamFinds does not host video or process payments. Opening a room takes you to a partner platform such as Chaturbate or BongaCams. Check its age requirements, privacy policy and prices, and whether the service is available where you are, before you register or pay.",
+      "NightCamFinds does not host video or process payments. Opening a room takes you to a partner platform such as Chaturbate or Stripchat. Check its age requirements, privacy policy and prices, and whether the service is available where you are, before you register or pay.",
       "Activity differs by time of day and broadcasters' schedules, including for visitors in Amsterdam, Rotterdam, Utrecht and elsewhere. Viewer counts are snapshots, not a ranking or a guarantee. Read the room description on the partner platform and use its blocking and reporting tools if you take part.",
     ],
     faqs: [
-      ["What are the best cam sites in the Netherlands?", "NightCamFinds does not rank people or platforms. The directory shows public rooms associated with the Netherlands on partner platforms such as Chaturbate and BongaCams so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Netherlands rooms here?", "Rooms appear on this page when a partner feed supplies a Netherlands label. You then continue to Chaturbate or BongaCams; whether those services are available depends on your location."],
+      ["What are the best cam sites in the Netherlands?", "NightCamFinds does not rank people or platforms. The directory shows public rooms associated with the Netherlands on partner platforms such as Chaturbate and Stripchat so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Netherlands rooms here?", "Rooms appear on this page when a partner feed supplies a Netherlands label. You then continue to Chaturbate or Stripchat; whether those services are available depends on your location."],
       ["Does the Netherlands label prove where someone lives?", "No. The label comes from partner feeds and is not independently verified. Browsing NightCamFinds is free; paid features are charged by the partner platform under its own terms."]
     ]
   },
@@ -127,12 +127,12 @@ const COUNTRIES = {
     intro: "Explore cam sites Ireland and Chaturbate Ireland listings in the NightCamFinds country directory. The page gathers public live rooms associated with Ireland so adult visitors can compare categories and viewer activity before choosing an external platform. Feed details change often, and a room shown as live may be offline by the time you open it.",
     paragraphs: [
       "Choose a category to explore female, male, trans or couples rooms. Where a Ireland label appears, it reflects partner-feed data and is not independent proof of a person's location, citizenship or identity. Some rooms have no country information.",
-      "This is a discovery directory, so streams, chat, accounts and payments all happen on the partner platform you choose, for example Chaturbate or BongaCams. Review its age requirements, privacy policy and pricing, and confirm it is available in your location, before signing up or spending.",
+      "This is a discovery directory, so streams, chat, accounts and payments all happen on the partner platform you choose, for example Chaturbate or Stripchat. Review its age requirements, privacy policy and pricing, and confirm it is available in your location, before signing up or spending.",
       "Activity can differ for visitors in Dublin, Cork, Galway and elsewhere in Ireland simply because viewers and broadcasters follow different schedules. Viewer counts are snapshots from the feed, not rankings or promises of availability. Read the room description on the partner platform and use its blocking and reporting tools if you choose to interact.",
     ],
     faqs: [
-      ["What are the best cam sites Ireland?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Ireland from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Ireland rooms here?", "Rooms appear on this page when a partner feed supplies a Ireland country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Ireland?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Ireland from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Ireland rooms here?", "Rooms appear on this page when a partner feed supplies a Ireland country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does NightCamFinds host the video?", "No. Video, chat and accounts are provided by the partner platform after you follow a room link. A Ireland label is only a feed-based discovery signal and is not independently verified."]
     ]
   },
@@ -143,12 +143,12 @@ const COUNTRIES = {
     intro: "Discover cam sites New Zealand and Chaturbate New Zealand listings through the NightCamFinds directory. Compare the categories, descriptions and viewer activity that partner feeds supply for public live rooms associated with New Zealand before you continue to an external platform. Live listings are snapshots, so availability can change between visits.",
     paragraphs: [
       "Narrow the listings with the female, male, trans and couples category links. A New Zealand label is only as reliable as the partner feed behind it and never confirms where a broadcaster lives or who they are.",
-      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or BongaCams, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
+      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or Stripchat, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
       "Visitors in Auckland, Wellington, Christchurch and elsewhere in New Zealand may notice activity change with local time, while broadcasters may be streaming from other countries. Treat viewer counts as a momentary feed value rather than a ranking or guarantee. Check the room description on the partner site and use its own privacy and reporting controls before you interact.",
     ],
     faqs: [
-      ["What are the best cam sites New Zealand?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with New Zealand from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate New Zealand rooms here?", "Rooms appear on this page when a partner feed supplies a New Zealand country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites New Zealand?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with New Zealand from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate New Zealand rooms here?", "Rooms appear on this page when a partner feed supplies a New Zealand country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Is it free to browse rooms associated with New Zealand?", "Browsing NightCamFinds is free. Partner platforms set their own prices for optional paid features, and a New Zealand label from a feed is not independently verified."]
     ]
   },
@@ -159,12 +159,12 @@ const COUNTRIES = {
     intro: "Find live cams Sweden on NightCamFinds. Browse public Chaturbate and Stripchat Sweden rooms by category, check current viewer counts, and open a room instantly. Free to browse. Listings update often.",
     paragraphs: [
       "Use the category links to browse female, male, trans or couples rooms. A Sweden label comes from country information supplied by a partner feed. It is a discovery signal, not verification of a broadcaster's residence, nationality or identity, and some listings carry no country at all.",
-      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or BongaCams, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
+      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or Stripchat, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
       "Activity can differ by time of day and broadcaster schedule, including for visitors in Stockholm, Gothenburg, Malmö and elsewhere in Sweden. Viewer numbers can rise or fall quickly and are not a measure of quality. Read the room details on the partner platform and use its safety and reporting tools if you decide to take part.",
     ],
     faqs: [
-      ["What are the best cam sites Sweden?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Sweden from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Sweden rooms here?", "Rooms appear on this page when a partner feed supplies a Sweden country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Sweden?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Sweden from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Sweden rooms here?", "Rooms appear on this page when a partner feed supplies a Sweden country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does a Sweden label prove where a broadcaster lives?", "No. Country labels come from partner-feed data and are not independently verified. Browsing NightCamFinds is free; any paid features are charged by the partner platform under its own terms."]
     ]
   },
@@ -175,12 +175,12 @@ const COUNTRIES = {
     intro: "Search cam sites Norway and Chaturbate Norway listings with NightCamFinds, an independent directory of public live rooms associated with Norway. Compare categories, available descriptions and feed-reported viewer activity before moving on to a partner platform. Listings change throughout the day, so check each room on the platform that hosts it.",
     paragraphs: [
       "Choose a category to explore female, male, trans or couples rooms. Where a Norway label appears, it reflects partner-feed data and is not independent proof of a person's location, citizenship or identity. Some rooms have no country information.",
-      "This is a discovery directory, so streams, chat, accounts and payments all happen on the partner platform you choose, for example Chaturbate or BongaCams. Review its age requirements, privacy policy and pricing, and confirm it is available in your location, before signing up or spending.",
+      "This is a discovery directory, so streams, chat, accounts and payments all happen on the partner platform you choose, for example Chaturbate or Stripchat. Review its age requirements, privacy policy and pricing, and confirm it is available in your location, before signing up or spending.",
       "Room activity varies through the day and across Norwegian locations such as Oslo, Bergen and Trondheim. Viewer counts are snapshots from the feed, not rankings or promises of availability. Read the room description on the partner platform and use its blocking and reporting tools if you choose to interact.",
     ],
     faqs: [
-      ["What are the best cam sites Norway?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Norway from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Norway rooms here?", "Rooms appear on this page when a partner feed supplies a Norway country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Norway?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Norway from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Norway rooms here?", "Rooms appear on this page when a partner feed supplies a Norway country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does NightCamFinds host the video?", "No. Video, chat and accounts are provided by the partner platform after you follow a room link. A Norway label is only a feed-based discovery signal and is not independently verified."]
     ]
   },
@@ -191,12 +191,12 @@ const COUNTRIES = {
     intro: "See cam sites Denmark and Chaturbate Denmark listings in one place. NightCamFinds lists public live rooms associated with Denmark and lets visitors compare categories, room information and viewer activity supplied by partner feeds before choosing an external platform. Listings are live-feed snapshots, so a room may go offline at any time.",
     paragraphs: [
       "Narrow the listings with the female, male, trans and couples category links. A Denmark label is only as reliable as the partner feed behind it and never confirms where a broadcaster lives or who they are.",
-      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or BongaCams, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
+      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or Stripchat, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
       "Room activity changes with time zones and broadcaster schedules, including for visitors around Copenhagen, Aarhus and Odense. Treat viewer counts as a momentary feed value rather than a ranking or guarantee. Check the room description on the partner site and use its own privacy and reporting controls before you interact.",
     ],
     faqs: [
-      ["What are the best cam sites Denmark?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Denmark from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Denmark rooms here?", "Rooms appear on this page when a partner feed supplies a Denmark country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Denmark?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Denmark from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Denmark rooms here?", "Rooms appear on this page when a partner feed supplies a Denmark country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Is it free to browse rooms associated with Denmark?", "Browsing NightCamFinds is free. Partner platforms set their own prices for optional paid features, and a Denmark label from a feed is not independently verified."]
     ]
   },
@@ -207,12 +207,12 @@ const COUNTRIES = {
     intro: "Browse cam sites Finland and Chaturbate Finland listings in the NightCamFinds country directory. Adult visitors can compare categories, room descriptions and current viewer activity for public live rooms associated with Finland before continuing to a partner platform. Listings come from feeds that update often, so availability can change quickly.",
     paragraphs: [
       "Use the category links to browse female, male, trans or couples rooms. A Finland label comes from country information supplied by a partner feed. It is a discovery signal, not verification of a broadcaster's residence, nationality or identity, and some listings carry no country at all.",
-      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or BongaCams, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
+      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or Stripchat, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
       "Live activity may vary by time of day and broadcaster schedule, including for visitors in Helsinki, Tampere, Turku and elsewhere in Finland. Viewer numbers can rise or fall quickly and are not a measure of quality. Read the room details on the partner platform and use its safety and reporting tools if you decide to take part.",
     ],
     faqs: [
-      ["What are the best cam sites Finland?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Finland from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Finland rooms here?", "Rooms appear on this page when a partner feed supplies a Finland country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Finland?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Finland from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Finland rooms here?", "Rooms appear on this page when a partner feed supplies a Finland country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does a Finland label prove where a broadcaster lives?", "No. Country labels come from partner-feed data and are not independently verified. Browsing NightCamFinds is free; any paid features are charged by the partner platform under its own terms."]
     ]
   },
@@ -223,12 +223,12 @@ const COUNTRIES = {
     intro: "Compare cam sites Switzerland and Chaturbate Switzerland listings on NightCamFinds, an independent directory of public live rooms associated with Switzerland. Check categories, room descriptions and feed-reported viewer activity before continuing to an external platform. Switzerland is multilingual, and listings in any language can change without notice.",
     paragraphs: [
       "Choose a category to explore female, male, trans or couples rooms. Where a Switzerland label appears, it reflects partner-feed data and is not independent proof of a person's location, citizenship or identity. Some rooms have no country information.",
-      "This is a discovery directory, so streams, chat, accounts and payments all happen on the partner platform you choose, for example Chaturbate or BongaCams. Review its age requirements, privacy policy and pricing, and confirm it is available in your location, before signing up or spending.",
+      "This is a discovery directory, so streams, chat, accounts and payments all happen on the partner platform you choose, for example Chaturbate or Stripchat. Review its age requirements, privacy policy and pricing, and confirm it is available in your location, before signing up or spending.",
       "Room activity changes through the day and across German-, French- and Italian-speaking parts of Switzerland, including Zurich, Geneva, Basel and Bern. Viewer counts are snapshots from the feed, not rankings or promises of availability. Read the room description on the partner platform and use its blocking and reporting tools if you choose to interact.",
     ],
     faqs: [
-      ["What are the best cam sites Switzerland?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Switzerland from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Switzerland rooms here?", "Rooms appear on this page when a partner feed supplies a Switzerland country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Switzerland?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Switzerland from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Switzerland rooms here?", "Rooms appear on this page when a partner feed supplies a Switzerland country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does NightCamFinds host the video?", "No. Video, chat and accounts are provided by the partner platform after you follow a room link. A Switzerland label is only a feed-based discovery signal and is not independently verified."]
     ]
   },
@@ -239,12 +239,12 @@ const COUNTRIES = {
     intro: "Explore cam sites Austria and Chaturbate Austria listings through the NightCamFinds country directory. The page helps adult visitors compare categories, room descriptions and current viewer activity for public live rooms associated with Austria before opening a partner platform. Listings come from partner feeds and can change at any time.",
     paragraphs: [
       "Narrow the listings with the female, male, trans and couples category links. A Austria label is only as reliable as the partner feed behind it and never confirms where a broadcaster lives or who they are.",
-      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or BongaCams, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
+      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or Stripchat, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
       "Room activity varies by time of day and broadcaster schedule, including for visitors around Vienna, Graz, Linz and Salzburg. Treat viewer counts as a momentary feed value rather than a ranking or guarantee. Check the room description on the partner site and use its own privacy and reporting controls before you interact.",
     ],
     faqs: [
-      ["What are the best cam sites Austria?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Austria from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Austria rooms here?", "Rooms appear on this page when a partner feed supplies a Austria country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Austria?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Austria from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Austria rooms here?", "Rooms appear on this page when a partner feed supplies a Austria country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Is it free to browse rooms associated with Austria?", "Browsing NightCamFinds is free. Partner platforms set their own prices for optional paid features, and a Austria label from a feed is not independently verified."]
     ]
   },
@@ -255,12 +255,12 @@ const COUNTRIES = {
     intro: "Browse cam sites Belgium and Chaturbate Belgium listings in the NightCamFinds directory. The page brings together partner-feed listings for public live rooms associated with Belgium, so visitors can compare categories and viewer activity before continuing to an external platform. Rooms can go offline between visits.",
     paragraphs: [
       "Use the category links to browse female, male, trans or couples rooms. A Belgium label comes from country information supplied by a partner feed. It is a discovery signal, not verification of a broadcaster's residence, nationality or identity, and some listings carry no country at all.",
-      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or BongaCams, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
+      "NightCamFinds does not host video, manage partner accounts or take payments. Room links lead to a platform such as Chaturbate or Stripchat, which sets its own age rules, privacy terms and prices. Read those terms and confirm the service is available where you are before you register or buy anything.",
       "Whether you are browsing from Brussels, Antwerp, Ghent or elsewhere, activity can differ with broadcaster schedules, and country and language are separate details. Viewer numbers can rise or fall quickly and are not a measure of quality. Read the room details on the partner platform and use its safety and reporting tools if you decide to take part.",
     ],
     faqs: [
-      ["What are the best cam sites Belgium?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Belgium from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Belgium rooms here?", "Rooms appear on this page when a partner feed supplies a Belgium country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Belgium?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Belgium from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Belgium rooms here?", "Rooms appear on this page when a partner feed supplies a Belgium country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does a Belgium label prove where a broadcaster lives?", "No. Country labels come from partner-feed data and are not independently verified. Browsing NightCamFinds is free; any paid features are charged by the partner platform under its own terms."]
     ]
   },
@@ -273,12 +273,12 @@ const COUNTRIES = {
     intro: "Discover cam sites Japan and Chaturbate Japan listings through the NightCamFinds country directory. Compare room categories, descriptions and current viewer activity for public live rooms associated with Japan before continuing to an external partner platform. Listings come from partner feeds and can change quickly.",
     paragraphs: [
       "Choose a category to explore female, male, trans or couples rooms. Where a Japan label appears, it reflects partner-feed data and is not independent proof of a person's location, citizenship or identity. Some rooms have no country information.",
-      "This is a discovery directory, so streams, chat, accounts and payments all happen on the partner platform you choose, for example Chaturbate or BongaCams. Review its age requirements, privacy policy and pricing, and confirm it is available in your location, before signing up or spending.",
+      "This is a discovery directory, so streams, chat, accounts and payments all happen on the partner platform you choose, for example Chaturbate or Stripchat. Review its age requirements, privacy policy and pricing, and confirm it is available in your location, before signing up or spending.",
       "Activity may vary by time of day and broadcaster schedule, including for visitors in Tokyo, Osaka, Nagoya and elsewhere in Japan. Viewer counts are snapshots from the feed, not rankings or promises of availability. Read the room description on the partner platform and use its blocking and reporting tools if you choose to interact.",
     ],
     faqs: [
-      ["What are the best cam sites Japan?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Japan from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Japan rooms here?", "Rooms appear on this page when a partner feed supplies a Japan country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Japan?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Japan from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Japan rooms here?", "Rooms appear on this page when a partner feed supplies a Japan country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Does NightCamFinds host the video?", "No. Video, chat and accounts are provided by the partner platform after you follow a room link. A Japan label is only a feed-based discovery signal and is not independently verified."]
     ]
   },
@@ -291,12 +291,12 @@ const COUNTRIES = {
     intro: "Explore cam sites Singapore and Chaturbate Singapore listings in the NightCamFinds directory. The page helps adult visitors compare room categories, descriptions and viewer activity for public live rooms associated with Singapore before choosing an external platform. Feeds update often, so a room shown as live may be offline when you open it.",
     paragraphs: [
       "Narrow the listings with the female, male, trans and couples category links. A Singapore label is only as reliable as the partner feed behind it and never confirms where a broadcaster lives or who they are.",
-      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or BongaCams, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
+      "NightCamFinds is an independent directory, not a streaming or payment service. Selecting a room takes you to a partner platform such as Chaturbate or Stripchat, where its own age requirements, privacy policy, community rules and prices apply. Check them, and whether the service is available in your location, before registering or spending.",
       "Activity changes with broadcaster schedules and time zones across Singapore and the wider region. Treat viewer counts as a momentary feed value rather than a ranking or guarantee. Check the room description on the partner site and use its own privacy and reporting controls before you interact.",
     ],
     faqs: [
-      ["What are the best cam sites Singapore?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Singapore from partner platforms such as Chaturbate and BongaCams, so you can compare categories and current activity yourself."],
-      ["Can I find Chaturbate Singapore rooms here?", "Rooms appear on this page when a partner feed supplies a Singapore country label. You continue to Chaturbate or BongaCams to watch, and availability of those services depends on your location."],
+      ["What are the best cam sites Singapore?", "NightCamFinds does not rank performers or platforms. It lists public rooms associated with Singapore from partner platforms such as Chaturbate and Stripchat, so you can compare categories and current activity yourself."],
+      ["Can I find Chaturbate Singapore rooms here?", "Rooms appear on this page when a partner feed supplies a Singapore country label. You continue to Chaturbate or Stripchat to watch, and availability of those services depends on your location."],
       ["Is it free to browse rooms associated with Singapore?", "Browsing NightCamFinds is free. Partner platforms set their own prices for optional paid features, and a Singapore label from a feed is not independently verified."]
     ]
   },
@@ -307,11 +307,11 @@ const COUNTRIES = {
     intro: "Looking for cam sites Spain or Chaturbate Spain rooms? NightCamFinds lists public live rooms associated with Spain from partner feeds. Compare female, male, trans and couples categories and current viewer activity before continuing to a partner platform.",
     paragraphs: [
       "Use the category links to browse female, male, trans or couples rooms. A Spain label comes from partner-feed data and is not independent verification of a broadcaster's location or identity. Some rooms have no country information.",
-      "NightCamFinds is a discovery directory. Streams, chat, accounts and payments happen on the partner platform (Chaturbate or BongaCams). Review their age rules, privacy policy and pricing before registering or spending.",
+      "NightCamFinds is a discovery directory. Streams, chat, accounts and payments happen on the partner platform (Chaturbate or Stripchat). Review their age rules, privacy policy and pricing before registering or spending.",
       "Activity varies by time of day. Viewer counts are feed snapshots, not rankings. Check the room description on the partner platform and use its reporting tools if needed."
     ],
     faqs: [
-      ["What are the best cam sites Spain?", "NightCamFinds does not rank performers. It lists public rooms associated with Spain from Chaturbate and BongaCams so you can compare activity yourself."],
+      ["What are the best cam sites Spain?", "NightCamFinds does not rank performers. It lists public rooms associated with Spain from Chaturbate and Stripchat so you can compare activity yourself."],
       ["Can I find Chaturbate Spain rooms here?", "Rooms appear when a partner feed supplies a Spain country label. You continue to the partner platform to watch."],
       ["Does NightCamFinds host the video?", "No. Video and accounts are provided by the partner platform after you follow a room link."]
     ]
@@ -323,7 +323,7 @@ const COUNTRIES = {
     intro: "Discover cam sites Italy and Chaturbate Italy listings on NightCamFinds. Compare public live rooms associated with Italy by category and viewer activity before continuing to a partner platform.",
     paragraphs: [
       "Browse female, male, trans or couples rooms. An Italy label is partner-feed data only and does not verify a broadcaster's residence or identity.",
-      "This directory does not host streams or process payments. Selecting a room takes you to Chaturbate or BongaCams, where their own rules and prices apply.",
+      "This directory does not host streams or process payments. Selecting a room takes you to Chaturbate or Stripchat, where their own rules and prices apply.",
       "Viewer counts change quickly. Treat them as a discovery snapshot and check the partner platform for the latest room status."
     ],
     faqs: [
@@ -339,7 +339,7 @@ const COUNTRIES = {
     intro: "Explore cam sites Poland and Chaturbate Poland rooms on NightCamFinds. Compare public live rooms associated with Poland by category and current viewers before continuing to a partner platform.",
     paragraphs: [
       "Use category filters for female, male, trans or couples rooms. A Poland label comes from the partner feed and is not independent verification.",
-      "NightCamFinds is an independent directory. Streams and accounts are controlled by Chaturbate or BongaCams.",
+      "NightCamFinds is an independent directory. Streams and accounts are controlled by Chaturbate or Stripchat.",
       "Activity varies. Viewer counts are snapshots from the feed."
     ],
     faqs: [
@@ -355,7 +355,7 @@ const COUNTRIES = {
     intro: "Find cam sites Brazil and Chaturbate Brazil listings on NightCamFinds. Compare public live rooms associated with Brazil by category and viewer activity before continuing to a partner platform.",
     paragraphs: [
       "Browse female, male, trans or couples rooms. A Brazil label is partner-feed data only.",
-      "This is a discovery directory. Streams, chat and payments happen on Chaturbate or BongaCams.",
+      "This is a discovery directory. Streams, chat and payments happen on Chaturbate or Stripchat.",
       "Viewer counts change quickly and are not a ranking."
     ],
     faqs: [
@@ -371,7 +371,7 @@ const COUNTRIES = {
     intro: "Discover cam sites Mexico and Chaturbate Mexico rooms on NightCamFinds. Compare public live rooms associated with Mexico by category and current viewers before continuing to a partner platform.",
     paragraphs: [
       "Use category links for female, male, trans or couples rooms. A Mexico label comes from the partner feed.",
-      "NightCamFinds does not host streams. Selecting a room takes you to Chaturbate or BongaCams.",
+      "NightCamFinds does not host streams. Selecting a room takes you to Chaturbate or Stripchat.",
       "Activity varies by time of day. Treat viewer counts as a snapshot."
     ],
     faqs: [
@@ -391,7 +391,7 @@ const COUNTRIES = {
       "Viewer counts are feed snapshots and can change quickly."
     ],
     faqs: [
-      ["What are the best cam sites Colombia?", "NightCamFinds lists public rooms associated with Colombia from Chaturbate and BongaCams."],
+      ["What are the best cam sites Colombia?", "NightCamFinds lists public rooms associated with Colombia from Chaturbate and Stripchat."],
       ["Can I find Chaturbate Colombia rooms here?", "Rooms appear when a feed supplies a Colombia label. Watching happens on the partner platform."],
       ["Is browsing free?", "Yes. Optional paid features are set by the partner platform."]
     ]
@@ -403,7 +403,7 @@ const COUNTRIES = {
     intro: "Find cam sites Argentina and Chaturbate Argentina rooms on NightCamFinds. Compare public live rooms associated with Argentina by category and viewer activity before continuing to a partner platform.",
     paragraphs: [
       "Use category filters. An Argentina label comes from partner-feed data and is not independent verification.",
-      "NightCamFinds is a discovery directory. Streams and accounts are on Chaturbate or BongaCams.",
+      "NightCamFinds is a discovery directory. Streams and accounts are on Chaturbate or Stripchat.",
       "Viewer counts change quickly."
     ],
     faqs: [
@@ -545,8 +545,8 @@ ${relatedMarketGroups.length ? '<section class="country-related-markets" aria-la
 <section aria-labelledby="country-faq"><h2 id="country-faq">Frequently asked questions</h2>${faqHtml}</section>
 <p class="country-disclosure">NightCamFinds is an independent directory. Room listings and country information are supplied by partner feeds and may be incomplete or out of date. Some links are affiliate links.</p>
 <div class="cta-row country-bottom-cta"><a class="btn" href="/" data-ncf-path="viewer" data-ncf-placement="country-bottom-viewer">Browse Live Rooms</a></div>
-<section class="country-model-cta model-cta-box" aria-labelledby="country-model-heading"><h2 id="country-model-heading">Are you a model?</h2><p>If you are 18 or over and thinking about broadcasting, compare the Chaturbate and BongaCams sign-up options. Earnings vary and are not guaranteed.</p><a class="btn" href="/earn/" data-ncf-path="model" data-ncf-placement="country-page">Become a Model</a></section>
-<footer class="country-footer"><span><strong>18+ only.</strong> Independent directory. Some links are affiliate links.</span><a href="/">Live rooms</a><a href="/earn/" data-ncf-path="model" data-ncf-placement="country-footer">Become a Model</a><a href="/earn/">Earn with Chaturbate</a><a href="/earn/#bongacams">Earn with BongaCams</a><a href="/affiliate-disclosure">Affiliate disclosure</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/sitemap/">Site map</a></footer>
+<section class="country-model-cta model-cta-box" aria-labelledby="country-model-heading"><h2 id="country-model-heading">Are you a model?</h2><p>If you are 18 or over and thinking about broadcasting, compare the Chaturbate and Stripchat sign-up options. Earnings vary and are not guaranteed.</p><a class="btn" href="/earn/" data-ncf-path="model" data-ncf-placement="country-page">Become a Model</a></section>
+<footer class="country-footer"><span><strong>18+ only.</strong> Independent directory. Some links are affiliate links.</span><a href="/">Live rooms</a><a href="/earn/" data-ncf-path="model" data-ncf-placement="country-footer">Become a Model</a><a href="/earn/">Earn with Chaturbate</a><a href="/earn/#bongacams">Earn with Stripchat</a><a href="/affiliate-disclosure">Affiliate disclosure</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/sitemap/">Site map</a></footer>
 </main>
 <a class="sticky-watch" href="#country-live-heading" data-ncf-path="viewer" data-ncf-placement="sticky-mobile">Watch live rooms</a><script>(function(){var s=document.querySelector(".sticky-watch");if(!s)return;var f=document.querySelector('.grid a[href^="/go/"],.grid a[href^="/bgo/"]');if(f){s.setAttribute("href",f.getAttribute("href"));s.setAttribute("rel","sponsored nofollow noopener");}})();<\/script>
 <script src="/visit-tracking.js"></script>
