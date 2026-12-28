@@ -604,7 +604,8 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
     const isBonga = pathname.startsWith("/bgo/");
     const id = decodeURIComponent(pathname.slice(isBonga ? 5 : 4));
     const username = id.split(":").pop();
-    const platform = isBonga ? "bongacams" : "chaturbate";
+    const isStripchat = id.toLowerCase().startsWith("stripchat:");
+    const platform = isBonga ? "bongacams" : isStripchat ? "stripchat" : "chaturbate";
     if (!username || ["directory", "featured"].includes(username.toLowerCase()) || username.length > 64 || !/^[a-z0-9_-]+$/i.test(username)) {
       return send(res, 404, "Room not found", "text/plain; charset=utf-8");
     }
@@ -691,6 +692,14 @@ if(pathname==="/api/surprise"){const feed=await rooms(req);const room=feed.rooms
       // Optional: append username if the track endpoint supports it
       if (username) destination.searchParams.set("u", username);
       target = destination.toString();
+    } else if (isStripchat) {
+      const userId = "b1c1840c31389972a7e99d13ae71c1ec54e374f247fccab3864affe0a95eaeae";
+      const base = new URL("https://go.septaent.com");
+      base.searchParams.set("path", username);
+      base.searchParams.set("userId", userId);
+      base.searchParams.set("click_id", clickId);
+      base.searchParams.set("sid", clickId);
+      target = base.toString();
     } else {
       const built = buildChaturbateUrl({
         // Use the canonical affiliate entry point and bind the destination room
