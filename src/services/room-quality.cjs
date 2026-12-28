@@ -49,7 +49,7 @@ function getRoomRejectionReason(room, rawText = "") {
   if (destination.protocol !== "https:") return "invalid_destination";
   const host = destination.hostname.toLowerCase();
   const validHost = platform === "chaturbate" ? /(^|\.)chaturbate\.com$/.test(host)
-    : platform === "stripchat" ? /(^|\.)whitetrafsa\.com$/.test(host) || /(^|\.)stripchat\.com$/.test(host)
+    : platform === "stripchat" ? /(^|\.)whitetrafsa\.com$/.test(host) || /(^|\.)stripchat\.com$/.test(host) || /(^|\.)septaent\.com$/.test(host)
     : /(^|\.)bongacams4?\.com$/.test(host);
   if (!validHost) return "invalid_destination";
   const title = cleanRoomTitle(room.roomSubject);
